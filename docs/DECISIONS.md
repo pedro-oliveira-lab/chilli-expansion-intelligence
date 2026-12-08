@@ -237,3 +237,77 @@ precisa ser reproduzida e validada.
 
 O projeto não possui acesso aos dados operacionais
 internos da empresa.
+
+---
+
+## DEC-009 — Governança e utilização da fonte de dados
+
+Status: Em análise
+
+### Contexto
+
+Foi realizada uma investigação técnica da fonte
+oficial de localização de unidades da Chilli Beans,
+incluindo a análise das requisições HTTP, do código
+JavaScript e do arquivo robots.txt.
+
+### Evidências
+
+O arquivo robots.txt consultado em 08/12/2026
+não apresenta restrições aplicáveis aos caminhos
+identificados para a consulta de unidades.
+
+### Direcionamento proposto
+
+- Utilizar somente informações necessárias à análise.
+- Evitar requisições excessivas.
+- Não contornar mecanismos de autenticação.
+- Não publicar telefones das unidades.
+- Preservar a rastreabilidade da fonte.
+- Avaliar os termos de uso antes da coleta automatizada.
+
+### Limitações
+
+A ausência de restrições no robots.txt não constitui
+autorização expressa para coleta, armazenamento
+ou redistribuição dos dados.
+
+Fonte:
+https://loja.chillibeans.com.br/robots.txt
+
+---
+
+## DEC-010 - Minimização de dados e política de publicação
+
+Status: Aprovado
+
+### Contexto
+
+O projeto possui finalidade analítica e estratégica,
+não tendo como objetivo disponibilizar um diretório
+de estabelecimentos comerciais da Chilli Beans.
+
+### Decisão
+
+- Não publicar endereços individuais das unidades.
+- Não armazenar números de telefone ou WhatsApp.
+- Restringir o acesso às bases de análise interna.
+- Publicar exclusivamente informações agregadas
+  e indicadores relevantes ao estudo.
+- Separar as bases internas das bases públicas.
+
+### Justificativa
+
+Garantir que a utilização dos dados seja proporcional
+à finalidade do projeto, reduzindo riscos de exposição
+desnecessária de informações.
+
+### Impacto técnico
+
+A arquitetura deverá contemplar a minimização,
+segregação e agregação dos dados antes da publicação.
+
+### Limitações
+
+A decisão não substitui a avaliação dos termos de uso
+da fonte de dados.
