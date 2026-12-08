@@ -311,3 +311,85 @@ segregação e agregação dos dados antes da publicação.
 
 A decisão não substitui a avaliação dos termos de uso
 da fonte de dados.
+
+---
+
+## DEC-011 - Preservação histórica e monitoramento territorial
+
+Status: Aprovado
+
+### Contexto
+
+A presença territorial da Chilli Beans pode sofrer
+alterações ao longo do tempo.
+
+A substituição integral das bases anteriores
+impediria a análise histórica dessas mudanças.
+
+### Decisão
+
+- Preservar snapshots datados das coletas.
+- Comparar versões sucessivas da base.
+- Identificar inclusões, ausências e alterações.
+- Desenvolver critérios próprios de classificação.
+- Respeitar a política de minimização de dados.
+
+### Justificativa
+
+Permitir o acompanhamento da evolução territorial
+da marca e apoiar investigações comerciais
+relacionadas à expansão e retração.
+
+### Limitações
+
+A inclusão ou ausência de um registro na fonte
+não comprova, isoladamente, a abertura ou o
+encerramento de uma operação.
+
+### Impacto técnico
+
+A implementação deverá contemplar armazenamento
+histórico, identificação de registros, comparação
+entre versões e rastreabilidade das alterações.
+
+---
+
+## DEC-012 - Frequência de monitoramento da fonte
+
+Status: Aprovado
+
+### Decisão
+
+Adotar uma frequência semanal de coleta e
+comparação dos dados da fonte.
+
+### Justificativa
+
+A frequência diária apresenta uma granularidade
+superior à necessidade comercial identificada.
+
+A frequência mensal amplia o intervalo entre
+observações e pode dificultar a identificação
+de mudanças intermediárias.
+
+A frequência semanal oferece equilíbrio entre
+precisão temporal, eficiência operacional e
+relevância comercial.
+
+### Impacto técnico
+
+- Agendamento semanal por meio do n8n.
+- Armazenamento de snapshots datados.
+- Comparação entre versões consecutivas.
+- Identificação de alterações cadastrais.
+- Investigação de possíveis transições comerciais.
+
+### Limitações
+
+A data de detecção de uma alteração não
+corresponde necessariamente à data real
+do evento comercial.
+
+A implementação da coleta automatizada
+permanece condicionada à avaliação das
+condições de uso da fonte.
