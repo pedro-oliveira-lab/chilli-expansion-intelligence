@@ -174,3 +174,66 @@ Separar os dados originais dos dados processados.
 
 Permitir auditoria, reprodução das análises e
 identificação de possíveis erros de processamento.
+
+---
+
+## DEC-008 — Independência dos critérios analíticos
+
+**Data:** 08/12/2026
+
+**Status:** Aprovado
+
+### Contexto
+
+Durante a investigação da fonte oficial da Chilli Beans,
+foram identificados 829 registros na resposta JSON e
+769 unidades apresentadas no localizador.
+
+A análise do código JavaScript revelou regras de
+filtragem, normalização, classificação e deduplicação
+dos registros.
+
+Entre os critérios de filtragem está a obrigatoriedade
+do preenchimento do telefone da unidade.
+
+### Decisão
+
+O projeto adotará critérios próprios de tratamento
+e validação dos dados, alinhados aos objetivos de
+inteligência comercial e expansão territorial.
+
+As regras do localizador oficial serão utilizadas
+como referência comparativa, e não como critérios
+definitivos da análise.
+
+### Justificativa
+
+O localizador possui uma finalidade voltada à
+localização e ao contato com unidades comerciais.
+
+O projeto possui uma finalidade distinta, voltada
+à compreensão da presença territorial da marca
+e à investigação de oportunidades de expansão.
+
+A ausência de informações de contato não comprova
+o encerramento de uma operação comercial.
+
+### Consequências
+
+- Preservação dos registros originais, respeitando
+  as condições de uso da fonte.
+- Desenvolvimento de critérios analíticos próprios.
+- Comparação com os resultados do localizador.
+- Investigação das divergências identificadas.
+- Separação entre fatos, hipóteses e inferências.
+
+### Limitações
+
+A existência de um registro na fonte não comprova
+que a unidade esteja em funcionamento.
+
+A diferença entre os volumes observados ainda
+precisa ser reproduzida e validada.
+
+O projeto não possui acesso aos dados operacionais
+internos da empresa.
