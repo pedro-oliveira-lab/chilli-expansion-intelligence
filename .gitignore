@@ -1,0 +1,21 @@
+# Ambiente virtual Python
+.venv/
+
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Configurações locais do VS Code
+.vscode/
+
+# Cache do Jupyter Notebook
+.ipynb_checkpoints/
+
+# Arquivos temporários do Windows
+Thumbs.db
+Desktop.ini
