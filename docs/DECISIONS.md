@@ -1432,3 +1432,125 @@ identificada nas planilhas analisadas.
 
 Os indicadores não constituem uma previsão
 de demanda ou viabilidade comercial.
+
+---
+
+## DEC-028 — Desenvolvimento orientado por evidências disponíveis
+
+- Data: 09/12/2026
+- Status: Aprovada
+- Alternativa selecionada: C
+- Categoria: Estratégia, governança e escopo do MVP
+
+### Contexto
+
+O projeto identificou limitações na disponibilidade,
+na interpretação e na validação de informações
+relacionadas à presença comercial da Chilli Beans.
+
+A resolução integral dessas limitações antes
+do desenvolvimento poderia comprometer
+o avanço e a entrega do MVP.
+
+### Decisão
+
+Prosseguir com o desenvolvimento utilizando
+as evidências disponíveis e passíveis de utilização,
+sem exigir a resolução prévia de todas as
+lacunas informacionais.
+
+As informações serão diferenciadas entre:
+
+- Fatos observados;
+- Hipóteses estratégicas;
+- Informações desconhecidas.
+
+### Diretrizes
+
+- Não inventar informações;
+- Não presumir situações operacionais;
+- Não interpretar ausência na fonte como fechamento;
+- Não interpretar ausência de presença identificada
+  como oportunidade comercial comprovada;
+- Preservar a rastreabilidade das evidências;
+- Documentar limitações e divergências;
+- Respeitar as condições de utilização das fontes;
+- Divulgar resultados comerciais de forma agregada;
+- Registrar questões para investigações futuras;
+- Priorizar a entrega funcional do MVP.
+
+### Investigações futuras
+
+- Esclarecimento das divergências cadastrais;
+- Confirmação da situação operacional das unidades;
+- Validação de possíveis aberturas e encerramentos;
+- Identificação de mudanças de formato comercial;
+- Complementação das informações indisponíveis;
+- Esclarecimento das condições de reutilização
+  e monitoramento automatizado da fonte.
+
+### Resultado esperado
+
+Construção de um MVP funcional, transparente
+e metodologicamente responsável, capaz de
+demonstrar a aplicação de tecnologia,
+inteligência artificial e análise de dados
+à expansão comercial.
+
+As lacunas identificadas não serão ocultadas,
+mas apresentadas como oportunidades de
+aprofundamento do estudo.
+
+---
+
+## DEC-029 — Definição do universo comercial do MVP
+
+- Data: 09/12/2026
+- Status: Aprovada
+- Categoria: Metodologia e escopo do MVP
+
+### Contexto
+
+Durante a investigação da fonte comercial,
+foram identificados 829 registros retornados
+pela API e 769 unidades exibidas no localizador
+oficial da Chilli Beans.
+
+Foram identificados critérios de seleção,
+normalização e tratamento cadastral aplicados
+pelo próprio localizador.
+
+A contribuição individual desses critérios
+para a divergência não foi integralmente validada.
+
+### Decisão
+
+Adotar como universo prioritário do MVP
+as unidades apresentadas no localizador
+oficial da Chilli Beans.
+
+A quantidade de unidades será determinada
+pela observação realizada na data da coleta,
+não sendo fixada em 769 registros.
+
+### Justificativa
+
+- Priorizar informações apresentadas ao consumidor;
+- Reduzir incertezas cadastrais;
+- Trabalhar com evidências observáveis;
+- Preservar o escopo do MVP;
+- Evitar interpretações sem comprovação.
+
+### Limitações
+
+A presença no localizador não comprova
+a situação operacional atual da unidade.
+
+A ausência no localizador não comprova
+encerramento ou inexistência de uma unidade.
+
+A divergência entre a API e o localizador
+permanecerá documentada para investigação futura.
+
+As condições de reutilização dos dados
+permanecem como questão de governança.
