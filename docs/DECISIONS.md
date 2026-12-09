@@ -917,3 +917,177 @@ rastreabilidade e manutenção da cobertura territorial.
 - Gerar relatórios de qualidade por coleta.
 - Investigar documentalmente a origem das divergências.
 - Monitorar alterações no comportamento da fonte.
+
+---
+
+## DEC-022 — Integração territorial, demográfica e econômica
+
+**Data:** 09/12/2026
+
+**Status:** Aprovada e implementada
+
+### Contexto
+
+A integração das fontes SRC-001, SRC-002 e SRC-003
+identificou uma diferença de cobertura territorial
+entre as bases populacional e de rendimento.
+
+A base territorial possui 5.571 municípios, enquanto
+a base de rendimento possui 5.570 municípios.
+
+O município de Boa Esperança do Norte (MT), código
+IBGE 5101837, não possui correspondência na base
+de rendimento do Censo Demográfico de 2022.
+
+### Decisão
+
+Preservar integralmente a cobertura territorial,
+utilizando a estratégia de integração Left Join.
+
+Transformar a base de rendimento do formato longo
+para o formato largo (Pivot), mantendo todas as
+classes de rendimento disponibilizadas pela fonte.
+
+Não excluir municípios nem estimar informações
+econômicas ausentes.
+
+### Implementação
+
+- Utilização do código IBGE como chave de integração.
+- Preservação dos 5.571 registros municipais.
+- Manutenção das 12 categorias de rendimento,
+  incluindo o total declarado.
+- Criação do campo income_data_available.
+- Preservação dos anos de referência das fontes.
+- Representação de informações indisponíveis
+  por valores nulos, distintos de zero.
+- Exportação da base ibge_enriched.csv.
+
+### Resultados
+
+- Municípios integrados: 5.571.
+- Municípios com rendimento disponível: 5.570.
+- Municípios sem rendimento disponível: 1.
+- Cobertura territorial preservada: 100%.
+- Cobertura dos dados de rendimento: 99,9820%.
+- Códigos municipais duplicados: 0.
+
+### Limitações
+
+As informações populacionais possuem referência
+em 2026, enquanto os dados de rendimento possuem
+referência em 2022.
+
+Alterações territoriais entre os períodos podem
+afetar a comparabilidade dos indicadores.
+
+O rendimento domiciliar per capita representa
+uma dimensão da capacidade econômica, não uma
+medida direta da intenção de compra.
+
+### Evoluções futuras
+
+- Refatoração dos scripts de integração e exportação.
+- Atualização periódica das fontes.
+- Investigação de alterações territoriais.
+- Construção de indicadores econômicos.
+- Integração com indicadores de atratividade comercial.
+
+---
+
+## DEC-023 — Estratégia de segmentação econômica
+
+**Data:** 09/12/2026
+**Status:** Aprovada e implementada 
+**Categoria:** Inteligência comercial e metodologia analítica
+
+### Contexto
+
+A capacidade econômica dos municípios constitui uma
+dimensão relevante para a investigação de oportunidades
+de expansão comercial.
+
+Entretanto, maior rendimento não representa
+necessariamente maior potencial comercial, pois fatores
+como concorrência, posicionamento, preços e atratividade
+territorial também devem ser considerados.
+
+### Decisão
+
+Adotar um modelo híbrido de análise econômica,
+preservando todas as classes originais de rendimento
+do IBGE e construindo agrupamentos analíticos derivados.
+
+### Agrupamentos
+
+- Grupo A: até 1 salário mínimo, incluindo sem rendimento.
+- Grupo B: mais de 1 até 2 salários mínimos.
+- Grupo C: mais de 2 até 5 salários mínimos.
+- Grupo D: mais de 5 salários mínimos.
+
+Os agrupamentos consideram o rendimento domiciliar
+mensal per capita.
+
+### Direcionamento estratégico
+
+Priorizar inicialmente a investigação dos grupos
+econômicos centrais, B e C, sem excluir os demais.
+
+A concentração de moradores em determinada faixa
+de rendimento não será considerada evidência
+suficiente de oportunidade comercial.
+
+A investigação deverá considerar também:
+
+- Dimensão populacional.
+- Concorrência.
+- Presença atual da marca.
+- Posicionamento comercial.
+- Atratividade dos polos comerciais.
+- Formatos de operação.
+
+### Indicadores
+
+Cada agrupamento deverá apresentar:
+
+- Quantidade absoluta de moradores.
+- Percentual sobre o universo da pesquisa.
+
+O denominador utilizado será o total declarado
+pelo IBGE na pesquisa de rendimento de 2022.
+
+### Limitações
+
+- Os agrupamentos não representam classes sociais oficiais.
+- Rendimento não equivale à intenção de compra.
+- O público-alvo da marca ainda não foi validado.
+- Nenhuma faixa econômica será excluída.
+- Não serão atribuídos pesos nesta etapa.
+- A relação entre alta renda e maior concorrência
+  constitui uma hipótese comercial a ser investigada.
+
+### Resultado da implementação
+
+- Script: scripts/build_economic_indicators.py
+- Arquivo: data/processed/ibge_economic_indicators.csv
+- Municípios processados: 5.571.
+- Municípios com indicadores: 5.570.
+- Municípios sem indicadores: 1.
+- Novos indicadores: 8.
+- Total de colunas: 31.
+- Registros inválidos: 0.
+
+### Critérios técnicos
+
+- Preservação das classes originais de rendimento.
+- Percentuais calculados sobre o total declarado
+  pelo IBGE em 2022.
+- Precisão de seis casas decimais.
+- Preservação das divergências estatísticas
+  dentro dos limites internos estabelecidos.
+- Manutenção de valores nulos para municípios
+  sem informações econômicas.
+- Exportação condicionada à aprovação na auditoria.
+
+Nenhum peso comercial ou classificação de
+atratividade foi atribuído aos municípios.
