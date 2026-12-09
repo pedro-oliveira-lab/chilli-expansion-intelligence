@@ -71,7 +71,7 @@ e de rendimento permanece pendente.
 - Variável: 9324
 - Formato: JSON
 - Granularidade: Municipal
-- Status: Acesso validado em navegador
+- Status: Coleta, processamento, armazenamento e integração territorial implementados e testados
 
 ### Endpoint
 
@@ -89,6 +89,49 @@ a população consumidora ou circulante do município.
 
 O período retornado deverá ser registrado a cada
 extração.
+
+### Implementação técnica
+
+- Script de coleta: scripts/collect_ibge_population.py
+- Script de integração: scripts/integrate_ibge_data.py
+- Dependência externa: requests
+- Tabela SIDRA: 6579
+- Variável: 9324
+- Ano de referência coletado: 2026
+- Registros municipais processados: 5571
+- População total calculada: 214211951
+
+### Armazenamento
+
+- Dados brutos: data/raw/ibge_population_AAAA-MM-DD.json
+- Dados tratados: data/processed/ibge_population.csv
+- Base integrada: data/processed/ibge_integrated.csv
+
+### Resultados da auditoria
+
+- Códigos municipais únicos: 5571
+- Códigos duplicados: 0
+- Códigos inválidos: 0
+- Populações negativas: 0
+- Populações iguais a zero: 0
+- Ano de referência consistente: 2026
+
+### Integração com a SRC-001
+
+- Chave de relacionamento: ibge_code
+- Cardinalidade: um para um (1:1)
+- Municípios correspondentes: 5571
+- Cobertura territorial entre as bases: 100%
+- Divergências de códigos municipais: 0
+- Quantidade de campos integrados: 9
+- Preservação da população total após integração: aprovada
+
+### Limitações
+
+- A população corresponde a uma estimativa.
+- O parâmetro p/last retorna o último período disponível.
+- A conferência com o total nacional oficial permanece pendente.
+- A integração com os indicadores de rendimento permanece pendente.
 
 ---
 
@@ -143,3 +186,35 @@ arquivo DECISIONS.md.
 A validação programática, a completude das bases
 e as condições específicas de licenciamento
 permanecem pendentes.
+
+### Tratamento de valores especiais
+
+A documentação oficial da API SIDRA foi consultada
+em 09/12/2026, na seção "Caracteres especiais".
+
+Fonte: https://apisidra.ibge.gov.br/
+
+A investigação identificou:
+
+- Registros de dados: 66.852
+- Registros nacionais: 12
+- Registros municipais: 66.840
+- Municípios únicos: 5.570
+- Categorias de rendimento: 12
+- Ano de referência: 2022
+- Ocorrências do símbolo "-": 9.788
+
+Segundo a documentação oficial, o símbolo "-"
+representa zero absoluto, não resultante de cálculo
+ou arredondamento.
+
+Regra de transformação aprovada:
+
+- Converter valores numéricos para números inteiros.
+- Converter o símbolo "-" para zero.
+- Preservar o valor original para rastreabilidade.
+- Sinalizar valores especiais inesperados.
+- Não confundir ausência de informação com zero.
+
+Os demais símbolos documentados pelo SIDRA serão
+tratados conforme a necessidade de futuras coletas.

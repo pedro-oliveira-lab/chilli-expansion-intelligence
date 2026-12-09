@@ -822,3 +822,98 @@ não como medida exata do potencial de consumo.
 Possibilitar análises territoriais fundamentadas
 em dados oficiais, ampliando a capacidade de
 identificação de possíveis oportunidades de expansão.
+
+---
+
+## DEC-021 — Tratamento das divergências estatísticas da SRC-003
+
+- Data: 09/12/2026
+- Status: Aprovada
+- Categoria: Qualidade de dados e metodologia analítica
+- Fonte relacionada: SRC-003 — IBGE/SIDRA, tabela 10296
+
+### Contexto
+
+Durante a auditoria da base de rendimento domiciliar,
+foram identificadas divergências entre o total declarado
+pelo IBGE e a soma das classes de rendimento.
+
+### Evidências
+
+- Registros processados: 66.852
+- Municípios únicos: 5.570
+- Territórios auditados: 5.571, incluindo o Brasil
+- Registros duplicados: 0
+- Valores inesperados: 0
+- Territórios incompletos: 0
+- Territórios sem divergências: 2.412
+- Territórios com divergências: 3.159
+
+Distribuição das divergências absolutas:
+
+- Diferença de 1 pessoa: 2.697 territórios
+- Diferença de 2 pessoas: 442 territórios
+- Diferença de 3 pessoas: 20 territórios
+
+Maior diferença absoluta: 3 pessoas.
+Maior diferença relativa observada: 0,193798%.
+
+### Alternativas consideradas
+
+A. Corrigir artificialmente os valores das categorias.
+
+B. Excluir os territórios com divergências.
+
+C. Preservar os valores originais e documentar
+as divergências identificadas.
+
+### Decisão
+
+Adotar a alternativa C.
+
+Os valores disponibilizados pelo IBGE serão preservados,
+sem ajustes artificiais para compatibilização dos totais.
+
+O total declarado pela fonte será utilizado como
+denominador dos indicadores proporcionais de rendimento,
+desde que seja superior a zero.
+
+### Critérios internos de aceitação para o MVP
+
+- Registros duplicados: 0
+- Valores inesperados: 0
+- Territórios incompletos: 0
+- Diferença absoluta máxima: 3 pessoas
+- Diferença relativa máxima: 0,2%
+
+Os limites absoluto e relativo deverão ser atendidos
+simultaneamente.
+
+Divergências superiores aos limites estabelecidos
+deverão ser sinalizadas para investigação.
+
+### Justificativa
+
+A magnitude das divergências observadas é considerada
+aceitável para a finalidade exploratória do MVP.
+
+A preservação dos dados garante fidelidade à fonte,
+rastreabilidade e manutenção da cobertura territorial.
+
+### Limitações
+
+- A causa das divergências não foi confirmada
+  documentalmente.
+- O arredondamento estatístico permanece uma hipótese.
+- Os limites adotados são critérios internos do projeto,
+  não margens de erro oficiais do IBGE.
+- A soma dos percentuais das classes poderá apresentar
+  pequenas diferenças em relação a 100%.
+- Os critérios poderão ser revisados em versões futuras.
+
+### Evolução futura
+
+- Automatizar os critérios de aceitação.
+- Gerar relatórios de qualidade por coleta.
+- Investigar documentalmente a origem das divergências.
+- Monitorar alterações no comportamento da fonte.
