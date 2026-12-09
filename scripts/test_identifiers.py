@@ -1,8 +1,23 @@
 
-import unicodedata
-import uuid
-import json
 import os
+
+from normalization import classify_format
+
+from identifiers import (
+    generate_location_key,
+    generate_record_signature,
+    generate_id
+)
+
+from storage import (
+    load_registry,
+    save_registry
+)
+
+from validation import (
+    group_locations,
+    audit_duplicates
+)
 
 
 # ==========================================
@@ -49,134 +64,20 @@ stores = [
 
 
 # ==========================================
-# 3. CLASSIFICAÇÃO COMERCIAL
+# 3. RECUPERAÇÃO DO HISTÓRICO
 # ==========================================
 
-def classify_format(name):
+location_registry = load_registry(registry_path)
+unit_registry = load_registry(unit_registry_path)
 
-    parts = name.split()
+print("Registros históricos carregados!")
 
-    if not parts:
-        return "Não identificado"
-
-    last_word = parts[-1].upper()
-
-    if last_word in ["QQ", "QSQ"]:
-        return "Quiosque"
-
-    elif last_word in ["LJ", "LJR"]:
-        return "Loja"
-
-    else:
-        return "Não identificado"
+print(f"Localizações recuperadas: {len(location_registry)}")
+print(f"Operações recuperadas: {len(unit_registry)}")
 
 
 # ==========================================
-# 4. NORMALIZAÇÃO DE TEXTOS
-# ==========================================
-
-def normalize_text(text):
-
-    normalized = unicodedata.normalize("NFD", text)
-
-    clean_text = ""
-
-    for char in normalized:
-        if not unicodedata.combining(char):
-            clean_text += char
-
-    return clean_text.lower()
-
-
-# ==========================================
-# 5. IDENTIFICAÇÃO DO LOCAL COMERCIAL
-# ==========================================
-
-def extract_location_name(name):
-
-    parts = name.split()
-
-    suffixes = ["QQ", "QSQ", "LJ", "LJR"]
-
-    if len(parts) > 1:
-        if parts[-1].upper() in suffixes:
-            return " ".join(parts[:-1])
-
-    return name
-
-
-def generate_location_key(name, city, state):
-
-    location_name = extract_location_name(name)
-
-    normalized_name = normalize_text(location_name)
-    normalized_city = normalize_text(city)
-    normalized_state = normalize_text(state)
-
-    key = f"{normalized_name}_{normalized_city}_{normalized_state}"
-
-    return key.replace(" ", "_")
-
-
-# ==========================================
-# 6. ASSINATURA CADASTRAL
-# ==========================================
-
-def generate_record_signature(name, city, state):
-
-    location_key = generate_location_key(
-        name, city, state
-    )
-
-    normalized_name = normalize_text(name)
-    normalized_name = normalized_name.replace(" ", "_")
-
-    return f"{location_key}|{normalized_name}"
-
-
-# ==========================================
-# 7. GERAÇÃO DE IDENTIFICADORES
-# ==========================================
-
-def generate_id():
-
-    return str(uuid.uuid4())
-
-
-# ==========================================
-# 8. RECUPERAÇÃO DO HISTÓRICO
-# ==========================================
-
-if os.path.exists(registry_path):
-
-    with open(registry_path, "r", encoding="utf-8") as file:
-        location_registry = json.load(file)
-
-    print("Registro histórico de localizações recuperado!")
-
-else:
-
-    location_registry = {}
-
-    print("Novo registro de localizações iniciado!")
-
-
-if os.path.exists(unit_registry_path):
-
-    with open(unit_registry_path, "r", encoding="utf-8") as file:
-        unit_registry = json.load(file)
-
-    print("Registro histórico de operações recuperado!")
-
-else:
-
-    unit_registry = {}
-
-    print("Novo registro de operações iniciado!")
-
-
-# ==========================================
-# 9. IDENTIFICADORES DE LOCALIZAÇÃO
+# 4. IDENTIFICADORES DE LOCALIZAÇÃO
 # ==========================================
 
 def get_or_create_location_id(key):
@@ -185,16 +86,13 @@ def get_or_create_location_id(key):
         return location_registry[key]
 
     else:
-
         new_id = generate_id()
-
         location_registry[key] = new_id
-
         return new_id
 
 
 # ==========================================
-# 10. IDENTIFICADORES DE OPERAÇÃO
+# 5. IDENTIFICADORES DE OPERAÇÃO
 # ==========================================
 
 def get_or_create_unit_id(signature):
@@ -203,33 +101,16 @@ def get_or_create_unit_id(signature):
         return unit_registry[signature]
 
     else:
-
         new_id = generate_id()
-
         unit_registry[signature] = new_id
-
         return new_id
 
 
 # ==========================================
-# 11. AGRUPAMENTO DE LOCALIZAÇÕES
+# 6. AGRUPAMENTO DE LOCALIZAÇÕES
 # ==========================================
 
-grouped_locations = {}
-
-for store in stores:
-
-    key = generate_location_key(
-        store["name"],
-        store["city"],
-        store["state"]
-    )
-
-    if key not in grouped_locations:
-        grouped_locations[key] = []
-
-    grouped_locations[key].append(store)
-
+grouped_locations = group_locations(stores)
 
 print("\n--- LOCALIZAÇÕES PARA INVESTIGAÇÃO ---")
 
@@ -245,7 +126,7 @@ for key, units in grouped_locations.items():
 
 
 # ==========================================
-# 12. AUDITORIA DE DUPLICIDADES
+# 7. AUDITORIA DE DUPLICIDADES
 # ==========================================
 
 test_stores = stores.copy()
@@ -256,33 +137,22 @@ test_stores.append({
     "state": "SP"
 })
 
-seen_signatures = set()
-possible_duplicates = []
-
-for store in test_stores:
-
-    signature = generate_record_signature(
-        store["name"],
-        store["city"],
-        store["state"]
-    )
-
-    if signature in seen_signatures:
-        possible_duplicates.append(store)
-
-    else:
-        seen_signatures.add(signature)
-
+audit_result = audit_duplicates(test_stores)
 
 print("\n--- AUDITORIA DE DUPLICIDADES ---")
 
-print(f"Total de registros: {len(test_stores)}")
-print(f"Assinaturas distintas: {len(seen_signatures)}")
-print(f"Possíveis duplicados: {len(possible_duplicates)}")
+print(f'Total de registros: {audit_result["total_records"]}')
+
+print(f'Assinaturas distintas: {audit_result["unique_signatures"]}')
+
+print(
+    f'Possíveis duplicados: '
+    f'{len(audit_result["possible_duplicates"])}'
+)
 
 
 # ==========================================
-# 13. PROCESSAMENTO DOS REGISTROS
+# 8. PROCESSAMENTO DOS REGISTROS
 # ==========================================
 
 identified_stores = []
@@ -326,7 +196,7 @@ for store in identified_stores:
 
 
 # ==========================================
-# 14. SIMULAÇÃO DE NOVA COLETA
+# 9. SIMULAÇÃO DE NOVA COLETA
 # ==========================================
 
 print("\n--- SIMULAÇÃO DE NOVA COLETA ---")
@@ -358,31 +228,16 @@ print(f"Unit ID: {new_unit_id}")
 
 
 # ==========================================
-# 15. SALVAMENTO DO HISTÓRICO
+# 10. SALVAMENTO DO HISTÓRICO
 # ==========================================
 
-with open(registry_path, "w", encoding="utf-8") as file:
+save_registry(registry_path, location_registry)
 
-    json.dump(
-        location_registry,
-        file,
-        indent=4,
-        ensure_ascii=False
-    )
-
-
-with open(unit_registry_path, "w", encoding="utf-8") as file:
-
-    json.dump(
-        unit_registry,
-        file,
-        indent=4,
-        ensure_ascii=False
-    )
+save_registry(unit_registry_path, unit_registry)
 
 
 # ==========================================
-# 16. INDICADORES FINAIS
+# 11. INDICADORES FINAIS
 # ==========================================
 
 print("\n--- RESUMO FINAL ---")

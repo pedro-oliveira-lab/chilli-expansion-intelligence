@@ -479,3 +479,210 @@ consultados não representa autorização formal.
 
 A investigação não comprova a inexistência
 de outros termos ou condições aplicáveis.
+
+---
+
+## DEC-015 - Estratégia de identificação e persistência histórica
+
+**Data:** 09/12/2026
+**Status:** Aprovada — protótipo em validação
+
+### Contexto
+
+A identificação das operações comerciais exige mecanismos que permitam acompanhar registros ao longo do tempo, preservando sua identidade e reduzindo interpretações incorretas decorrentes de alterações cadastrais.
+
+### Decisão
+
+Adotar quatro elementos de identificação:
+
+- `location_key`: chave cadastral normalizada da localização comercial.
+- `record_signature`: assinatura auxiliar para comparação de registros e investigação de possíveis duplicidades.
+- `location_id`: identificador artificial da localização comercial.
+- `unit_id`: identificador artificial da operação comercial.
+
+Os identificadores artificiais serão gerados utilizando UUIDs e armazenados em registros históricos no formato JSON durante a fase de prototipagem.
+
+### Justificativa
+
+- Preservar a identidade das entidades ao longo do tempo.
+- Diferenciar localizações comerciais de operações comerciais.
+- Permitir comparações entre diferentes períodos de coleta.
+- Auxiliar na investigação de possíveis transições entre formatos comerciais.
+- Reduzir interpretações incorretas de entradas e saídas de mercado.
+
+### Ressalvas
+
+- A igualdade entre chaves ou assinaturas não comprova, isoladamente, a identidade de entidades reais.
+- Correspondências ambíguas deverão ser investigadas.
+- A implementação atual utiliza exclusivamente dados fictícios.
+- A persistência histórica ainda requer validação final.
+- O formato JSON foi escolhido para a prototipagem, não sendo necessariamente a tecnologia definitiva de armazenamento.
+
+---
+
+## DEC-016 - Adoção de arquitetura modular
+
+**Data:** 09/12/2026
+**Status:** Aprovada — implementação pendente
+
+### Contexto
+
+O crescimento do protótipo em um único arquivo evidenciou dificuldades de manutenção, duplicação de código e erros de organização e indentação.
+
+A consolidação do código permitiu recuperar seu funcionamento e demonstrou a necessidade de uma arquitetura mais organizada.
+
+### Decisão
+
+Adotar uma arquitetura modular baseada no princípio de separação de responsabilidades (Separation of Concerns — SoC).
+
+A estrutura inicial será:
+
+- `normalization.py`: tratamento, normalização e classificação cadastral.
+- `identifiers.py`: identificação de localizações e operações comerciais.
+- `storage.py`: persistência e recuperação de dados históricos.
+- `validation.py`: auditoria e validação cadastral.
+- `test_identifiers.py`: execução de cenários de teste.
+
+### Justificativa
+
+- Maior legibilidade e organização.
+- Redução de duplicidades de código.
+- Facilidade de manutenção.
+- Isolamento de responsabilidades.
+- Reutilização das funcionalidades.
+- Facilidade na identificação e correção de erros.
+- Preparação para futuras integrações e automações.
+
+### Estratégia de implementação
+
+A refatoração será realizada de maneira incremental.
+
+Cada módulo será criado, integrado e validado individualmente antes do desenvolvimento do próximo.
+
+Serão realizados testes de regressão para garantir que as funcionalidades existentes permaneçam operacionais após as alterações.
+
+### Pendências
+
+- Implementar a separação dos módulos.
+- Aprimorar a segurança da persistência dos dados.
+- Desenvolver critérios para correspondências ambíguas.
+- Validar a preservação dos identificadores históricos.
+- Elaborar o dicionário de dados.
+- Resolver a autorização para coleta automatizada de dados reais.
+
+---
+
+## DEC-017 - Estratégia de entrega incremental e priorização do MVP
+
+**Data:** 09/12/2026
+
+**Status:** Aprovada
+
+### Contexto
+
+O projeto tem como objetivo inicial demonstrar a aplicação
+integrada de tecnologia, inteligência artificial e estratégia
+comercial em um estudo independente de expansão territorial,
+com publicação no LinkedIn e GitHub.
+
+A busca excessiva por melhorias técnicas antes da primeira
+entrega pode comprometer o prazo e desviar o foco do
+objetivo estratégico.
+
+### Decisão
+
+Adotar uma estratégia de desenvolvimento incremental,
+priorizando a construção de um Produto Mínimo Viável (MVP)
+funcional, confiável e capaz de evoluir.
+
+As implementações serão classificadas em:
+
+- P0: essenciais para a primeira publicação.
+- P1: melhorias posteriores à publicação.
+- P2: possibilidades de evolução futura.
+
+### Aplicação imediata
+
+Manter as funções atuais de gerenciamento de identificadores,
+considerando que não foram identificadas falhas que
+justifiquem sua refatoração imediata.
+
+A unificação dessas funções será registrada como uma
+possibilidade de melhoria técnica futura.
+
+### Princípios
+
+- Priorizar a entrega de valor.
+- Evitar abstrações prematuras.
+- Não comprometer a qualidade dos dados.
+- Documentar limitações conhecidas.
+- Permitir evolução contínua da solução.
+- Implementar melhorias conforme necessidades concretas.
+
+### Resultado esperado
+
+Entregar uma primeira versão relevante para o mercado,
+sem exigir que todas as possibilidades de evolução técnica
+estejam implementadas antes da publicação.
+
+---
+
+## DEC-018 - Consolidação e validação da arquitetura modular
+
+**Data:** 09/12/2026
+
+**Status:** Aprovada
+
+### Contexto
+
+A arquitetura inicial foi modularizada com o objetivo
+de separar responsabilidades, facilitar a manutenção
+e permitir a evolução incremental do projeto.
+
+### Implementações realizadas
+
+- normalization.py: normalização e classificação cadastral.
+- identifiers.py: geração de chaves, assinaturas e UUIDs.
+- storage.py: armazenamento e recuperação de registros.
+- validation.py: agrupamento e auditoria de duplicidades.
+
+### Validação realizada
+
+Foram executadas 50 verificações automatizadas:
+
+- Normalização: 13 verificações.
+- Identificação: 11 verificações.
+- Armazenamento: 9 verificações.
+- Validação cadastral: 17 verificações.
+
+Também foi realizado um teste manual de regressão
+integrado, utilizando dados fictícios.
+
+### Decisão
+
+Considerar a arquitetura modular inicial suficiente
+para o desenvolvimento do MVP.
+
+Priorizar o avanço para as etapas de estruturação
+dos dados e inteligência comercial.
+
+### Limitações conhecidas
+
+- Os testes utilizam exclusivamente dados fictícios.
+- A cobertura de testes não é integral.
+- A identificação cadastral não garante correspondência
+  inequívoca entre estabelecimentos reais.
+- O armazenamento em JSON possui caráter provisório.
+- A autorização para coleta automatizada permanece pendente.
+
+### Melhorias futuras - P1
+
+- Refatoração do gerenciamento de identificadores.
+- Ampliação da cobertura de testes.
+- Tratamento avançado de exceções.
+- Aprimoramento dos mecanismos de persistência.
+
+### Resultado
+
+Fundação técnica inicial validada para continuidade
+do desenvolvimento incremental do MVP.
