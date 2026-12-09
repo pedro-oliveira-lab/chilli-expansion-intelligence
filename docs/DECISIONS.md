@@ -393,3 +393,89 @@ do evento comercial.
 A implementação da coleta automatizada
 permanece condicionada à avaliação das
 condições de uso da fonte.
+
+---
+
+## DEC-013 - Avaliação da Política de Privacidade da fonte
+
+Data: 08/12/2026
+Status: Em análise
+
+### Fonte
+
+Política de Privacidade da Chilli Beans,
+com vigência declarada a partir de dezembro de 2021.
+
+### Evidências
+
+O documento estabelece diretrizes relacionadas
+ao tratamento de dados pessoais dos usuários
+do e-commerce.
+
+Não foram identificadas disposições expressas
+sobre extração automatizada, armazenamento de
+dados comerciais por terceiros ou publicação
+de indicadores derivados.
+
+### Direcionamento
+
+- Manter a política de minimização de dados.
+- Não publicar dados cadastrais individuais.
+- Não utilizar dados pessoais de consumidores.
+- Não contornar mecanismos de segurança.
+- Manter a frequência semanal planejada.
+
+### Limitações
+
+A ausência de proibição expressa não constitui
+autorização para coleta automatizada.
+
+O acesso público à fonte não implica,
+necessariamente, liberdade de reutilização.
+
+### Pendências
+
+Localizar e avaliar os Termos de Uso
+e eventuais condições de reutilização da fonte.
+
+---
+
+## DEC-014 - Conclusão da investigação documental da fonte
+
+Data: 08/12/2026
+Status: Investigação concluída com ressalvas
+
+### Caminhos investigados
+
+- Arquivo robots.txt.
+- Política de Privacidade.
+- Rodapé do site institucional.
+- Seção de Regulamentos.
+
+### Resultado
+
+Não foram localizados Termos de Uso específicos
+que estabeleçam condições para extração automatizada
+e reutilização dos dados comerciais.
+
+A seção de Regulamentos apresenta disposições
+relacionadas a trocas e campanhas promocionais,
+conforme verificação realizada.
+
+### Direcionamento
+
+- Preservar a política de minimização de dados.
+- Não publicar registros cadastrais individuais.
+- Não contornar mecanismos de segurança.
+- Manter a frequência semanal planejada.
+- Desenvolver e testar inicialmente com dados fictícios.
+- Buscar esclarecimento sobre a reutilização da fonte
+  antes de iniciar o monitoramento automatizado.
+
+### Limitações
+
+A ausência de restrições expressas nos documentos
+consultados não representa autorização formal.
+
+A investigação não comprova a inexistência
+de outros termos ou condições aplicáveis.
