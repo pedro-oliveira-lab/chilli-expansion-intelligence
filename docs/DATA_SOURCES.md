@@ -17,7 +17,7 @@ garantindo transparência e rastreabilidade.
 - Formato: JSON
 - Abrangência: Nacional
 - Granularidade: Municipal
-- Status: Acesso validado em navegador
+- Status: - Coleta, processamento e armazenamento implementados e testados
 
 ### Endpoint
 
@@ -36,6 +36,30 @@ utilizando os códigos oficiais dos municípios.
 - Região geográfica.
 - Região geográfica imediata.
 - Região geográfica intermediária.
+
+### Implementação técnica
+
+- Script: scripts/collect_ibge_localities.py
+- Dependência externa: requests
+- Registros processados na primeira coleta: 5571
+- Quantidade de campos extraídos: 7
+
+### Armazenamento
+
+- Dados brutos: data/raw/ibge_localities_AAAA-MM-DD.json
+- Dados tratados: data/processed/ibge_localities.csv
+
+### Validações implementadas
+
+- Duplicidade de códigos municipais.
+- Formato dos códigos municipais.
+- Existência de campos vazios.
+- Quantidade de unidades federativas.
+- Quantidade de regiões geográficas.
+- Correspondência entre registros recebidos e processados.
+
+A validação integrada com as bases populacionais
+e de rendimento permanece pendente.
 
 ---
 
