@@ -197,8 +197,6 @@ Os valores originais das classes de rendimento
 foram preservados após o tratamento dos caracteres
 especiais conforme a documentação oficial do SIDRA.
 
----
-
 ## Governança
 
 As fontes serão utilizadas respeitando as condições
@@ -275,3 +273,538 @@ A origem das divergências permanece não confirmada.
 - Identificação das divergências territoriais entre fontes.
 - Construção dos indicadores econômicos municipais.
 
+---
+
+## SRC-004 — Regiões de Influência das Cidades (REGIC 2018)
+
+### Identificação da fonte
+
+- Instituição: Instituto Brasileiro de Geografia e Estatística (IBGE)
+- Pesquisa: Regiões de Influência das Cidades (REGIC)
+- Ano de referência: 2018
+- Ano de publicação: 2020
+- Data de acesso: 09/12/2026
+- Abrangência: Brasil
+- Formato: XLSX
+- Método de obtenção: Download de arquivos disponibilizados pelo IBGE
+- Status: Em validação e processamento
+
+### Endereço oficial
+
+https://www.ibge.gov.br/geociencias/organizacao-do-territorio/redes-e-fluxos-geograficos/15798-regioes-de-influencia-das-cidades.html
+
+### Objetivo da utilização
+
+Identificar centralidades urbanas e relações de influência
+entre municípios brasileiros, especialmente aquelas
+associadas à procura por bens e serviços.
+
+A fonte será utilizada como componente complementar
+da análise de oportunidades de expansão comercial,
+permitindo investigar municípios que exercem influência
+sobre consumidores de outras localidades.
+
+A análise será integrada aos indicadores populacionais,
+econômicos e territoriais do projeto.
+
+### Relevância estratégica
+
+A população residente de um município não representa,
+isoladamente, toda a sua área de influência comercial.
+
+Determinados municípios podem exercer atração sobre
+moradores de localidades vizinhas, ampliando sua
+relevância como centros de comércio e serviços.
+
+A utilização da REGIC permitirá investigar:
+
+- Centralidades comerciais regionais;
+- Relações de influência entre municípios;
+- Destinos procurados para consumo de bens e serviços;
+- Atratividade relacionada a vestuário e calçados;
+- Hierarquia urbana;
+- Participação em Arranjos Populacionais;
+- Possíveis mercados de interesse para investigação
+  de oportunidades de expansão.
+
+Os indicadores não serão interpretados como evidência
+isolada de demanda ou viabilidade comercial.
+
+### Arquivos utilizados
+
+Arquivo compactado original:
+
+REGIC2018_Municipios_Ligacoes_e_atracao_xlsx.zip
+
+Arquivos de dados:
+
+- REGIC2018_Quest_Atracao_Municipios.xlsx
+- REGIC2018_Quest_Ligacoes_entre_Municipios.xlsx
+
+Documentação metodológica:
+
+- liv101728(2).pdf — Publicação principal da REGIC 2018;
+- liv101729.pdf — Nota Metodológica da REGIC 2018.
+
+### Armazenamento
+
+Diretório dos arquivos originais:
+
+data/raw/regic_2018/
+
+Os arquivos originais serão preservados sem alterações.
+
+Os dados processados serão armazenados em:
+
+data/processed/
+
+Os arquivos de dados não serão versionados diretamente
+no Git, conforme as regras estabelecidas no .gitignore.
+
+### Estrutura dos arquivos
+
+#### Base de atração municipal
+
+Arquivo:
+
+REGIC2018_Quest_Atracao_Municipios.xlsx
+
+Abas:
+
+- BD_MUN_QUEST
+- Descrição de variáveis
+
+Estrutura identificada:
+
+- 5.277 registros;
+- 20 variáveis;
+- 1 linha de cabeçalho;
+- Dicionário de variáveis disponibilizado pelo IBGE.
+
+#### Base de ligações municipais
+
+Arquivo:
+
+REGIC2018_Quest_Ligacoes_entre_Municipios.xlsx
+
+Abas:
+
+- BD_LIG_MUN_QUEST
+- Descrição das variáveis
+
+Estrutura identificada:
+
+- 67.376 registros;
+- 47 variáveis;
+- 1 linha de cabeçalho;
+- Dicionário de variáveis disponibilizado pelo IBGE.
+
+### Metodologia da pesquisa
+
+A REGIC identifica a hierarquia dos centros urbanos
+brasileiros e as relações de influência estabelecidas
+entre diferentes localidades.
+
+A pesquisa considera municípios isolados e Arranjos
+Populacionais como unidades de análise urbana.
+
+Os questionários investigaram destinos procurados
+pela população para diferentes finalidades de consumo
+de bens e serviços.
+
+Foram considerados nove temas provenientes dos
+questionários e um décimo tema derivado da pesquisa
+de Ligações Rodoviárias e Hidroviárias 2016.
+
+Os temas contemplados são:
+
+1. Vestuário e calçados;
+2. Móveis e eletroeletrônicos;
+3. Saúde de baixa e média complexidades;
+4. Saúde de alta complexidade;
+5. Ensino superior;
+6. Atividades culturais;
+7. Atividades esportivas;
+8. Aeroportos;
+9. Circulação de jornais;
+10. Transporte público coletivo.
+
+Os percentuais representam estimativas obtidas
+por meio da metodologia da pesquisa, não registros
+individuais de deslocamentos efetivamente realizados.
+
+### Índice de atração
+
+O Índice de Atração considera a população residente
+dos municípios de origem e os percentuais atribuídos
+aos respectivos destinos.
+
+Representação simplificada:
+
+IA(j) = soma de [P(i) × percentual(i,j)]
+
+Onde:
+
+- j: município ou unidade urbana de destino;
+- i: município ou unidade urbana de origem;
+- P(i): população de referência da origem;
+- percentual(i,j): participação atribuída ao destino,
+  expressa como proporção.
+
+O índice constitui um parâmetro comparativo de
+atratividade territorial.
+
+Não representa:
+
+- Quantidade efetiva de consumidores;
+- Número de viagens realizadas;
+- Volume financeiro de consumo;
+- Faturamento potencial;
+- Demanda comprovada por determinado produto.
+
+Os indicadores originais serão preservados com
+referência temporal de 2018.
+
+Não serão recalculados utilizando as estimativas
+populacionais de 2026.
+
+### Principais variáveis de interesse
+
+#### Base de atração
+
+| Variável | Descrição |
+|---|---|
+| CODMUN | Geocódigo do município |
+| NOME_MUN | Nome do município |
+| HIERAR_MUN | Hierarquia municipal |
+| INT_ARR | Participação em Arranjo Populacional |
+| HIERAR_CID | Código da hierarquia urbana |
+| NOME_HIERAR_CID | Nome da hierarquia urbana |
+| COD_ARR | Geocódigo do Arranjo Populacional |
+| NOME_ARR | Nome do Arranjo Populacional |
+| POP2018 | População municipal em 2018 |
+| IA | Índice de atração geral |
+| IA_Q1 | Índice de atração para vestuário e calçados |
+
+#### Base de ligações
+
+| Variável | Descrição |
+|---|---|
+| ID | Identificador da ligação |
+| MUN_ORIGEM | Geocódigo municipal de origem |
+| MUN_DESTINO | Geocódigo municipal de destino |
+| POP2018_O | População da origem em 2018 |
+| POP2018_D | População do destino em 2018 |
+| COD_ARR_O | Arranjo Populacional de origem |
+| COD_ARR_D | Arranjo Populacional de destino |
+| Q1 | Percentual estimado de deslocamentos para vestuário e calçados |
+| PERC_LIG | Participação estimada do destino nos deslocamentos gerais |
+| IA | Índice de atração geral da ligação |
+| IA_Q1 | Índice de atração temático da ligação |
+| X_ORIGEM | Longitude da sede municipal de origem |
+| Y_ORIGEM | Latitude da sede municipal de origem |
+| X_DESTINO | Longitude da sede municipal de destino |
+| Y_DESTINO | Latitude da sede municipal de destino |
+
+As demais variáveis originais permanecerão disponíveis
+nos arquivos brutos para consultas e análises futuras.
+
+### Priorização temática
+
+O indicador IA_Q1 será utilizado como principal
+indicador de atração comercial proveniente da REGIC,
+por representar a procura por vestuário e calçados.
+
+O indicador IA será utilizado como informação
+complementar de influência geral.
+
+A escolha de IA_Q1 considera sua proximidade temática
+com o segmento de moda e acessórios.
+
+Entretanto, o indicador não mede especificamente
+o consumo de óculos, relógios ou acessórios.
+
+Sua utilização constitui uma aproximação analítica
+(proxy), e não uma medida direta de demanda pelos
+produtos comercializados pela Chilli Beans.
+
+### Estratégia territorial
+
+O projeto adotará uma abordagem híbrida:
+
+- Município como unidade principal de integração;
+- Arranjos Populacionais como contexto regional;
+- Preservação dos códigos municipais originais;
+- Preservação dos vínculos com Arranjos Populacionais;
+- Preservação da hierarquia urbana de referência;
+- Separação entre indicadores municipais e agregações
+  regionais.
+
+Não serão atribuídos automaticamente indicadores
+integrais de um Arranjo Populacional a cada município
+que o compõe.
+
+Eventuais agregações regionais deverão respeitar
+a granularidade dos dados e evitar dupla contagem.
+
+### Auditoria preliminar de integridade
+
+Data da auditoria: 09/12/2026.
+
+| Indicador | Resultado |
+|---|---:|
+| Registros de atração | 5.277 |
+| Códigos de atração únicos | 5.277 |
+| Registros de ligações | 67.376 |
+| IDs de ligação únicos | 67.376 |
+| Códigos de atração duplicados | 0 |
+| IDs de ligação duplicados | 0 |
+| Municípios de origem | 5.503 |
+| Municípios de destino reconhecidos | 5.276 |
+| Categorias especiais de destino | 1 |
+| Arranjos identificados na base de atração | 266 |
+| Municípios vinculados a arranjos na base de atração | 892 |
+
+Nos indicadores Q1, PERC_LIG, IA e IA_Q1 da base
+de ligações, não foram identificados:
+
+- Valores nulos;
+- Valores não numéricos;
+- Valores negativos.
+
+### Cobertura territorial
+
+A comparação com a base territorial atual do projeto,
+composta por 5.571 municípios, apresentou:
+
+| Base | Correspondências | Cobertura |
+|---|---:|---:|
+| Atração | 5.276 | 94,7047% |
+| Origens | 5.503 | 98,7794% |
+| Destinos | 5.276 | 94,7047% |
+
+Foram identificados:
+
+- 68 municípios atuais ausentes como origem;
+- 295 municípios atuais ausentes na base de atração;
+- 295 municípios atuais ausentes como destino;
+- 1 código especial sem correspondência municipal.
+
+A metodologia oficial informa que 67 municípios
+foram excluídos da aplicação dos questionários
+em razão dos critérios de centralidade.
+
+A correspondência entre essa lista oficial e os
+municípios ausentes na auditoria ainda deverá
+ser confirmada.
+
+A diferença temporal entre a REGIC 2018 e a base
+territorial atual também deverá ser considerada.
+
+A ausência de registros não será interpretada
+automaticamente como ausência de atratividade
+comercial.
+
+### Validação cruzada do índice temático
+
+Foi realizada a comparação entre os valores oficiais
+de IA_Q1 da base de atração e a soma das contribuições
+de IA_Q1 da base de ligações, agrupadas por destino.
+
+Resultados:
+
+- Registros comparados: 5.277;
+- Registros não comparados: 0;
+- Divergências superiores a 0,01: 0;
+- Reconciliação dentro da tolerância: 100%.
+
+A tolerância absoluta de 0,01 foi adotada pelo projeto
+exclusivamente para auditoria numérica, não constituindo
+um parâmetro oficial do IBGE.
+
+Os índices oficiais não foram substituídos ou alterados.
+
+### Escalas dos indicadores
+
+| Variável | Escala observada |
+|---|---|
+| Q1 | Percentual entre 0 e 100 |
+| PERC_LIG | Proporção entre 0 e 1 |
+| IA | Índice de atração geral |
+| IA_Q1 | Índice de atração temático |
+
+As escalas originais serão preservadas.
+
+Eventuais conversões para apresentação visual
+deverão respeitar as respectivas unidades.
+
+### Categoria estatística especial
+
+Foi identificado o código 0, denominado
+"Outros / Não circula jornal".
+
+A Nota Metodológica da REGIC esclarece a existência
+da categoria "outros destinos" e a possibilidade
+de indicação de ausência de circulação de jornais.
+
+Resultados da investigação:
+
+| Indicador | Resultado |
+|---|---:|
+| Registros especiais na base de atração | 1 |
+| Ligações destinadas à categoria especial | 3.888 |
+| Ligações com destinos municipais | 63.488 |
+| Ligações especiais com Q1 positivo | 860 |
+| IA da categoria especial | 2.379.854,69235186 |
+| IA_Q1 da categoria especial | 1.394.139,12666667 |
+
+A categoria não possui população, hierarquia urbana,
+Arranjo Populacional ou coordenadas geográficas
+próprias.
+
+### Tratamento da categoria especial
+
+Foi aprovada a preservação integral dos registros
+associados ao código 0, com classificação explícita
+como categoria estatística especial.
+
+Na base de ligações, será criada a variável:
+
+destination_type
+
+Classificações previstas:
+
+- municipality: destino municipal reconhecido;
+- special_category: categoria estatística especial.
+
+Na base de atração será aplicada uma classificação
+equivalente.
+
+A categoria especial:
+
+- Será preservada nas bases processadas;
+- Participará das auditorias de integridade;
+- Não será considerada um município;
+- Não será utilizada em rankings municipais;
+- Não será representada em mapas territoriais;
+- Não receberá população ou coordenadas fictícias;
+- Não terá seus indicadores redistribuídos.
+
+Os percentuais originais não serão renormalizados
+em decorrência da exclusão da categoria especial
+das visualizações geográficas.
+
+Essa classificação constitui uma decisão metodológica
+do projeto, não uma variável original do IBGE.
+
+### Estratégia de integração
+
+A integração será realizada utilizando os geocódigos
+municipais do IBGE.
+
+Os códigos serão tratados como texto para manter
+compatibilidade com as demais fontes do projeto.
+
+A base territorial atual permanecerá como referência
+principal da integração.
+
+Todos os municípios da base territorial serão
+preservados, inclusive aqueles sem correspondência
+na REGIC.
+
+A ausência de indicadores será representada como
+indisponibilidade de informação, não como valor zero.
+
+As referências temporais serão mantidas separadamente:
+
+- REGIC: 2018;
+- Rendimento domiciliar: 2022;
+- Estimativa populacional: 2026.
+
+### Governança e utilização responsável
+
+A fonte é disponibilizada publicamente pelo IBGE
+e possui finalidade estatística e geográfica.
+
+O projeto deverá:
+
+- Identificar explicitamente o IBGE como fonte;
+- Preservar a metodologia original;
+- Informar o ano de referência dos indicadores;
+- Documentar transformações realizadas;
+- Evitar interpretações incompatíveis com a pesquisa;
+- Distinguir dados oficiais de indicadores derivados
+  pelo projeto.
+
+A análise geral dos termos de utilização do IBGE
+foi realizada nas etapas anteriores.
+
+A verificação específica das condições de utilização
+e divulgação dos arquivos da REGIC permanece pendente.
+
+### Limitações
+
+- Os indicadores possuem referência temporal de 2018;
+- Os padrões de consumo podem ter sofrido alterações;
+- Os percentuais são estimativas metodológicas;
+- Os índices não representam consumidores efetivos;
+- A pesquisa não mede diretamente o mercado de óculos
+  ou acessórios;
+- A cobertura territorial não é integral;
+- Alterações territoriais posteriores a 2018 podem
+  comprometer determinadas comparações;
+- A composição dos Arranjos Populacionais corresponde
+  ao contexto histórico da pesquisa;
+- As coordenadas representam sedes municipais,
+  não estabelecimentos comerciais;
+- A fonte não comprova isoladamente a viabilidade
+  de implantação de novas unidades comerciais.
+
+### Ferramentas utilizadas
+
+- Python;
+- openpyxl;
+- pathlib;
+- csv;
+- collections.
+
+### Scripts de inspeção e auditoria
+
+- scripts/inspect_regic.py
+- scripts/inspect_regic_dictionary.py
+- scripts/audit_regic.py
+- scripts/inspect_regic_special.py
+
+### Status da validação
+
+Etapas concluídas:
+
+- Identificação da fonte;
+- Obtenção dos arquivos;
+- Inspeção estrutural;
+- Leitura dos dicionários de variáveis;
+- Estudo da metodologia;
+- Auditoria preliminar de integridade;
+- Validação cruzada do índice IA_Q1;
+- Investigação da categoria especial;
+- Definição do tratamento da categoria especial.
+
+Pendências:
+
+- Confirmação dos municípios ausentes como origem;
+- Validação da composição dos Arranjos Populacionais;
+- Verificação específica da governança;
+- Transformação e classificação dos registros;
+- Auditoria final dos dados processados;
+- Integração com a base municipal do projeto.
+
+### Referências
+
+IBGE. Regiões de Influência das Cidades 2018.
+Rio de Janeiro: IBGE, 2020.
+
+IBGE. Regiões de Influência das Cidades 2018:
+Nota Metodológica.
+
+IBGE. Dicionários de variáveis das bases municipais
+de atração e ligações da REGIC 2018.

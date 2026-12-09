@@ -1091,3 +1091,178 @@ pelo IBGE na pesquisa de rendimento de 2022.
 
 Nenhum peso comercial ou classificação de
 atratividade foi atribuído aos municípios.
+
+---
+
+## DEC-024 — Estratégia de análise da influência regional
+
+**Data:** 09/12/2026
+**Status:** Aprovada
+**Categoria:** Inteligência territorial e comercial
+
+### Contexto
+
+Os limites administrativos dos municípios não
+representam necessariamente os limites dos
+mercados consumidores.
+
+A REGIC 2018 considera municípios isolados e
+Arranjos Populacionais na análise da rede urbana.
+
+### Decisão
+
+Adotar uma abordagem híbrida, preservando a
+granularidade municipal e incorporando o contexto
+dos Arranjos Populacionais.
+
+Utilizar as duas bases municipais da REGIC:
+
+- Atração de municípios.
+- Ligações entre municípios.
+
+### Diretrizes metodológicas
+
+- Preservar os indicadores originais do IBGE.
+- Manter 2018 como referência temporal da REGIC.
+- Priorizar a investigação de vestuário e calçados.
+- Manter os indicadores gerais como complemento.
+- Preservar todos os municípios da base territorial.
+- Respeitar a granularidade de cada indicador.
+- Evitar duplicidade de índices e populações.
+- Não substituir informações ausentes por zero.
+- Não recalcular os índices com a população de 2026.
+
+### Limitações
+
+- Os padrões de deslocamento são históricos.
+- Os índices não representam consumidores efetivos.
+- Vestuário e calçados são referências indiretas
+  para a investigação do segmento de acessórios.
+- Influência regional não comprova demanda comercial.
+- A presença da marca em um município não comprova
+  atendimento integral do Arranjo Populacional.
+
+### Objetivo estratégico
+
+Identificar centralidades comerciais e compreender
+suas relações territoriais como evidências
+complementares na investigação de possíveis
+oportunidades de expansão.
+
+---
+
+## DEC-025 — Tratamento de categorias especiais da REGIC 2018
+
+- Data: 09/12/2026
+- Status: Aprovada
+- Fonte relacionada: SRC-004 — REGIC 2018
+- Categoria: Engenharia de dados e metodologia analítica
+
+### Contexto
+
+Durante a auditoria de integridade das bases de atração
+e ligações municipais da REGIC 2018, foi identificado
+um registro com código municipal igual a 0, denominado
+"Outros / Não circula jornal".
+
+Esse registro representa uma categoria estatística
+especial, não correspondendo a um município ou
+Arranjo Populacional.
+
+A investigação identificou:
+
+- 1 registro especial na base de atração;
+- 3.888 ligações destinadas ao código 0;
+- 860 ligações com valores positivos na questão Q1;
+- Ausência de população, hierarquia urbana e
+  coordenadas geográficas próprias.
+
+A Nota Metodológica da REGIC 2018 esclarece a
+existência da categoria "outros destinos" e a
+possibilidade de indicação de ausência de circulação
+de jornais impressos.
+
+### Alternativas consideradas
+
+A. Excluir os registros associados ao código 0.
+
+B. Manter o código 0 como uma entidade municipal.
+
+C. Preservar os registros e classificá-los como
+   categoria estatística especial.
+
+### Decisão
+
+Foi aprovada a alternativa C.
+
+Os registros associados ao código 0 serão preservados
+nas bases processadas, mas classificados separadamente
+das entidades municipais.
+
+### Justificativa
+
+A decisão busca:
+
+- Preservar a integridade dos dados originais;
+- Garantir a rastreabilidade das informações;
+- Respeitar o significado estatístico dos registros;
+- Evitar distorções nas análises territoriais;
+- Permitir a reprodução das auditorias realizadas;
+- Evitar alterações artificiais nos indicadores
+  oficiais do IBGE.
+
+### Regras de implementação
+
+Na base de ligações, será criada a variável
+destination_type, com as seguintes classificações:
+
+- municipality: destino municipal reconhecido;
+- special_category: categoria estatística especial
+  associada ao código 0.
+
+Na base de atração, será aplicada uma classificação
+equivalente.
+
+Os registros especiais:
+
+- Serão preservados nas bases processadas;
+- Participarão das auditorias de integridade;
+- Não serão considerados municípios;
+- Não serão incluídos em rankings municipais;
+- Não serão representados em mapas territoriais;
+- Não receberão população ou coordenadas fictícias;
+- Não terão seus indicadores redistribuídos entre
+  outros municípios.
+
+Os percentuais e índices originais serão preservados,
+sem renormalização decorrente da exclusão da categoria
+especial das visualizações geográficas.
+
+### Impacto esperado
+
+Preservação dos 5.277 registros da base de atração
+e dos 67.376 registros da base de ligações.
+
+Separação analítica entre entidades geográficas e
+categorias estatísticas especiais.
+
+Maior confiabilidade das análises de atratividade
+comercial e oportunidades de expansão.
+
+### Limitações
+
+A categoria especial não permite identificar
+individualmente os destinos agrupados como "outros".
+
+Seus indicadores não representam demanda comercial
+atribuível a um território específico.
+
+A classificação proposta constitui uma decisão
+metodológica do projeto, não uma variável original
+do IBGE.
+
+### Referência metodológica
+
+IBGE. Regiões de Influência das Cidades 2018:
+Nota Metodológica, página 16.
+Arquivo: liv101729.pdf.
