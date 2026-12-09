@@ -686,3 +686,139 @@ dos dados e inteligência comercial.
 
 Fundação técnica inicial validada para continuidade
 do desenvolvimento incremental do MVP.
+
+---
+
+## DEC-019 - Delimitação dos polos comerciais e estrutura analítica
+
+**Data:** 09/12/2026
+
+**Status:** Aprovada
+
+### Contexto
+
+A análise de oportunidades de expansão não deve
+considerar exclusivamente a população e a quantidade
+de unidades existentes em determinado município.
+
+Também devem ser considerados indicadores de capacidade
+econômica e a distribuição espacial dos polos comerciais.
+
+### Decisão
+
+Priorizar três dimensões de investigação:
+
+- Potencial demográfico.
+- Potencial econômico.
+- Atratividade comercial.
+
+Adotar os shopping centers como primeiro tipo de polo
+comercial investigado no MVP.
+
+Permitir a inclusão futura de outros tipos de polos,
+como ruas comerciais, aeroportos e centros turísticos.
+
+### Estrutura analítica proposta
+
+Organizar as informações em três bases principais:
+
+- Presença territorial da marca.
+- Perfil socioeconômico municipal.
+- Polos comerciais.
+
+Utilizar o código municipal do IBGE como chave de
+relacionamento territorial entre as bases, mediante
+validação dos municípios.
+
+### Governança
+
+Permitir o uso interno de endereços e coordenadas
+quando necessários à análise espacial, respeitando
+as condições de utilização das fontes.
+
+Não publicar endereços individuais, informações de
+contato ou coordenadas precisas das unidades.
+
+### Limitações
+
+A ausência de uma unidade em determinado shopping
+não comprova uma oportunidade comercial viável.
+
+Indicadores demográficos e econômicos representam
+evidências para investigação, não garantias de demanda
+ou rentabilidade.
+
+A disponibilidade dos campos e as condições de uso
+das fontes ainda deverão ser validadas.
+
+### Resultado esperado
+
+Construir uma análise territorial capaz de identificar
+mercados e polos comerciais que apresentem características
+relevantes para uma investigação de expansão.
+
+---
+
+## DEC-020 - DEC-XXX — Adoção do IBGE como fonte oficial de dados territoriais e socioeconômicos
+
+- Data: 09/12/2026
+- Status: Aprovada com ressalvas
+
+### Contexto
+
+O projeto necessita de informações territoriais,
+demográficas e socioeconômicas para identificar
+mercados com potencial de investigação comercial.
+
+### Evidências analisadas
+
+- Documentação oficial da API de Localidades.
+- Documentação oficial da API SIDRA.
+- Termo de Uso e Política de Privacidade do IBGE.
+- Plano de Dados Abertos do IBGE 2024-2025.
+- Testes de acesso aos endpoints selecionados.
+
+### Decisão
+
+Adotar o IBGE como fonte oficial de informações
+territoriais e socioeconômicas para o MVP.
+
+Serão utilizadas inicialmente três bases:
+
+- Cadastro de municípios brasileiros.
+- Estimativas da população residente.
+- Distribuição populacional por classes de rendimento
+  nominal mensal domiciliar per capita.
+
+### Diretrizes de governança
+
+- Utilizar informações públicas e agregadas.
+- Preservar a identificação das fontes.
+- Registrar as datas de extração.
+- Preservar os períodos de referência.
+- Documentar as transformações realizadas.
+- Diferenciar indicadores oficiais de indicadores
+  elaborados pelo projeto.
+- Atribuir os créditos ao IBGE.
+
+### Limitações
+
+O Plano de Dados Abertos analisado corresponde
+ao biênio 2024-2025.
+
+A existência de uma edição posterior e as condições
+específicas de licenciamento permanecem pendentes
+de verificação.
+
+Os dados populacionais e de rendimento possuem
+períodos de referência distintos.
+
+O rendimento domiciliar per capita será utilizado
+como indicador indireto de capacidade econômica,
+não como medida exata do potencial de consumo.
+
+### Impacto esperado
+
+Possibilitar análises territoriais fundamentadas
+em dados oficiais, ampliando a capacidade de
+identificação de possíveis oportunidades de expansão.
