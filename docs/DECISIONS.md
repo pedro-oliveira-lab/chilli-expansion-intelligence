@@ -1266,3 +1266,169 @@ do IBGE.
 IBGE. Regiões de Influência das Cidades 2018:
 Nota Metodológica, página 16.
 Arquivo: liv101729.pdf.
+
+---
+
+## DEC-026 — Escopo dos Arranjos Populacionais no MVP
+
+- Data: 09/12/2026
+- Status: Aprovada
+- Fonte relacionada: SRC-004 — REGIC 2018
+- Categoria: Metodologia analítica e definição de escopo
+
+### Contexto
+
+A auditoria dos Arranjos Populacionais identificou
+informações complementares entre as bases de atração
+e ligações municipais da REGIC 2018.
+
+Resultados da consolidação:
+
+- 892 municípios vinculados na base de atração;
+- 880 municípios vinculados nas origens;
+- 892 municípios vinculados nos destinos;
+- 938 municípios vinculados após consolidação;
+- 46 municípios adicionais à base de atração;
+- 267 Arranjos Populacionais identificados;
+- Nenhum conflito entre códigos de arranjos informados;
+- Nenhum conflito entre nomes de arranjos informados.
+
+### Alternativas consideradas
+
+A. Validar integralmente a composição dos Arranjos
+   Populacionais utilizando o Anexo 4 da publicação
+   oficial da REGIC 2018.
+
+B. Utilizar os vínculos identificados nas duas bases,
+   documentando suas limitações e reservando a
+   validação integral para uma evolução futura.
+
+### Decisão
+
+Foi aprovada a alternativa B para o MVP.
+
+Os vínculos identificados nas duas bases serão
+consolidados e utilizados como contexto territorial
+complementar.
+
+A abordagem territorial híbrida anteriormente
+aprovada permanece válida.
+
+### Justificativa
+
+- Aproveitar as informações disponíveis nas fontes;
+- Preservar a granularidade municipal;
+- Evitar perda de informações complementares;
+- Manter a rastreabilidade dos vínculos;
+- Equilibrar rigor metodológico e prazo de entrega;
+- Evitar complexidade desnecessária no MVP.
+
+### Regras de implementação
+
+- Consolidar os vínculos das bases de atração,
+  origens e destinos;
+- Preservar os códigos e nomes originais dos arranjos;
+- Manter a referência temporal de 2018;
+- Permitir vínculos entre municípios de diferentes UFs;
+- Não duplicar indicadores municipais;
+- Não calcular indicadores agregados por arranjo
+  nesta versão;
+- Não interpretar ausência de vínculo identificado
+  como confirmação de município isolado.
+
+### Limitações
+
+Os 267 arranjos e 938 municípios representam
+a cobertura identificada nas bases analisadas.
+
+A composição integral dos arranjos não foi validada
+individualmente perante o Anexo 4.
+
+A auditoria não verificou divergências entre campos
+preenchidos e campos nulos.
+
+### Evoluções futuras
+
+- Validação integral da composição dos arranjos;
+- Construção de uma dimensão territorial de arranjos;
+- Consolidação de indicadores populacionais e
+  econômicos por arranjo;
+- Análise da presença comercial por arranjo;
+- Investigação de oportunidades de expansão regional;
+- Identificação de possíveis sobreposições de
+  mercados consumidores;
+- Avaliação de riscos de canibalização comercial.
+
+Essas evoluções deverão respeitar a granularidade
+dos indicadores e evitar dupla contagem.
+
+---
+
+## DEC-027 — Arquitetura de integração da REGIC
+
+- Data: 09/12/2026
+- Status: Aprovada e implementada
+- Fonte relacionada: SRC-004 — REGIC 2018
+- Categoria: Arquitetura e engenharia de dados
+
+### Contexto
+
+As bases de atração, ligações e Arranjos
+Populacionais apresentam granularidades distintas.
+
+A integração direta das ligações à base municipal
+poderia multiplicar registros e provocar dupla
+contagem de indicadores populacionais e econômicos.
+
+### Decisão
+
+Manter uma base principal com uma linha por
+município, integrando os indicadores de atração
+e os vínculos territoriais consolidados.
+
+A base de ligações será mantida separadamente,
+preservando sua granularidade origem-destino.
+
+### Regras implementadas
+
+- Integração utilizando o geocódigo municipal;
+- Preservação dos 5.571 municípios;
+- Preservação dos indicadores econômicos anteriores;
+- Preservação das referências temporais;
+- Distinção entre valores zero e dados ausentes;
+- Identificação da disponibilidade de atração;
+- Identificação da presença como origem;
+- Identificação dos vínculos com arranjos;
+- Exclusão da categoria especial da base municipal;
+- Preservação da categoria especial nas bases REGIC;
+- Ausência de agregações por Arranjo Populacional.
+
+### Resultado
+
+Arquivo gerado:
+
+data/processed/ibge_territorial_intelligence.csv
+
+- Municípios: 5.571;
+- Variáveis: 43;
+- Verificações estruturais aprovadas: 21;
+- Divergências no índice geral: 0;
+- Divergências no índice temático: 0;
+- Tolerância absoluta de reconciliação: 0,01.
+
+### Limitações
+
+A integração reúne informações com diferentes
+referências temporais.
+
+A correspondência por geocódigo não garante
+equivalência territorial integral entre os anos.
+
+A hierarquia urbana foi incorporada a partir
+da base de atração.
+
+Os vínculos com arranjos representam a cobertura
+identificada nas planilhas analisadas.
+
+Os indicadores não constituem uma previsão
+de demanda ou viabilidade comercial.

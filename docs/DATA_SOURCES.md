@@ -723,24 +723,35 @@ As referências temporais serão mantidas separadamente:
 
 ### Governança e utilização responsável
 
-A fonte é disponibilizada publicamente pelo IBGE
-e possui finalidade estatística e geográfica.
+- Data da validação: 09/12/2026
+- Status: Validada para o escopo do projeto
+
+A utilização dos dados da REGIC 2018 seguirá
+as condições gerais de utilização do IBGE,
+analisadas anteriormente neste projeto.
+
+Na verificação realizada, não foram identificadas
+condições específicas adicionais para a fonte.
 
 O projeto deverá:
 
 - Identificar explicitamente o IBGE como fonte;
-- Preservar a metodologia original;
+- Preservar os arquivos originais;
+- Respeitar a metodologia da pesquisa;
 - Informar o ano de referência dos indicadores;
-- Documentar transformações realizadas;
-- Evitar interpretações incompatíveis com a pesquisa;
-- Distinguir dados oficiais de indicadores derivados
-  pelo projeto.
+- Documentar todas as transformações realizadas;
+- Distinguir indicadores oficiais de indicadores
+  derivados pelo projeto;
+- Informar as limitações metodológicas;
+- Não sugerir vínculo institucional ou endosso
+  do IBGE ao projeto.
 
-A análise geral dos termos de utilização do IBGE
-foi realizada nas etapas anteriores.
+A utilização dos dados terá finalidade analítica,
+educacional e demonstrativa, compondo um estudo
+independente de inteligência de expansão comercial.
 
-A verificação específica das condições de utilização
-e divulgação dos arquivos da REGIC permanece pendente.
+A divulgação dos resultados deverá respeitar
+as condições gerais de utilização do IBGE.
 
 ### Limitações
 
@@ -774,6 +785,7 @@ e divulgação dos arquivos da REGIC permanece pendente.
 - scripts/inspect_regic_dictionary.py
 - scripts/audit_regic.py
 - scripts/inspect_regic_special.py
+- scripts/audit_regic_arrangements.py
 
 ### Status da validação
 
@@ -808,3 +820,167 @@ Nota Metodológica.
 
 IBGE. Dicionários de variáveis das bases municipais
 de atração e ligações da REGIC 2018.
+
+### Validação das ausências como origem
+
+Data da validação: 09/12/2026.
+
+A comparação entre a base territorial atual e os
+municípios de origem da REGIC 2018 identificou
+68 municípios sem correspondência.
+
+A lista foi comparada com o Anexo 5, página 185,
+da publicação principal da REGIC 2018.
+
+Resultados:
+
+- Municípios ausentes como origem: 68;
+- Exclusões metodológicas previstas pelo IBGE: 67;
+- Diferenças decorrentes da referência temporal: 1;
+- Ausências sem justificativa identificada: 0.
+
+O município adicional corresponde a Boa Esperança
+do Norte (MT), código IBGE 5101837, instalado em
+2025, posteriormente à referência da pesquisa.
+
+Reconciliação territorial:
+
+5.571 - 1 - 67 = 5.503 municípios de origem.
+
+A ausência como origem não implica ausência de
+atratividade comercial ou inexistência de
+indicadores como destino.
+
+Os municípios excluídos da aplicação dos
+questionários poderão apresentar indicadores
+de atração decorrentes das respostas fornecidas
+por outros municípios.
+
+A validação das ausências como origem foi
+concluída por comparação com a documentação
+oficial do IBGE.
+
+Referência:
+
+IBGE. Regiões de Influência das Cidades 2018.
+Anexo 5, página 185.
+
+### Auditoria dos Arranjos Populacionais
+
+Data da auditoria: 09/12/2026.
+
+Foi realizada a consolidação dos vínculos territoriais
+identificados nas bases de atração e ligações
+municipais da REGIC 2018.
+
+| Indicador | Resultado |
+|---|---:|
+| Municípios vinculados na atração | 892 |
+| Municípios vinculados nas origens | 880 |
+| Municípios vinculados nos destinos | 892 |
+| Municípios vinculados consolidados | 938 |
+| Municípios adicionais | 46 |
+| Arranjos identificados na atração | 266 |
+| Arranjos identificados após consolidação | 267 |
+| Conflitos entre códigos de arranjos informados | 0 |
+| Conflitos entre nomes de arranjos informados | 0 |
+
+A consolidação permitiu ampliar em aproximadamente
+5,16% a quantidade de municípios com vínculos
+identificados em relação à base de atração.
+
+Foram identificados vínculos territoriais que
+ultrapassam os limites das Unidades da Federação.
+
+### Escopo de utilização dos arranjos
+
+Para o MVP, os vínculos consolidados serão utilizados
+exclusivamente como contexto territorial complementar.
+
+Não serão produzidos indicadores agregados por
+Arranjo Populacional nesta versão.
+
+A composição integral dos arranjos, disponibilizada
+no Anexo 4 da publicação principal da REGIC 2018,
+será validada em uma evolução futura.
+
+A ausência de vínculo identificado não será
+interpretada automaticamente como confirmação
+de município isolado.
+
+A auditoria demonstrou consistência entre os vínculos
+preenchidos, mas não comprova cobertura integral
+da composição oficial dos arranjos.
+
+Script utilizado:
+
+scripts/audit_regic_arrangements.py
+
+Status:
+
+- Auditoria de consistência: concluída;
+- Consolidação investigativa: concluída;
+- Validação integral da composição: evolução futura;
+- Implementação na base processada: pendente.
+
+### Processamento e integração municipal
+
+Data de execução: 09/12/2026.
+
+Scripts utilizados:
+
+- scripts/process_regic.py
+- scripts/integrate_regic.py
+
+Arquivos processados:
+
+| Arquivo | Registros |
+|---|---:|
+| regic_attraction.csv | 5.277 |
+| regic_connections.csv | 67.376 |
+| regic_arrangements.csv | 938 |
+| ibge_territorial_intelligence.csv | 5.571 |
+
+A base municipal integrada possui 43 variáveis
+e reúne as fontes SRC-001, SRC-002, SRC-003
+e SRC-004.
+
+### Resultados da auditoria final da integração
+
+| Indicador | Resultado |
+|---|---:|
+| Municípios preservados | 5.571 |
+| Variáveis integradas | 43 |
+| Municípios com atração disponível | 5.276 |
+| Municípios sem registro de atração | 295 |
+| Municípios presentes como origem | 5.503 |
+| Municípios ausentes como origem | 68 |
+| Municípios com vínculo identificado | 938 |
+| Arranjos identificados | 267 |
+| Verificações estruturais aprovadas | 21 |
+| Divergências no índice geral | 0 |
+| Divergências no índice temático | 0 |
+| Categorias especiais na base municipal | 0 |
+
+A reconciliação dos índices IA e IA_Q1 foi
+realizada utilizando tolerância absoluta de 0,01.
+
+Todos os campos da base econômica anterior
+foram preservados durante a integração.
+
+Os indicadores indisponíveis foram mantidos
+como valores ausentes.
+
+A tabela de ligações permanece independente
+da base municipal, evitando multiplicação
+de registros e dupla contagem.
+
+### Status final
+
+Processamento e integração concluídos com sucesso
+dentro do escopo definido para o MVP.
+
+A validação integral da composição dos Arranjos
+Populacionais e a construção de indicadores
+regionais agregados permanecem reservadas
+para evoluções futuras.
