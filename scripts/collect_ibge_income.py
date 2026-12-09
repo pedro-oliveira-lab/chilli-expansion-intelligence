@@ -1,6 +1,12 @@
 import requests
+import json
+import csv
+import os
+
+from datetime import date
 
 # Fonte: SRC-003 — IBGE Rendimento Domiciliar
+
 url = (
     "https://apisidra.ibge.gov.br/values"
     "/t/10296"
@@ -38,7 +44,7 @@ for record in records:
         residents = 0
         converted_zeros += 1
 
-    elif original_value.isdigit():
+    elif original_value.lstrip("-").isdigit():
         residents = int(original_value)
 
     else:
@@ -212,3 +218,83 @@ print(
 
 print(f"Caso absoluto: {largest_absolute_case}")
 print(f"Caso relativo: {largest_relative_case}")
+
+# 9. Preparação do armazenamento
+
+os.makedirs("data/raw", exist_ok=True)
+os.makedirs("data/processed", exist_ok=True)
+
+collection_date = date.today().isoformat()
+
+raw_path = f"data/raw/ibge_income_{collection_date}.json"
+
+processed_path = "data/processed/ibge_income.csv"
+
+# 10. Armazenamento dos dados brutos
+
+with open(raw_path, "w", encoding="utf-8") as file:
+
+    json.dump(
+        income_data,
+        file,
+        ensure_ascii=False,
+        indent=4
+    )
+
+# 11. Verificação antes de salvar a base processada
+
+if (
+    not processed_records
+    or duplicates
+    or unexpected_values
+    or negative_values
+    or incomplete_territories
+    or max_absolute_difference > 3
+    or max_relative_difference > 0.2
+    or any(
+        item["declared_total"] <= 0
+        for item in total_divergences
+    )
+):
+    raise ValueError(
+        "Auditoria exige investigação. "
+        "JSON bruto salvo, CSV não atualizado."
+    )
+
+# 12. Armazenamento dos dados processados
+
+fieldnames = [
+    "territorial_level",
+    "ibge_code",
+    "territorial_name",
+    "reference_year",
+    "income_class_code",
+    "income_class_name",
+    "residents",
+    "original_value"
+]
+
+with open(
+    processed_path,
+    "w",
+    encoding="utf-8-sig",
+    newline=""
+) as file:
+
+    writer = csv.DictWriter(
+        file,
+        fieldnames=fieldnames
+    )
+
+    writer.writeheader()
+    writer.writerows(processed_records)
+
+# 13. Confirmação do armazenamento
+
+print("\n--- ARMAZENAMENTO ---")
+
+print(f"Arquivo bruto: {raw_path}")
+print(f"Arquivo processado: {processed_path}")
+print(f"Registros armazenados: {len(processed_records)}")
+
+print("\nArmazenamento concluído com sucesso!")

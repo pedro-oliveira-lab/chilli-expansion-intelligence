@@ -173,6 +173,30 @@ disponível para consumo.
 
 Os dados possuem referência temporal de 2022.
 
+### Resultado da integração
+
+**Status:** Coletada, auditada, processada e integrada.
+
+**Cobertura municipal:** 99,9820%.
+
+**Arquivo individual:**
+data/processed/ibge_income.csv
+
+**Arquivo integrado:**
+data/processed/ibge_enriched.csv
+
+**Scripts de integração e exportação:**
+- scripts/integrate_ibge_income.py
+- scripts/export_ibge_enriched.py
+
+A integração preserva todos os municípios da base
+territorial, sinalizando explicitamente a ausência
+de informações de rendimento.
+
+Os valores originais das classes de rendimento
+foram preservados após o tratamento dos caracteres
+especiais conforme a documentação oficial do SIDRA.
+
 ---
 
 ## Governança
@@ -218,3 +242,36 @@ Regra de transformação aprovada:
 
 Os demais símbolos documentados pelo SIDRA serão
 tratados conforme a necessidade de futuras coletas.
+
+### Resultados da auditoria de integridade
+
+- Registros recebidos: 66.852
+- Registros processados: 66.852
+- Chaves únicas: 66.852
+- Registros duplicados: 0
+- Zeros absolutos convertidos: 9.788
+- Valores inesperados: 0
+- Valores negativos identificados: 0
+- Municípios únicos: 5.570
+- Territórios incompletos: 0
+- Territórios com divergências nos totais: 3.159
+- Maior diferença absoluta: 3 pessoas
+- Maior diferença relativa: 0,193798%
+
+### Conclusão da auditoria
+
+Status: Aprovada com ressalvas para o MVP.
+
+Os valores originais serão preservados conforme
+a decisão metodológica registrada no DECISIONS.md.
+
+A origem das divergências permanece não confirmada.
+
+### Pendências
+
+- Armazenamento dos dados brutos em JSON.
+- Armazenamento dos dados tratados em CSV.
+- Integração com as fontes SRC-001 e SRC-002.
+- Identificação das divergências territoriais entre fontes.
+- Construção dos indicadores econômicos municipais.
+
