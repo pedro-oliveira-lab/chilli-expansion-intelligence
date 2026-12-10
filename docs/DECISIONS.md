@@ -2595,3 +2595,60 @@ scripts/build_market_comparison.py
 
 Investigação complementar de presença
 comercial, infraestrutura e turismo.
+
+---
+
+## DEC-045 — Investigação do localizador alternativo
+
+**Data:** 10/12/2026
+
+**Status:** Investigação encerrada — inconclusiva
+
+### Fonte investigada
+
+https://loja.chillibeans.com.br/onde-comprar
+
+### Objetivo
+
+Investigar a possível existência de uma fonte
+comercial complementar ao localizador utilizado
+na captura original.
+
+### Procedimentos
+
+- Inspeção visual da interface.
+- Análise das requisições Fetch/XHR.
+- Busca pelo endpoint comercial conhecido.
+- Inspeção dos erros no Console do navegador.
+
+### Evidências
+
+- Interface diferente do localizador original.
+- Problemas de renderização.
+- Falhas de resolução de domínio.
+- Erros de requisição HTTP.
+- Erros de execução JavaScript.
+- Erro de interpretação de resposta JSON.
+- Endpoint comercial conhecido não identificado
+  nas requisições observadas.
+
+### Limitações
+
+Não foi possível comprovar:
+
+- Existência de uma base comercial alternativa.
+- Separação cadastral entre óticas e lojas.
+- Descontinuação oficial da página.
+- Causa específica da falha do localizador.
+
+### Decisão
+
+Não utilizar a página alternativa como fonte
+de dados comerciais nesta versão do projeto.
+
+Preservar a captura original de 769 registros.
+
+Prosseguir com a investigação complementar
+por meio de fontes comerciais independentes.
+
+Nenhuma alteração nas bases processadas.
