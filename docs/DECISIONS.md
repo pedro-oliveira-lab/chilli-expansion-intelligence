@@ -2652,3 +2652,169 @@ Prosseguir com a investigação complementar
 por meio de fontes comerciais independentes.
 
 Nenhuma alteração nas bases processadas.
+
+---
+
+## DEC-046 — Ampliação dos ambientes comerciais
+
+**Data:** 10/12/2026
+
+**Status:** Aprovada
+
+### Decisão
+
+Incluir o comércio de rua como ambiente
+comercial elegível para investigação
+de oportunidades de expansão.
+
+A análise não ficará restrita a shopping
+centers, outlets e aeroportos.
+
+### Modelo conceitual
+
+Separar três dimensões comerciais:
+
+- Formato físico da operação.
+- Ambiente comercial.
+- Segmento da operação.
+
+Considerar estruturas compactas e operações
+temporárias como possibilidades exploratórias.
+
+### Limitações
+
+A existência de determinado formato não
+comprova sua disponibilidade comercial
+como modelo de franquia.
+
+A compatibilidade dos formatos com cada
+ambiente deverá ser investigada.
+
+### Impacto
+
+Nenhuma alteração na captura original
+ou nas bases comerciais processadas.
+
+A decisão será aplicada à camada
+complementar de inteligência comercial.
+
+### Evidência complementar — Eco Chilli
+
+Identificado formato modular Eco Chilli,
+lançado em 2022, com estrutura produzida
+a partir de plástico reciclado.
+
+O modelo foi desenvolvido para alcançar
+ambientes comerciais alternativos e
+municípios de menor porte.
+
+Em 2024, foram divulgadas aplicações
+em ambientes turísticos, parques e
+outros locais de lazer.
+
+### Aplicação no projeto
+
+Incluir o formato modular Eco Chilli
+como hipótese complementar na investigação
+de oportunidades comerciais.
+
+Investigar ambientes alternativos,
+independentemente da existência de
+shopping centers convencionais.
+
+### Limitações
+
+As informações identificadas são
+referentes aos anos de 2022 e 2024.
+
+Não foram confirmados os valores atuais
+de investimento, a disponibilidade do
+modelo de franquia ou sua rentabilidade.
+
+Não estabelecer cortes populacionais
+obrigatórios com base nas reportagens.
+
+### Fontes complementares
+
+Recicla Sampa — 18/04/2022
+https://www.reciclasampa.com.br/artigo/chilli-beans-inaugura-loja-feita-de-plastico-reciclado-em-sp
+
+Mercado&Consumo — 29/06/2024
+https://mercadoeconsumo.com.br/29/06/2024/noticias/novos-parceiros-expansao-e-posicionamento-motivam-expositores-na-abf-expo-2024/
+
+---
+
+## DEC-047 — Infraestrutura local de automação
+
+- Data: 2026-12-10
+- Status: Aprovada e implementada
+
+### Contexto
+
+O projeto necessita de uma camada de automação
+para investigação comercial, integração de fontes
+externas e utilização de inteligência artificial
+generativa.
+
+### Decisão
+
+Utilizar o n8n em ambiente local, executado por
+meio do Docker Desktop com backend WSL 2 e
+orquestração via Docker Compose.
+
+### Configuração
+
+- Docker: 29.10.1
+- Docker Compose: 5.8.1
+- n8n: 3.5.5
+- Banco de dados: SQLite
+- Contêiner: chilli-n8n
+- Volume: automation_n8n_data
+- Porta: 5678
+- Acesso restrito ao localhost
+- Fuso horário: America/Sao_Paulo
+- Configuração: automation/compose.yaml
+
+### Justificativa
+
+- Isolamento do ambiente de automação.
+- Reprodutibilidade da configuração.
+- Persistência dos dados.
+- Separação entre processamento Python e automação.
+- Redução da complexidade inicial do MVP.
+- Ausência de necessidade de hospedagem externa.
+
+### Validação
+
+- Execução bem-sucedida do contêiner hello-world.
+- Validação sintática do Docker Compose.
+- Inicialização do n8n.
+- Criação da conta proprietária.
+- Criação do primeiro workflow.
+- Validação de seis campos estruturados.
+- Confirmação do salvamento automático.
+- Preservação do workflow após reinicialização.
+- Nova execução bem-sucedida.
+
+### Limitações
+
+O ambiente destina-se ao desenvolvimento local,
+não à operação em produção.
+
+O executor Python interno não está disponível
+no contêiner.
+
+O modo interno de execução de tarefas apresenta
+aviso de descontinuação futura.
+
+A configuração de executores externos será
+avaliada conforme a necessidade do projeto.
+
+A persistência foi testada após reinicialização,
+mas não após recriação completa do contêiner.
+
+### Resultado
+
+Infraestrutura local operacional e disponível
+para construção dos workflows de inteligência
+comercial.

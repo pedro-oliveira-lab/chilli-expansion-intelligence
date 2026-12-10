@@ -1,0 +1,92 @@
+{
+  "name": "CHILLI | 01 - Market Research",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fd28c09f-3334-4a02-952b-f15727bada32",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "78a1939e-b7fe-4df5-9f56-38e5de302f2d",
+              "name": "ibge_code",
+              "value": "3507605",
+              "type": "string"
+            },
+            {
+              "id": "d41dc0f7-44c3-4a8a-b38a-a5731c46b609",
+              "name": "city",
+              "value": "Bragança Paulista",
+              "type": "string"
+            },
+            {
+              "id": "159dfa1e-6336-4329-b082-e5240d82b861",
+              "name": "state",
+              "value": "SP",
+              "type": "string"
+            },
+            {
+              "id": "ea3aec33-d4a3-4619-ba5b-64faf6939ece",
+              "name": "population",
+              "value": 186631,
+              "type": "number"
+            },
+            {
+              "id": "31bcd7a8-efd2-42b1-a192-df20edbf1193",
+              "name": "income_priority_1_count",
+              "value": 90934,
+              "type": "number"
+            },
+            {
+              "id": "967af20f-6539-4188-8b83-e12f0bf34d32",
+              "name": "commercial_records",
+              "value": 0,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f7b7b3b1-ceae-4dc0-9a36-571f3028467f",
+      "name": "01 - Market Input"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "01 - Market Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8c64e760-5cfb-4d04-b58d-fefd5aef1211",
+  "nodeGroups": [],
+  "id": "W6HOnod78z6KVmDn",
+  "tags": []
+}
