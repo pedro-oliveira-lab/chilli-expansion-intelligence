@@ -2504,3 +2504,94 @@ scripts/explore_commercial_opportunities.py
 Construção da matriz comparativa de mercados
 com base nas referências estatísticas observadas
 nos territórios com presença comercial.
+
+---
+
+## DEC-044 — Matriz comparativa de mercados
+
+**Data:** 10/12/2026
+
+**Status:** Aprovada e implementada
+
+### Resultados
+
+- 5.213 mercados comparados.
+- Seis indicadores classificados.
+- Quatro faixas comparativas.
+- Categoria separada para dados indisponíveis.
+- Cinco perspectivas de investigação.
+- 45 municípios distintos selecionados
+  para investigação exploratória.
+- Quatro mercados multidimensionais.
+- 35/35 validações aprovadas.
+- Quatro arquivos exportados.
+
+### Auditoria econômica
+
+A composição dos grupos A, B, C e D foi
+reconciliada com as faixas originais de renda
+nos municípios sem presença registrada.
+
+As três prioridades econômicas foram
+reconciliadas com os respectivos grupos.
+
+Resultado: 7/7 validações aprovadas.
+
+### Mercados multidimensionais
+
+- Macapá/AP.
+- Americana/SP.
+- Bragança Paulista/SP.
+- Barra Mansa/RJ.
+
+### Metodologia
+
+As faixas comparativas utilizam os quartis
+dos mercados com presença registrada.
+
+As perspectivas exploratórias utilizam
+a mediana como referência comparativa.
+
+Não foram atribuídos pesos ou pontuações
+de viabilidade comercial.
+
+Nenhum território foi excluído da matriz.
+
+### Divergência entre fontes comerciais
+
+Durante o desenvolvimento, foram identificadas
+indicações de estabelecimentos da Chilli Beans
+no Google em Macapá/AP e Americana/SP.
+
+Esses municípios não apresentam registros
+na captura do localizador oficial utilizada
+pelo projeto.
+
+A situação operacional dos estabelecimentos
+não foi confirmada.
+
+### Decisão de governança
+
+Preservar a captura original e os resultados
+derivados do localizador oficial.
+
+Não incorporar registros de fontes externas
+automaticamente à base comercial.
+
+Registrar divergências em uma camada
+complementar de verificação.
+
+Ausência de registro na fonte oficial não
+equivale à ausência comercial comprovada.
+
+A hipótese de cobertura nacional 27/27
+permanece condicionada à verificação.
+
+### Script
+
+scripts/build_market_comparison.py
+
+### Próxima etapa
+
+Investigação complementar de presença
+comercial, infraestrutura e turismo.
