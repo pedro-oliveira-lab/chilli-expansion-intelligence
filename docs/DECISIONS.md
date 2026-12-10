@@ -1980,3 +1980,81 @@ anos de referência, que devem ser preservados.
 
 A autorização de reutilização comercial permanece
 pendente.
+
+---
+
+## DEC-038 — Validação das malhas geográficas do IBGE
+
+**Data:** 10/12/2026
+
+**Status:** Implementada e validada
+
+### Objetivo
+
+Validar a estrutura e a correspondência das malhas
+geográficas oficiais com a base de inteligência
+comercial municipal.
+
+### Fonte
+
+SRC-005 — IBGE Malha Municipal Digital 2025.
+
+### Resultados da inspeção
+
+- 27 geometrias estaduais.
+- 5.573 geometrias municipais e equivalentes.
+- 5.571 códigos analíticos correspondentes.
+- 100% de correspondência territorial.
+- 27 unidades federativas correspondentes.
+- Nenhuma geometria ausente.
+- Nenhuma geometria vazia.
+- Nenhuma geometria inválida.
+- Códigos geográficos preenchidos e únicos.
+- Sistema de referência original EPSG:4674.
+- 16 de 16 validações preliminares aprovadas.
+
+### Registros geográficos adicionais
+
+- 4300001 — Área Operacional Lagoa Mirim.
+- 4300002 — Área Operacional Lagoa dos Patos.
+
+Os dois registros foram identificados conforme
+a documentação metodológica do IBGE.
+
+Não integram o universo analítico municipal.
+
+### Preservação da fonte
+
+Nenhum arquivo original foi alterado.
+
+Não foram realizadas correções geométricas,
+simplificações ou exclusões na fonte original.
+
+### Ambiente tecnológico
+
+- Python 3.14.2.
+- GeoPandas.
+- Pandas.
+- NumPy.
+- Shapely.
+- PyProj.
+- Pyogrio.
+- Matplotlib.
+
+As dependências foram registradas no requirements.txt.
+
+### Script
+
+scripts/inspect_geospatial.py
+
+### Limitações
+
+A validade geométrica não representa certificação
+legal dos limites territoriais.
+
+A correspondência dos códigos geográficos não
+comprova a localização física dos estabelecimentos
+comerciais.
+
+A autorização de reutilização dos dados comerciais
+permanece pendente.

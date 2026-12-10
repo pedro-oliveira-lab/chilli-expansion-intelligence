@@ -984,3 +984,126 @@ A validação integral da composição dos Arranjos
 Populacionais e a construção de indicadores
 regionais agregados permanecem reservadas
 para evoluções futuras.
+
+---
+
+## SRC-005 — IBGE Malha Municipal Digital 2025
+
+### Identificação
+
+- Instituição: IBGE
+- Produto: Malha Municipal Digital (MMD)
+- Ano de referência: 2025
+- Ano da publicação metodológica: 2026
+- Data de coleta: 10/12/2026
+- Método de coleta: Download manual
+- Status: Coletada e validada tecnicamente
+
+### Fonte oficial
+
+https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html?edicao=43129
+
+### Documentação
+
+Malha Municipal Digital e Áreas Territoriais 2025
+
+Notas metodológicas 01/2026 — Informações técnicas
+e legais para a utilização dos dados publicados.
+
+https://biblioteca.ibge.gov.br/visualizacao/livros/liv102268.pdf
+
+### Arquivos originais
+
+- BR_Municipios_2025.zip
+- BR_UF_2025.zip
+- liv102268.pdf
+
+### Armazenamento
+
+data/raw/ibge_geospatial_2025/
+
+Arquivos extraídos:
+
+- states/
+- municipalities/
+
+Os arquivos compactados originais foram preservados.
+
+### Características técnicas
+
+- Formato: Esri Shapefile
+- Geometria: Polygon / MultiPolygon
+- Sistema geodésico: SIRGAS 2000
+- Sistema de referência: EPSG:4674
+- Coordenadas: Latitude e Longitude
+- Codificação: UTF-8
+
+### Universo geográfico esperado
+
+Malha estadual:
+
+- 27 unidades federativas.
+
+Malha municipal:
+
+- 5.569 municípios.
+- 1 Distrito Federal.
+- 1 Distrito Estadual de Fernando de Noronha.
+- 2 áreas estaduais operacionais.
+- Total: 5.573 geocódigos.
+
+As áreas estaduais operacionais correspondem à
+Lagoa dos Patos e à Lagoa Mirim.
+
+### Chaves de integração
+
+Integração municipal:
+
+- CD_MUN: Código IBGE de sete dígitos.
+- Correspondência na base analítica: ibge_code.
+
+Integração estadual:
+
+- SIGLA_UF: Sigla da unidade federativa.
+- Correspondência na base analítica: state.
+
+### Governança e licença
+
+O IBGE disponibiliza a Malha Municipal Digital
+e seus produtos derivados sob licença compatível
+com Creative Commons BY 4.0.
+
+A licença permite distribuição, adaptação e criação
+de produtos derivados, inclusive para fins comerciais,
+mediante atribuição dos créditos à fonte original.
+
+Eventuais processos de generalização cartográfica
+deverão ser informados ao usuário final.
+
+Os arquivos LEIA-ME das duas malhas foram analisados
+e remetem à nota metodológica vigente.
+
+### Limitações
+
+- Os limites territoriais possuem caráter aproximado.
+- A malha não constitui demarcação legal oficial.
+- O IBGE não se responsabiliza por efeitos
+  indesejados decorrentes da utilização dos dados.
+- A integridade interna das geometrias ainda
+  deverá ser validada.
+- Os pontos representativos dos territórios não
+  correspondem à localização de estabelecimentos.
+
+### Aplicação no projeto
+
+- Construção do mapa executivo estadual.
+- Construção do mapa estratégico municipal.
+- Representação por círculos proporcionais.
+- Integração com indicadores comerciais.
+- Detalhamento territorial sob demanda.
+- Visualizações geoespaciais em Python e Power BI.
+
+### Atribuição prevista
+
+Fonte cartográfica: IBGE, Malha Municipal Digital 2025.
+Elaboração própria.
