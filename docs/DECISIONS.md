@@ -1909,3 +1909,74 @@ Os níveis de confiança são avaliações qualitativas,
 não probabilidades estatísticas.
 
 A autorização de reutilização comercial permanece pendente.
+
+---
+
+## DEC-037 — Construção da inteligência comercial municipal
+
+**Data:** 10/12/2026
+
+**Status:** Implementada e validada estruturalmente
+
+### Objetivo
+
+Integrar os indicadores territoriais, demográficos,
+econômicos e comerciais em uma base analítica municipal
+destinada aos estudos de presença e expansão comercial.
+
+### Metodologia
+
+- Agregação dos registros comerciais por código IBGE.
+- Preservação integral do universo territorial.
+- Adição de 13 indicadores comerciais.
+- Preservação dos 43 campos territoriais existentes.
+- Utilização da localização geográfica tratada.
+- Preservação de possíveis duplicidades.
+- Preservação dos formatos não identificados.
+- Utilização de valores nulos quando o cálculo
+  proporcional não for aplicável.
+
+### Resultados
+
+- 5.571 municípios.
+- 56 colunas analíticas.
+- 769 registros comerciais.
+- 481 registros de lojas.
+- 245 registros de quiosques.
+- 43 registros de formato não identificado.
+- 358 municípios com presença registrada.
+- 5.213 municípios sem presença registrada.
+- 279 municípios com registros de lojas.
+- 138 municípios com registros de quiosques.
+- 26 unidades federativas com presença registrada.
+- 25 de 25 validações estruturais aprovadas.
+
+### Contexto populacional
+
+- População total: 214.211.951 habitantes.
+- População em municípios com presença: 117.603.207.
+- População em municípios sem presença: 96.608.744.
+- Cobertura municipal: 6,43%.
+- Participação populacional dos municípios
+  com presença registrada: 54,90%.
+
+### Artefato gerado
+
+data/processed/municipal_commercial_intelligence.csv
+
+### Limitações
+
+A presença registrada não representa necessariamente
+estabelecimentos físicos distintos ou operações ativas.
+
+A população residente nos municípios com presença
+não representa consumidores efetivamente atendidos.
+
+A ausência de registros não comprova demanda reprimida
+ou oportunidade de expansão.
+
+Os indicadores territoriais possuem diferentes
+anos de referência, que devem ser preservados.
+
+A autorização de reutilização comercial permanece
+pendente.
