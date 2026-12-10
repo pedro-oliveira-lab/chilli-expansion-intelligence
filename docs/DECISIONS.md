@@ -2286,3 +2286,112 @@ serão exploradas posteriormente no Power BI.
 Desenvolvimento da metodologia de identificação
 e priorização de mercados para investigação
 de oportunidades de expansão.
+
+---
+
+## DEC-042 — Diagnóstico do perfil comercial
+
+**Data:** 10/12/2026
+
+**Status:** Aprovada e implementada
+
+### Objetivo
+
+Compreender as características demográficas,
+econômicas, regionais e comerciais dos territórios
+com presença registrada da Chilli Beans.
+
+### Universos analisados
+
+- Brasil: 5.571 territórios.
+- Com presença: 358 territórios.
+- Sem presença: 5.213 territórios.
+- Com lojas: 279 territórios.
+- Com quiosques: 138 territórios.
+
+Os universos de lojas e quiosques podem se sobrepor.
+
+### Prioridades econômicas
+
+1. Grupos B + C.
+2. Grupo D.
+3. Grupo A.
+
+A priorização representa uma hipótese comercial
+do projeto, não uma definição comprovada do
+perfil de consumidores da marca.
+
+Foram consideradas quantidades absolutas e
+participações percentuais, preservando o universo
+populacional original do indicador de renda.
+
+### Principais descobertas
+
+- População mediana dos territórios com presença:
+  148.219 habitantes.
+
+- População mediana dos territórios sem presença:
+  10.657 habitantes.
+
+- População mediana dos territórios com lojas:
+  160.841 habitantes.
+
+- População mediana dos territórios com quiosques:
+  284.390 habitantes.
+
+- Participação mediana municipal dos grupos B+C
+  nos territórios com presença: 42,82%.
+
+- Participação mediana municipal dos grupos B+C
+  nos territórios sem presença: 26,79%.
+
+- Índice mediano de atração comercial nos
+  territórios com presença: 111.046,44.
+
+- Intensidade comercial mediana nos territórios
+  com presença: 0,84 registro por 100 mil habitantes.
+
+- 359 territórios acima de 50 mil habitantes
+  sem presença registrada.
+
+- Maior território sem presença registrada:
+  518.442 habitantes.
+
+### Validações
+
+- Base: 19/19.
+- Resultados: 16/16.
+- Total: 35/35.
+- Seis arquivos exportados.
+- 65 estatísticas descritivas.
+- 15 perfis econômicos.
+
+### Limitações
+
+Os resultados representam associações descritivas,
+não relações causais ou comprovação de demanda.
+
+As referências temporais das fontes são distintas.
+
+A presença registrada não comprova desempenho
+financeiro ou situação operacional das unidades.
+
+Os indicadores da REGIC representam referências
+históricas de atração e hierarquia urbana.
+
+### Decisão metodológica
+
+Utilizar as características observadas nos
+mercados atuais como referências comparativas.
+
+Não estabelecer pesos, cortes obrigatórios ou
+pontuações de expansão nesta etapa.
+
+### Script
+
+scripts/diagnose_commercial_profile.py
+
+### Próxima etapa
+
+Investigação exploratória de mercados e
+identificação de evidências convergentes.
