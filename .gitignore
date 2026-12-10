@@ -26,3 +26,6 @@ data/processed/
 
 # Commercial record-level configuration
 config/chilli_municipality_overrides.json
+
+# Visualizações comerciais para análise interna
+dashboard/visuals/

@@ -2124,3 +2124,74 @@ permanece pendente.
 ### Script
 
 scripts/integrate_geospatial.py
+
+---
+
+## DEC-040 — Aprovação do mapa executivo estadual
+
+**Data:** 10/12/2026
+
+**Status:** Aprovada e implementada
+
+### Objetivo
+
+Representar a distribuição territorial dos registros
+comerciais da Chilli Beans em nível estadual.
+
+### Identidade visual
+
+Dark Business Intelligence.
+
+- Fundo escuro.
+- Vermelho vibrante como cor protagonista.
+- Limites estaduais definidos.
+- Círculos com áreas proporcionais.
+- Ranking estadual de concentração.
+- Indicadores estratégicos compactados lateralmente.
+- Protagonismo da representação cartográfica.
+
+### Resultados apresentados
+
+- 769 registros comerciais.
+- 26 das 27 UFs com presença registrada.
+- 358 territórios municipais com presença.
+- 29,39% dos registros concentrados em São Paulo.
+- 54,90% da população brasileira reside em
+  territórios municipais com presença registrada.
+
+### Validação
+
+10 de 10 validações aprovadas.
+
+### Versão aprovada
+
+V3 — Dark Business Intelligence.
+
+### Arquivos
+
+data/processed/geospatial/visuals/
+executive_presence_map_v3.png
+executive_presence_map_v3.svg
+
+### Script
+
+scripts/build_executive_map.py
+
+### Limitações
+
+Os círculos representam pontos territoriais,
+não coordenadas físicas dos estabelecimentos.
+
+A presença registrada não constitui confirmação
+independente de unidades em operação.
+
+A autorização de reutilização dos dados comerciais
+permanece pendente.
+
+### Decisão
+
+Encerrar os refinamentos visuais do mapa executivo
+para o MVP e avançar para a representação municipal.
+
+Pequenos ajustes estéticos poderão ser realizados
+na etapa final de apresentação do projeto.
