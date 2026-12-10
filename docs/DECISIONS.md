@@ -2395,3 +2395,112 @@ scripts/diagnose_commercial_profile.py
 
 Investigação exploratória de mercados e
 identificação de evidências convergentes.
+
+---
+
+## DEC-043 — Garimpo de oportunidades comerciais
+
+**Data:** 10/12/2026
+
+**Status:** Aprovada e implementada
+
+### Resultados
+
+- 5.213 territórios sem presença investigados.
+- Quatro perspectivas exploratórias.
+- 60 posições analisadas.
+- 46 municípios distintos identificados.
+- 12 municípios em múltiplas perspectivas.
+- Dois municípios em três perspectivas.
+- Quatro exceções demográficas identificadas.
+- 30/30 validações aprovadas.
+- Cinco arquivos exportados.
+
+### Destaques preliminares
+
+Macapá/AP:
+
+- 491.987 habitantes.
+- 124.820 pessoas dos grupos B+C.
+- Participação B+C de 28,37%.
+- Índice de atração comercial de 383.765,93.
+- Nenhum registro comercial municipal.
+- Nenhum registro nos demais membros
+  identificados do arranjo populacional.
+
+Americana/SP:
+
+- 248.392 habitantes.
+- 147.679 pessoas dos grupos B+C.
+- Participação B+C de 62,44%.
+- Índice de atração comercial de 279.976,15.
+- Nenhum registro comercial municipal.
+- Um registro em outro membro identificado
+  do arranjo populacional.
+
+### Teses preliminares
+
+Macapá representa uma hipótese de expansão
+territorial, com possibilidade de alcançar
+cobertura nas 27 unidades federativas.
+
+Americana representa uma hipótese de expansão
+regional, sustentada inicialmente por seus
+indicadores econômicos e comerciais.
+
+Nenhum dos municípios constitui uma
+recomendação definitiva de abertura.
+
+### Contexto territorial
+
+A ausência de registros em um município
+não implica ausência de presença regional.
+
+Os arranjos populacionais identificados
+serão utilizados como contexto complementar,
+respeitando as limitações de cobertura da base.
+
+### Incorporação da dimensão turística
+
+Aprovada a inclusão do turismo como dimensão
+complementar da inteligência de expansão.
+
+A decisão decorre das características observadas
+nos quatro menores territórios com presença:
+
+- Fernando de Noronha/PE.
+- Confins/MG.
+- Tibau do Sul/RN.
+- Cairu/BA.
+
+Serão investigados:
+
+- Destinos turísticos.
+- Eventos e turismo de negócios.
+- Circulação aeroportuária.
+- Fluxos de visitantes não residentes.
+- Infraestrutura comercial associada.
+
+A relevância turística dos mercados candidatos
+deverá ser verificada por fontes documentadas.
+
+Não serão presumidos fluxos, volumes de
+consumidores ou viabilidade comercial.
+
+### Metodologia
+
+A convergência entre perspectivas representa
+um instrumento exploratório, não uma
+pontuação definitiva de expansão.
+
+Nenhum peso ou corte obrigatório foi definido.
+
+### Script
+
+scripts/explore_commercial_opportunities.py
+
+### Próxima etapa
+
+Construção da matriz comparativa de mercados
+com base nas referências estatísticas observadas
+nos territórios com presença comercial.
