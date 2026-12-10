@@ -2195,3 +2195,94 @@ para o MVP e avançar para a representação municipal.
 
 Pequenos ajustes estéticos poderão ser realizados
 na etapa final de apresentação do projeto.
+
+---
+
+## DEC-041 — Aprovação do mapa estratégico municipal
+
+**Data:** 10/12/2026
+
+**Status:** Aprovada e implementada
+
+### Objetivo
+
+Representar a distribuição dos registros comerciais
+da Chilli Beans em nível municipal, permitindo
+identificar concentrações territoriais e áreas
+que justificam investigação comercial.
+
+### Identidade visual
+
+Continuidade da identidade Dark Business Intelligence
+estabelecida no mapa executivo estadual.
+
+### Metodologia
+
+- Utilização das geometrias oficiais do IBGE.
+- Representação em pontos municipais representativos.
+- Área dos círculos proporcional ao número de registros.
+- Escala dos círculos: 12.
+- Opacidade dos círculos: 80%.
+- Exibição dos limites estaduais.
+- Omissão das divisas municipais na escala nacional.
+- Ranking dos seis municípios com mais registros.
+
+### Resultados
+
+- 5.571 territórios municipais analisados.
+- 358 territórios com presença registrada.
+- 5.213 territórios sem presença registrada.
+- 769 registros comerciais representados.
+- 6,43% de presença territorial.
+- 54,90% da população brasileira reside em
+  territórios com presença registrada.
+
+### Validação
+
+15 de 15 validações aprovadas.
+
+### Versão aprovada
+
+V1 — Além das capitais.
+
+A primeira versão foi aprovada visualmente
+e tecnicamente, sem necessidade de novas iterações.
+
+### Arquivos
+
+data/processed/geospatial/visuals/
+strategic_presence_map_v1.png
+strategic_presence_map_v1.svg
+
+### Script
+
+scripts/build_strategic_map.py
+
+### Limitações
+
+Os pontos representam territórios municipais,
+não a localização física dos estabelecimentos.
+
+A sobreposição de círculos em regiões metropolitanas
+é uma limitação da representação em escala nacional.
+
+Pequenos ajustes de espaçamento visual foram
+considerados não impeditivos para o MVP.
+
+A ausência de registros comerciais não caracteriza,
+isoladamente, uma oportunidade de expansão.
+
+### Decisões complementares
+
+A representação por volume absoluto de registros
+foi escolhida para o mapa estratégico municipal.
+
+As perspectivas de perfil comercial predominante
+e intensidade comercial por 100 mil habitantes
+serão exploradas posteriormente no Power BI.
+
+### Próxima etapa
+
+Desenvolvimento da metodologia de identificação
+e priorização de mercados para investigação
+de oportunidades de expansão.
