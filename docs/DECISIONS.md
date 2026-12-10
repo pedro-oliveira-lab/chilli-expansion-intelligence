@@ -1554,3 +1554,358 @@ permanecerá documentada para investigação futura.
 
 As condições de reutilização dos dados
 permanecem como questão de governança.
+
+---
+
+## DEC-030 — Estratégia de captura comercial do MVP
+
+**Data:** 09/12/2026
+
+**Status:** Aprovada
+
+### Decisão
+
+Priorizar uma captura pontual das unidades comerciais
+apresentadas no localizador oficial da Chilli Beans
+para a construção do MVP.
+
+### Justificativa
+
+- Reduzir a complexidade inicial do projeto.
+- Priorizar a entrega da análise territorial.
+- Validar a integração entre dados comerciais e
+  indicadores do IBGE.
+- Evitar o desenvolvimento prematuro de automações.
+
+### Evolução futura
+
+Implementar uma rotina recorrente de atualização
+utilizando Python e n8n, condicionada à verificação
+das condições de utilização da fonte.
+
+A rotina poderá permitir:
+
+- Armazenamento de snapshots históricos.
+- Identificação de novos registros.
+- Identificação de registros ausentes.
+- Monitoramento de alterações cadastrais.
+- Investigação de mudanças de formato comercial.
+- Atualização dos indicadores territoriais.
+
+### Restrições
+
+A ausência ou inclusão de um registro na fonte não
+comprova o fechamento ou a abertura de uma unidade.
+
+A captura pontual não implica autorização para
+coleta automatizada recorrente.
+
+A publicação dos resultados deverá priorizar
+indicadores agregados, sem divulgar contatos ou
+endereços individuais das unidades.
+
+---
+
+## DEC-031 — Primeira captura comercial
+
+**Data:** 09/12/2026
+
+**Status:** Captura realizada, aguardando auditoria.
+
+### Evidências
+
+- Total apresentado no localizador: 769 unidades.
+- Carregamento incremental: 24 cartões por lote,
+  conforme comportamento observado.
+- Total de cartões carregados: 769.
+- Total de registros no arquivo JSON: 769.
+- Diferença quantitativa: 0.
+
+### Procedimento
+
+Carregamento manual dos cartões disponibilizados
+no localizador oficial e extração seletiva dos
+elementos HTML presentes no navegador.
+
+Não foram realizadas requisições adicionais
+pelo comando de extração.
+
+### Arquivo
+
+data/raw/chilli_beans/commercial_snapshot_2026-12-09.json
+
+### Campos capturados
+
+- name
+- tag
+
+### Governança e limitações
+
+- Telefones e links de WhatsApp não foram coletados.
+- Endereços individuais não foram coletados.
+- A captura representa os registros apresentados
+  pelo localizador na data observada.
+- A quantidade não comprova o status operacional
+  das unidades.
+- A correspondência quantitativa não comprova
+  ausência de duplicidades.
+- A autorização de reutilização permanece pendente.
+- A automação recorrente permanece fora do MVP.
+
+---
+
+## DEC-032 — Normalização de unidades federativas
+
+**Data:** 09/12/2026
+
+**Status:** Inconsistência identificada; correção proposta.
+
+### Evidência
+
+A primeira auditoria comercial identificou:
+
+- 769 registros capturados.
+- 768 registros interpretados.
+- 1 registro rejeitado.
+
+O registro de índice 493 apresenta:
+
+- Nome: Sj da Boa Vista
+- Etiqueta: Loja · Sao Joao da Boa Vista – SÃO PAULO
+
+A rejeição ocorreu porque o campo de UF contém
+o nome completo do estado, em vez da sigla.
+
+### Proposta
+
+Implementar uma função reutilizável de normalização
+de unidades federativas, reconhecendo siglas e
+nomes completos, independentemente de acentuação
+e capitalização.
+
+### Restrições
+
+- Preservar integralmente o snapshot original.
+- Não inferir UFs desconhecidas.
+- Validar a correspondência municipal com o IBGE.
+- Reexecutar a auditoria após a implementação.
+
+---
+
+## DEC-033 — Normalização de unidades federativas
+
+**Data:** 09/12/2026
+
+**Status:** Implementada e validada no snapshot comercial.
+
+### Evidência inicial
+
+- 769 registros capturados.
+- 768 registros interpretados.
+- 1 registro rejeitado.
+
+O registro de índice 493 apresentava:
+
+- Nome: Sj da Boa Vista
+- Etiqueta: Loja · Sao Joao da Boa Vista – SÃO PAULO
+
+A rejeição ocorreu porque a UF estava representada
+pelo nome completo do estado, em vez da sigla.
+
+### Implementação
+
+Foi criada a função normalize_state() no módulo
+normalization.py.
+
+A função reconhece as 27 unidades federativas
+por siglas ou nomes completos, considerando
+variações de acentuação, capitalização e espaços.
+
+Valores desconhecidos retornam None.
+
+O script audit_chilli_snapshot.py passou a registrar
+as transformações e reconciliar automaticamente
+a distribuição estadual com o localizador.
+
+### Resultados
+
+- Registros originais: 769.
+- Registros interpretados: 769.
+- Registros rejeitados: 0.
+- Transformações de UF: 1.
+- Divergências estaduais: 0.
+- Validações aprovadas: 7 de 7.
+- Lojas: 481.
+- Quiosques: 245.
+- Formatos não identificados: 43.
+- Municípios distintos na fonte: 368.
+- UFs identificadas: 26.
+- Assinaturas distintas: 762.
+- Localizações candidatas: 750.
+- Possíveis duplicidades: 7.
+
+### Governança e limitações
+
+O snapshot original permanece inalterado.
+
+A reconciliação quantitativa não comprova
+a existência de 769 operações físicas distintas.
+
+As assinaturas repetidas não foram excluídas.
+
+Os formatos não identificados foram preservados.
+
+A correspondência municipal com o IBGE permanece
+pendente, assim como a autorização de reutilização
+da fonte.
+
+---
+
+## DEC-034 — Preservação dos registros comerciais no MVP
+
+**Data:** 09/12/2026
+
+**Status:** Aprovada.
+
+### Contexto
+
+A auditoria comercial identificou:
+
+- 769 registros interpretados.
+- 762 assinaturas distintas.
+- 750 localizações candidatas.
+- 7 ocorrências de assinaturas repetidas.
+- 43 registros com formato não identificado.
+
+### Decisão
+
+Preservar integralmente os 769 registros
+disponibilizados pelo localizador oficial.
+
+Não realizar deduplicação automática nem
+inferir formatos comerciais não identificados.
+
+### Justificativa
+
+Um mesmo empreendimento comercial pode comportar
+mais de uma operação da marca.
+
+A repetição de uma assinatura não constitui
+evidência suficiente de duplicidade física.
+
+A investigação individual dessas ocorrências
+não é prioritária para o objetivo atual do MVP.
+
+### Limitações
+
+Os indicadores representam registros da fonte,
+não operações físicas independentemente verificadas.
+
+A investigação das ambiguidades comerciais
+fica reservada para uma evolução futura do projeto.
+
+A autorização de reutilização da fonte
+permanece pendente.
+
+---
+
+## DEC-035 — Tratamento de inconsistências geográficas comerciais
+
+**Data:** 09/12/2026
+
+**Status:** Aprovada
+
+### Contexto
+
+Durante a integração da base comercial com a referência
+territorial do IBGE, foi identificado um registro cujo
+município e unidade federativa apresentavam incompatibilidade.
+
+O localizador comercial informava Itaituba - SP, enquanto
+o mapa vinculado ao próprio registro indicava Itaituba - PA.
+
+### Decisão
+
+- Preservar integralmente o snapshot comercial original.
+- Manter a unidade federativa declarada pela fonte.
+- Registrar separadamente a unidade federativa geográfica.
+- Utilizar o código IBGE 1503606 para a associação territorial
+  do registro 602.
+- Documentar a evidência utilizada para cada correção.
+- Não aplicar correções geográficas por mera suposição.
+
+### Justificativa
+
+Garantir precisão territorial, rastreabilidade e
+reprodutibilidade, evitando que inconsistências cadastrais
+comprometam os indicadores de presença comercial e as
+análises de oportunidades de expansão.
+
+### Limitações
+
+A validação geográfica não constitui confirmação
+independente do funcionamento atual da unidade nem
+autorização para reutilização da base comercial.
+
+---
+
+## DEC-036 — Conclusão da integração comercial e territorial
+
+**Data:** 10/12/2026
+
+**Status:** Implementada e validada estruturalmente
+
+### Resultados
+
+- 769 registros comerciais preservados.
+- 752 associações municipais automáticas.
+- 17 associações por dicionário de exceções.
+- 358 municípios distintos associados.
+- 26 unidades federativas representadas.
+- 100% de cobertura da associação municipal.
+- 20 de 20 validações estruturais aprovadas.
+- 762 assinaturas comerciais distintas.
+- 14 registros envolvidos em assinaturas repetidas.
+- 15 associações manuais com confiança alta.
+- 2 associações manuais com confiança média.
+
+### Tratamento geográfico
+
+Foi realizada uma associação interestadual para o
+registro de Itaituba, originalmente declarado em SP
+e associado geograficamente ao PA.
+
+A distribuição original foi preservada separadamente
+da distribuição territorial tratada.
+
+### Preservação dos registros
+
+Nenhum registro comercial foi excluído.
+
+Foi identificado um forte indício de duplicidade
+cadastral em São João da Boa Vista, não detectado
+pelas assinaturas comerciais originais.
+
+Os registros foram preservados conforme a estratégia
+de desenvolvimento do MVP.
+
+### Artefato gerado
+
+data/processed/chilli_beans/commercial_municipalities.csv
+
+- 769 registros.
+- 22 colunas.
+
+### Limitações
+
+A cobertura de 100% representa a associação dos
+registros comerciais à referência territorial,
+não a confirmação independente de todas as localizações.
+
+Os registros publicados não representam necessariamente
+estabelecimentos físicos distintos ou operações ativas.
+
+Os níveis de confiança são avaliações qualitativas,
+não probabilidades estatísticas.
+
+A autorização de reutilização comercial permanece pendente.

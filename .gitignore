@@ -23,3 +23,6 @@ Desktop.ini
 # Bases de dados de uso interno
 data/raw/
 data/processed/
+
+# Commercial record-level configuration
+config/chilli_municipality_overrides.json
