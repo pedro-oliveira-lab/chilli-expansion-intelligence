@@ -2818,3 +2818,164 @@ mas não após recriação completa do contêiner.
 Infraestrutura local operacional e disponível
 para construção dos workflows de inteligência
 comercial.
+
+---
+
+## DEC-048 - Implementação da automação de investigação comercial
+
+Data: 2026-12-10
+
+### Contexto
+
+A investigação de mercados sem registros na base comercial
+original identificou a necessidade de consultar evidências
+externas antes de caracterizar possíveis oportunidades
+de expansão.
+
+A ausência de registros na fonte original não representa,
+necessariamente, ausência de operações comerciais.
+
+### Arquitetura implementada
+
+Foi desenvolvido um workflow local no n8n, denominado
+CHILLI | 01 - Market Research, composto pelas seguintes etapas:
+
+- Manual Trigger: início manual da investigação.
+- Market Input: identificação territorial e indicadores
+  municipais provenientes da base analítica.
+- Evidence Search: pesquisa de evidências públicas via
+  API da Tavily.
+- Evidence Analysis: interpretação estruturada das
+  evidências por inteligência artificial generativa.
+- Evidence Validation: validação determinística dos
+  resultados utilizando JavaScript.
+
+### Decisão tecnológica
+
+A pesquisa de evidências e a interpretação por inteligência
+artificial foram separadas em componentes independentes.
+
+A Tavily é responsável pela recuperação das fontes externas.
+
+O Gemini é responsável pela interpretação, classificação
+e identificação de hipóteses comerciais.
+
+O modelo utilizado na última execução validada foi
+gemini-3.1-flash-lite.
+
+Essa arquitetura permite substituir componentes futuramente
+sem necessariamente reconstruir todo o workflow.
+
+### Governança da inteligência artificial
+
+Foram estabelecidos os seguintes princípios:
+
+- Utilizar exclusivamente as evidências fornecidas.
+- Preservar a identidade territorial investigada.
+- Não alterar os registros da base comercial original.
+- Diferenciar evidências, indícios e hipóteses.
+- Não interpretar relevância da pesquisa como
+  confiabilidade da fonte.
+- Não confirmar autonomamente operações comerciais.
+- Preservar a rastreabilidade das fontes.
+- Minimizar a exposição de dados pessoais.
+- Exigir validação humana antes da publicação.
+
+Princípio orientador:
+
+A IA interpreta.
+O código verifica.
+O humano decide.
+
+### Validação determinística
+
+Foi implementado o Evidence Validation V1.0 para verificar:
+
+- Integridade estrutural do JSON.
+- Identidade municipal.
+- Preservação dos registros comerciais.
+- Correspondência dos identificadores das evidências.
+- Consistência das classificações e respectivas contagens.
+- Rastreabilidade das operações candidatas.
+- Reconstrução das URLs a partir das fontes originais.
+- Governança e obrigatoriedade de validação humana.
+
+Também foram implementados alertas relacionados à
+classificação comercial, força das evidências, referências
+temporais e possível exposição de informações pessoais.
+
+### Evolução para Evidence Validation V1.1
+
+Durante os testes, foi identificada uma variação linguística
+na classificação de relevância produzida pelo modelo:
+
+- Valor recebido: inconclusiva.
+- Valor padronizado: inconclusivo.
+
+Foi implementada uma normalização controlada para tratar
+essa equivalência sem modificar o significado da classificação.
+
+A transformação permanece registrada na saída da validação,
+preservando a rastreabilidade do valor original.
+
+Os critérios de integridade territorial e comercial
+não foram flexibilizados.
+
+### Resultados dos testes
+
+Macapá - AP:
+
+- Versão do validador: 1.0.
+- Evidências recebidas: 5.
+- Verificações aprovadas: 21 de 21.
+- Falhas: 0.
+- Ressalvas: 5.
+- Resultado: aprovado_com_ressalvas.
+
+Bragança Paulista - SP:
+
+- Versão do validador: 1.1.
+- Evidências recebidas: 5.
+- Verificações aprovadas: 19 de 19.
+- Falhas: 0.
+- Ressalvas: 2.
+- Normalizações registradas: 1.
+- Resultado: aprovado_com_ressalvas.
+
+Durante os testes, o validador também identificou uma
+inconsistência de UF na entrada municipal e inconsistências
+na classificação de relevância.
+
+Esses resultados demonstram o funcionamento dos mecanismos
+de validação nos cenários testados, sem representar uma
+validação universal da automação.
+
+### Limitações
+
+A aprovação técnica não confirma a existência, quantidade,
+formato ou funcionamento atual das operações comerciais.
+
+A qualidade das análises permanece condicionada à qualidade,
+atualidade e abrangência das evidências recuperadas.
+
+A minimização de dados pessoais por padrões textuais não
+garante a remoção integral de informações pessoais.
+
+As investigações permanecem sujeitas à revisão humana.
+
+### Decisão de escopo
+
+O Evidence Validation V1.1 foi considerado suficiente
+para a continuidade do MVP.
+
+Novos refinamentos serão avaliados conforme necessidades
+identificadas durante as próximas investigações.
+
+### Próxima etapa
+
+Implementar a persistência estruturada dos resultados,
+preservando o histórico das investigações e preparando
+a integração com o ambiente analítico.
+
+A base comercial original permanecerá independente
+das evidências externas.
