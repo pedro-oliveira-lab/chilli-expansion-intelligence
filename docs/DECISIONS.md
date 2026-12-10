@@ -2058,3 +2058,69 @@ comerciais.
 
 A autorização de reutilização dos dados comerciais
 permanece pendente.
+
+---
+
+## DEC-039 — Integração da inteligência geoespacial
+
+**Data:** 10/12/2026
+
+**Status:** Implementada e validada
+
+### Objetivo
+
+Integrar os indicadores de inteligência comercial
+às geometrias territoriais oficiais do IBGE.
+
+### Decisões técnicas
+
+- Utilização do formato GeoPackage.
+- Projeção SIRGAS 2000 / Brazil Albers.
+- Sistema de referência EPSG:10857.
+- Pontos calculados por representative_point().
+- Preservação das geometrias sem simplificação.
+- Exclusão das áreas operacionais apenas do
+  universo analítico municipal.
+
+### Resultado
+
+Arquivo:
+
+data/processed/geospatial/commercial_geospatial.gpkg
+
+Tamanho: 332,61 MiB.
+
+Camadas:
+
+- states: 27 registros.
+- municipalities: 5.571 registros.
+- state_points: 27 registros.
+- municipality_points: 5.571 registros.
+
+### Validações
+
+- 24 de 24 validações aprovadas.
+- 769 registros comerciais preservados.
+- 481 registros classificados como lojas.
+- 245 registros classificados como quiosques.
+- 43 registros sem formato identificado.
+- 358 territórios municipais com presença registrada.
+- 26 UFs com presença registrada.
+- População total preservada: 214.211.951.
+- Pontos representativos dentro dos territórios.
+- Releitura das quatro camadas aprovada.
+
+### Limitações
+
+Os pontos representativos não correspondem
+às coordenadas físicas dos estabelecimentos.
+
+Os registros comerciais não constituem uma
+confirmação independente de unidades em operação.
+
+A autorização de reutilização dos dados comerciais
+permanece pendente.
+
+### Script
+
+scripts/integrate_geospatial.py
