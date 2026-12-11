@@ -245,12 +245,16 @@ estruturado em três perspectivas complementares.
 Apresenta a distribuição nacional dos registros comerciais,
 indicadores territoriais e concentração por unidade federativa.
 
+![Visão Executiva](docs/images/01_visao_executiva.png)
+
 ### 02 — Onde crescer?
 
 **Inteligência de expansão**
 
 Apresenta os mercados candidatos, as três frentes estratégicas
 e a exploração interativa dos indicadores por UF e município.
+
+![Inteligência de Expansão](docs/images/02_inteligencia_expansao.png)
 
 ### 03 — Além dos dados.
 
@@ -260,8 +264,13 @@ Apresenta a metodologia automatizada de investigação,
 os resultados do estudo piloto e a contribuição da
 validação humana.
 
+![Inteligência Artificial](docs/images/03_inteligencia_artificial.png)
+
 As três páginas foram submetidas a testes visuais e
 funcionais no Power BI Desktop.
+
+As imagens apresentam uma visão estática do dashboard,
+preservando os resultados agregados do estudo independente.
 
 ## 10 | Arquitetura do projeto
 
