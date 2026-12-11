@@ -3164,3 +3164,72 @@ do novo documento e a acumulação do histórico nos CSVs.
 A IA interpreta.
 O código verifica.
 O humano decide.
+
+---
+
+### DEC-050 - Integração da validação humana à inteligência comercial
+
+**Data:** 11/12/2026
+
+**Status:** Implementado e validado tecnicamente.
+
+#### Contexto
+
+As investigações automatizadas identificaram indícios de
+presença comercial em municípios sem registros na captura
+original do localizador da Chilli Beans.
+
+A revisão humana foi incorporada como uma camada independente,
+permitindo corroborar evidências, revisar classificações e
+identificar operações adicionais.
+
+#### Decisão
+
+Preservar os resultados originais da inteligência artificial
+e integrar as revisões humanas por meio de identificadores
+rastreáveis, sem sobrescrever as fontes originais.
+
+A integração foi implementada no script:
+
+scripts/integrate_human_validation.py
+
+#### Resultados do piloto
+
+- 4 investigações automatizadas.
+- 4 revisões municipais.
+- 20 evidências automatizadas.
+- 10 evidências humanas.
+- 3 municípios com presença corroborada documentalmente.
+- 1 município com presença não localizada.
+- 3 operações candidatas da IA vinculadas à revisão humana.
+- 1 operação candidata adicional identificada por revisão humana.
+- 4 operações candidatas documentadas.
+- 33 de 33 validações técnicas aprovadas.
+
+#### Arquivos analíticos gerados
+
+- validated_market_intelligence.csv
+- validated_commercial_operations.csv
+- validated_human_evidence.csv
+
+#### Governança e limitações
+
+- Preservação da captura comercial original.
+- Separação entre evidências automatizadas e humanas.
+- Rastreabilidade das classificações e reclassificações.
+- Presença documental não equivale à confirmação operacional.
+- Ausência de evidências não comprova inexistência comercial.
+- Resultados do piloto não representam uma avaliação
+  estatística da precisão da inteligência artificial.
+- Publicação automática permanece bloqueada.
+- A implementação V1 contempla as classificações utilizadas
+  no piloto, podendo ser ampliada conforme novas necessidades.
+
+#### Conclusão
+
+A inteligência artificial atua como instrumento de investigação
+e organização de evidências, enquanto a revisão humana
+complementa e qualifica a interpretação comercial.
+
+A integração estabelece uma base rastreável para a tomada
+de decisões estratégicas de expansão.
