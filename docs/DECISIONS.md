@@ -3233,3 +3233,118 @@ complementa e qualifica a interpretação comercial.
 
 A integração estabelece uma base rastreável para a tomada
 de decisões estratégicas de expansão.
+
+---
+
+### DEC-051 - Matriz estratégica nacional de expansão
+
+**Data:** 11/12/2026
+
+**Status:** Implementado e validado tecnicamente.
+
+#### Decisão
+
+Construir uma matriz estratégica nacional contemplando
+os 5.571 municípios da base territorial, reutilizando
+os indicadores e referências comerciais existentes.
+
+A estratégia foi organizada em três frentes independentes:
+
+1. Novos mercados.
+2. Expansão complementar.
+3. Evolução de formatos.
+
+As frentes podem apresentar sobreposição, sem necessidade
+de classificação mutuamente exclusiva.
+
+#### Metodologia
+
+Novos mercados:
+
+- Participação no conjunto exploratório original.
+- Ausência de registros na captura comercial.
+- Consideração das conclusões da investigação externa,
+  quando disponíveis.
+
+Expansão complementar:
+
+- Volume econômico prioritário igual ou superior à mediana.
+- População ou atração regional igual ou superior à mediana.
+- Intensidade comercial inferior à mediana.
+- Inclusão separada de mercados com presença documental
+  externa e inventário comercial ainda não estabelecido.
+
+Evolução de formatos:
+
+- Presença de quiosques na captura original.
+- Volume econômico prioritário igual ou superior à mediana.
+- População ou atração regional igual ou superior à mediana.
+
+As referências foram obtidas a partir dos municípios
+com registros comerciais na captura original.
+
+#### Implementação
+
+Script:
+
+scripts/build_expansion_strategy.py
+
+Arquivo analítico:
+
+data/processed/municipal_expansion_strategy.csv
+
+#### Resultados
+
+- 5.571 municípios analisados.
+- 116 variáveis na matriz estratégica.
+- 769 registros comerciais originais preservados.
+- 45 municípios no conjunto exploratório original.
+- 3 municípios redirecionados por evidências externas.
+
+Frente 01 - Novos mercados:
+
+- 42 municípios candidatos.
+
+Frente 02 - Expansão complementar:
+
+- 142 municípios candidatos.
+- 139 por intensidade comercial comparativa.
+- 3 por evidências externas.
+
+Frente 03 - Evolução de formatos:
+
+- 101 municípios candidatos.
+- 31 sem registros classificados como loja.
+
+Consolidação:
+
+- 206 municípios candidatos distintos.
+- 127 municípios em uma frente.
+- 79 municípios em duas frentes.
+- Nenhum município em três frentes.
+- 5.365 municípios fora dos recortes exploratórios.
+- 4 revisões humanas integradas.
+- 42 de 42 validações técnicas aprovadas.
+
+#### Limitações
+
+- Os critérios são filtros exploratórios, não modelos
+  preditivos de viabilidade comercial.
+- As medianas representam referências observadas,
+  não limites comerciais comprovados.
+- Ausência de registros não comprova ausência operacional.
+- Intensidade comercial não comprova saturação de mercado.
+- Ausência de registros de loja não comprova inexistência
+  desse formato no município.
+- Não foram realizadas recomendações de abertura
+  ou conversão de operações.
+- Publicação automática permanece bloqueada.
+
+#### Encerramento do escopo analítico do MVP
+
+Não serão realizadas novas pesquisas automatizadas
+ou incorporadas novas fontes de dados nesta versão.
+
+A matriz estratégica estabelece a base para a construção
+do dashboard, comunicação dos resultados e apresentação
+do estudo de inteligência comercial.
