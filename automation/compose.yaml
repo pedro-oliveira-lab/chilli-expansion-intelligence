@@ -11,9 +11,11 @@ services:
       - TZ=America/Sao_Paulo
       - GENERIC_TIMEZONE=America/Sao_Paulo
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - N8N_RESTRICT_FILE_ACCESS_TO=/files/market_research
 
     volumes:
       - n8n_data:/home/node/.n8n
+      - ../data/raw/market_research:/files/market_research
 
 volumes:
   n8n_data:

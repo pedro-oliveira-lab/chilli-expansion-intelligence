@@ -2978,4 +2978,189 @@ preservando o histórico das investigações e preparando
 a integração com o ambiente analítico.
 
 A base comercial original permanecerá independente
-das evidências externas.
+das evidências externas. 
+
+---
+
+---
+
+## DEC-049 - Persistência e consolidação das investigações comerciais
+
+**Data:** 11/12/2026  
+**Status:** Implementado e validado em reprodução histórica.
+
+### Contexto
+
+Após a implementação da pesquisa de evidências com
+Tavily, interpretação com Gemini e validação
+determinística em JavaScript, tornou-se necessário
+estabelecer uma estrutura de armazenamento persistente
+e consolidação analítica das investigações comerciais.
+
+### Decisão
+
+Adotar uma arquitetura complementar baseada em JSON e CSV.
+
+- JSON: preservação detalhada e histórica das investigações.
+- CSV: consolidação estruturada para análise comercial,
+  integração territorial e utilização no Power BI.
+
+Os arquivos originais permanecem separados da base
+comercial capturada no localizador da Chilli Beans.
+
+### Infraestrutura de armazenamento
+
+Foi estabelecido um volume compartilhado entre o
+container Docker do n8n e o projeto local.
+
+Diretório no container:
+
+`/files/market_research/`
+
+Diretório no projeto:
+
+`data/raw/market_research/`
+
+Os resultados são organizados em:
+
+- `accepted/`: investigações aprovadas tecnicamente
+  ou aprovadas com ressalvas.
+- `rejected/`: investigações reprovadas na validação
+  técnica.
+
+A aceitação técnica não representa confirmação
+operacional ou autorização para publicação.
+
+### Evolução do workflow
+
+Foram adicionados três novos nós ao workflow
+CHILLI | 01 - Market Research.
+
+#### Evidence Preparation — V1
+
+Responsável por:
+
+- Organizar o documento de investigação.
+- Gerar um identificador baseado no código IBGE
+  e no timestamp original da validação.
+- Determinar o destino de armazenamento.
+- Identificar reproduções históricas.
+- Preservar os metadados da investigação.
+- Manter a obrigatoriedade de validação humana.
+- Bloquear a liberação automática para publicação.
+
+#### Evidence Serialization
+
+Responsável por converter o conteúdo JSON textual
+em arquivo binário, preservando o nome dinâmico
+da investigação.
+
+#### Evidence Storage
+
+Responsável pela gravação do arquivo no diretório
+compartilhado entre o container e o projeto local.
+
+### Consolidação analítica
+
+Foi implementado o script:
+
+`scripts/consolidate_market_research.py`
+
+O script processa os documentos JSON aceitos e
+reconstrói três tabelas analíticas relacionadas:
+
+1. `market_investigations.csv`
+2. `market_candidate_operations.csv`
+3. `market_evidence_assessments.csv`
+
+Diretório de saída:
+
+`data/processed/market_research/`
+
+A estrutura preserva o histórico das investigações
+e utiliza identificadores compostos para evitar
+colisões entre operações e evidências de diferentes
+execuções.
+
+Os relacionamentos são estabelecidos por:
+
+- `investigation_id`: relacionamento entre investigações,
+  operações candidatas e evidências.
+- `ibge_code`: integração com a inteligência territorial.
+
+Os documentos JSON originais não são modificados
+durante a consolidação.
+
+### Governança e minimização de dados
+
+Os resultados produzidos pela inteligência artificial
+permanecem sujeitos à validação humana.
+
+Endereços detalhados e campos específicos de contato
+não integram a estrutura dos CSVs.
+
+Justificativas e contextos temporais em texto livre
+permanecem no JSON até revisão humana.
+
+As URLs individuais das evidências não são atribuídas
+quando não existe correspondência explícita no
+documento original.
+
+Os CSVs são destinados ao uso analítico interno
+e não representam conteúdo liberado para publicação.
+
+A minimização de dados não substitui uma revisão
+humana de privacidade e conteúdo.
+
+### Resultados da validação
+
+Foi utilizada uma reprodução histórica da investigação
+de Bragança Paulista — SP.
+
+Código IBGE: 3507605.
+
+Resultados observados:
+
+- Arquivos JSON processados: 1
+- Investigações consolidadas: 1
+- Municípios investigados: 1
+- Operações candidatas: 1
+- Evidências consolidadas: 5
+- Reproduções históricas: 1
+- Validações finais aprovadas: 10/10
+- Arquivos CSV gerados: 3
+- Tamanho do JSON armazenado: 7.532 bytes
+
+A persistência do arquivo foi confirmada no Windows,
+assim como sua leitura e interpretação pelo Python.
+
+### Limitações atuais
+
+- A persistência e a consolidação foram testadas
+  utilizando uma reprodução histórica.
+- O fluxo integral de uma nova investigação ainda
+  precisa ser validado.
+- O armazenamento de resultados reprovados ainda
+  não foi testado de ponta a ponta.
+- A consolidação de múltiplas investigações ainda
+  precisa ser verificada.
+- O modo de reprodução histórica está configurado
+  manualmente no Evidence Preparation.
+- Operações candidatas não representam unidades
+  comerciais com funcionamento confirmado.
+- A integração com o Power BI permanece pendente.
+
+### Próxima etapa
+
+Realizar uma nova investigação comercial completa,
+desativando o modo de reprodução histórica e
+removendo os dados fixados utilizados nos testes.
+
+Validar a execução integral do workflow, a persistência
+do novo documento e a acumulação do histórico nos CSVs.
+
+### Princípio metodológico
+
+A IA interpreta.
+O código verifica.
+O humano decide.

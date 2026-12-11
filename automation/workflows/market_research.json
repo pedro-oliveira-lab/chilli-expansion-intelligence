@@ -59,8 +59,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        224,
-        0
+        128,
+        -224
       ],
       "id": "f7b7b3b1-ceae-4dc0-9a36-571f3028467f",
       "name": "01 - Market Input"
@@ -79,8 +79,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        448,
-        0
+        384,
+        -224
       ],
       "id": "c0be1c83-d1bb-4ba6-95d2-2dd26e3f64d0",
       "name": "Evidence Search",
@@ -105,8 +105,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        672,
-        0
+        496,
+        16
       ],
       "id": "6d7fcd7f-a6c0-42c2-9e04-c297e226af3a",
       "name": "Evidence Analysis",
@@ -124,11 +124,57 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        896,
-        0
+        736,
+        16
       ],
       "id": "6b80f583-cdd2-4520-abdc-a1c8abb19d3b",
       "name": "Evidence Validation"
+    },
+    {
+      "parameters": {
+        "jsCode": "/*\n * CHILLI | EXPANSÃO INTELIGENTE\n * Evidence Preparation - V1\n *\n * Objetivo:\n * Preparar o resultado validado para armazenamento\n * e preservar o histórico das investigações.\n */\n\nconst inputs = $input.all();\n\nif (inputs.length !== 1) {\n  throw new Error(\n    'Esperado exatamente um município por execução.'\n  );\n}\n\nconst result = inputs[0].json;\n\n// 1. CONFIGURAÇÃO DO TESTE\n\n// true: reaproveitamento de uma execução histórica.\n// false: processamento de uma nova investigação.\n\nconst historicalReplay = true;\n\n// 2. EXTRAÇÃO DOS DADOS\n\nconst market = result.market;\nconst validation = result.validation_summary;\nconst originalTimestamp = result.validation_timestamp;\n\nif (!market || !validation || !originalTimestamp) {\n  throw new Error(\n    'Resultado de validação incompleto.'\n  );\n}\n\nconst ibgeCode = String(market.ibge_code);\n\nif (!/^\\d{7}$/.test(ibgeCode)) {\n  throw new Error('Código IBGE inválido.');\n}\n\nconst originalDate = new Date(originalTimestamp);\n\nif (Number.isNaN(originalDate.getTime())) {\n  throw new Error('Data original inválida.');\n}\n\n// 3. CLASSIFICAÇÃO DO DESTINO\n\nconst acceptedStatuses = [\n  'aprovado_tecnicamente',\n  'aprovado_com_ressalvas'\n];\n\nconst validStatuses = [\n  ...acceptedStatuses,\n  'reprovado'\n];\n\nif (!validStatuses.includes(validation.status)) {\n  throw new Error('Status de validação desconhecido.');\n}\n\nconst accepted =\n  acceptedStatuses.includes(validation.status) &&\n  validation.failed_checks === 0 &&\n  validation.total_checks > 0 &&\n  validation.passed_checks === validation.total_checks;\n\nconst destination = accepted\n  ? 'accepted'\n  : 'rejected';\n\n// 4. IDENTIFICAÇÃO DA INVESTIGAÇÃO\n\nconst timestampId = originalDate\n  .toISOString()\n  .replace(/[-:.]/g, '');\n\nconst investigationId =\n  `${ibgeCode}_${timestampId}`;\n\nconst fileName =\n  `market_research_${investigationId}.json`;\n\nconst filePath =\n  `/files/market_research/${destination}/${fileName}`;\n\n// 5. METADADOS DE ARMAZENAMENTO\n\nconst storageMetadata = {\n  preparation_version: '1.0',\n\n  investigation_id: investigationId,\n\n  original_validation_timestamp:\n    originalTimestamp,\n\n  preparation_timestamp:\n    new Date().toISOString(),\n\n  historical_replay: historicalReplay,\n\n  processing_mode: historicalReplay\n    ? 'historical_replay'\n    : 'new_investigation',\n\n  destination,\n\n  file_name: fileName,\n\n  file_path: filePath,\n\n  technical_acceptance: accepted,\n\n  human_validation_required: true,\n\n  ready_for_publication: false\n};\n\n// 6. DOCUMENTO FINAL\n\nconst document = {\n  storage_metadata: storageMetadata,\n\n  ...result,\n\n  human_validation_required: true,\n\n  ready_for_publication: false\n};\n\n// 7. SAÍDA\n\nreturn [{\n  json: {\n    investigation_id: investigationId,\n\n    market,\n\n    validation_status: validation.status,\n\n    storage_destination: destination,\n\n    file_name: fileName,\n\n    file_path: filePath,\n\n    historical_replay: historicalReplay,\n\n    human_validation_required: true,\n\n    ready_for_publication: false,\n\n    document,\n\n    json_content: JSON.stringify(document, null, 2)\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        16
+      ],
+      "id": "bdf15946-dc90-4060-b4f1-b0683ede298b",
+      "name": "Evidence Preparation"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "json_content",
+        "binaryPropertyName": "=data",
+        "options": {
+          "fileName": "={{ $json.file_name }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1104,
+        -224
+      ],
+      "id": "489d8c3a-ab34-45cd-a9e5-9626c717cf91",
+      "name": "Evidence Serialization"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $('Evidence Preparation').first().json.file_path }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1328,
+        -224
+      ],
+      "id": "ba54f6f2-2cf4-4924-8e2b-65e36c148e50",
+      "name": "Evidence Storage"
     }
   ],
   "pinData": {},
@@ -176,6 +222,39 @@
           }
         ]
       ]
+    },
+    "Evidence Validation": {
+      "main": [
+        [
+          {
+            "node": "Evidence Preparation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evidence Preparation": {
+      "main": [
+        [
+          {
+            "node": "Evidence Serialization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evidence Serialization": {
+      "main": [
+        [
+          {
+            "node": "Evidence Storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -183,7 +262,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "3a84b07e-5234-4504-9c68-37792941892e",
+  "versionId": "8225d19a-8e62-4355-a6b9-f811e8e3e0fd",
   "meta": {
     "instanceId": "8e2013cd761a4e3a67e2a5fc10b2f7f1d454e90faef23ab3e52e3c5b4262d850"
   },
