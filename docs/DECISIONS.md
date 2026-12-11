@@ -3348,3 +3348,77 @@ ou incorporadas novas fontes de dados nesta versão.
 A matriz estratégica estabelece a base para a construção
 do dashboard, comunicação dos resultados e apresentação
 do estudo de inteligência comercial.
+
+---
+
+## DEC-052 — Construção e validação do dashboard comercial
+
+**Data:** 11/12/2026
+**Status:** Aprovado
+
+### Decisão
+
+Consolidar os resultados do projeto em um dashboard
+Power BI estruturado em três páginas complementares.
+
+### Estrutura
+
+1. Visão Executiva — Expansão inteligente.
+   - 769 registros comerciais.
+   - 5.571 municípios analisados.
+   - 358 municípios com registros comerciais.
+   - Cobertura de 26 das 27 unidades federativas.
+   - Indicadores nacionais estáticos.
+
+2. Inteligência de Expansão — Onde crescer?
+   - 206 mercados candidatos à investigação.
+   - 42 candidatos a novos mercados.
+   - 142 candidatos à expansão complementar.
+   - 101 candidatos à evolução de formatos.
+   - Indicadores e tabela com interação por UF.
+   - Mapa de presença comercial nacional estático.
+   - Possibilidade de sobreposição das frentes estratégicas.
+
+3. Inteligência Artificial — Além dos dados.
+   - 4 municípios investigados no estudo piloto.
+   - 3 candidatos comerciais identificados pela IA.
+   - 4 candidatos documentados após revisão humana.
+   - 10 evidências humanas registradas.
+   - 1 candidato adicional identificado pela revisão humana.
+   - Indicadores dinâmicos por município investigado.
+
+### Validação
+
+As três páginas foram submetidas a testes visuais
+e funcionais no Power BI Desktop.
+
+Foram verificadas a apresentação dos indicadores,
+as interações entre os elementos visuais e a
+preservação dos mapas nacionais.
+
+### Governança
+
+O arquivo PBIX permanece armazenado localmente,
+sem inclusão no repositório Git.
+
+O tema visual e o script de geração dos mapas
+integram os componentes versionáveis do projeto.
+
+A disponibilização pública do dashboard completo
+depende da revisão dos dados incorporados.
+
+### Limitações
+
+Os mercados candidatos representam hipóteses de
+investigação comercial, não recomendações definitivas
+de abertura ou conversão de unidades.
+
+As evidências documentais não confirmam o
+funcionamento atual das operações identificadas.
+
+### Resultado
+
+Dashboard do MVP concluído e aprovado nos testes
+funcionais realizados, integrando inteligência
+territorial, estratégia comercial, automação,
+inteligência artificial e validação humana.

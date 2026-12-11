@@ -1,0 +1,67 @@
+
+{
+    "name": "CHILLI | Expansao Inteligente",
+    "dataColors": [
+        "#FF002B",
+        "#FF5267",
+        "#FFABB7",
+        "#FFFFFF",
+        "#909090",
+        "#BBBBBB"
+    ],
+    "background": "#171717",
+    "foreground": "#FFFFFF",
+    "tableAccent": "#FF002B",
+    "textClasses": {
+        "callout": {
+            "fontFace": "Segoe UI",
+            "fontSize": 32,
+            "color": "#FF002B"
+        },
+        "title": {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 14,
+            "color": "#FFFFFF"
+        },
+        "header": {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 12,
+            "color": "#FFFFFF"
+        },
+        "label": {
+            "fontFace": "Segoe UI",
+            "fontSize": 11,
+            "color": "#BBBBBB"
+        }
+    },
+    "visualStyles": {
+        "page": {
+            "*": {
+                "background": [
+                    {
+                        "color": {
+                            "solid": {
+                                "color": "#171717"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ]
+            }
+        },
+        "*": {
+            "*": {
+                "background": [
+                    {
+                        "color": {
+                            "solid": {
+                                "color": "#171717"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ]
+            }
+        }
+    }
+}

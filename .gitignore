@@ -29,3 +29,10 @@ config/chilli_municipality_overrides.json
 
 # Visualizações comerciais para análise interna
 dashboard/visuals/
+
+# Power BI - local analytical files
+*.pbix
+*.pbit
+
+# Generated dashboard visuals
+dashboard/visuals/
