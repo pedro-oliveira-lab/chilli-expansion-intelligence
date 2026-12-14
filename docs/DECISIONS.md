@@ -3422,6 +3422,7 @@ Dashboard do MVP concluído e aprovado nos testes
 funcionais realizados, integrando inteligência
 territorial, estratégia comercial, automação,
 inteligência artificial e validação humana.
+
 ---
 
 ## DEC-053 — Revisão técnica pós-MVP
@@ -4698,3 +4699,365 @@ e os limites do projeto.
 Os aprimoramentos preservam os resultados
 comerciais originais do MVP e não representam
 novas recomendações de expansão.
+
+---
+
+## DEC-059 — Validação de reprodutibilidade em clonagem local limpa
+
+**Data:** 14/12/2026
+
+**Status:** Implementado e validado em clonagem local limpa.
+
+### Contexto
+
+A demonstração sintética e a suíte de testes automatizados
+foram inicialmente desenvolvidas e executadas no ambiente
+original do projeto.
+
+Embora as execuções locais tenham sido aprovadas,
+permanecia necessário verificar se os componentes
+executáveis dependiam de arquivos não versionados,
+configurações locais ou bibliotecas externas instaladas
+durante o desenvolvimento.
+
+### Decisão
+
+Realizar uma clonagem local limpa do repositório,
+utilizando exclusivamente o conteúdo versionado
+e um ambiente virtual Python recém-criado.
+
+A validação deve reproduzir a experiência de obtenção
+dos arquivos versionados por um terceiro, sem depender
+das bases originais ou processadas do estudo nacional.
+
+### Referência de versionamento
+
+Commit utilizado na clonagem:
+
+```text
+959ef1f
+docs: document reproducibility, testing and post-MVP decisions
+```
+
+A clonagem foi realizada antes da publicação
+dos aprimoramentos no GitHub.
+
+Foi utilizado o parâmetro --no-local para evitar
+as otimizações de compartilhamento de arquivos
+normalmente aplicadas pelo Git em clonagens locais.
+
+### Ambiente de validação
+
+| Componente | Característica |
+|---|---|
+| Sistema operacional | Windows |
+| Python | 3.14.2 |
+| Ambiente virtual | Recém-criado |
+| pip | 25.3 |
+| Origem dos arquivos | Repositório Git local |
+| Diretório de execução | Pasta temporária exclusiva |
+| Dependências externas do projeto | Não instaladas |
+| Bases comerciais originais | Ausentes |
+| Bases analíticas processadas | Ausentes |
+
+O interpretador Python utilizado na validação
+foi identificado explicitamente pelo caminho
+do novo ambiente virtual.
+
+Foi confirmada a distinção entre o ambiente virtual
+de validação e a instalação base do Python.
+
+### Verificação dos arquivos locais
+
+Antes da criação do ambiente virtual de validação,
+foi confirmada a ausência dos seguintes componentes:
+
+- data/raw/
+- data/processed/
+- config/
+- .venv/
+- .env
+- dashboard/Chilli_Expansion_Intelligence.pbix
+
+As seis verificações apresentaram resultado negativo,
+conforme esperado.
+
+### Verificação dos componentes executáveis
+
+Foi confirmada a presença dos seguintes arquivos:
+
+- examples/synthetic/municipalities.csv
+- examples/synthetic/commercial_records.json
+- examples/synthetic/strategic_scenarios.json
+- scripts/run_demo.py
+- scripts/test_demo.py
+- scripts/strategic_rules.py
+
+As seis verificações apresentaram resultado positivo.
+
+### Independência das dependências Python
+
+Foi criado um novo ambiente virtual sem instalação
+das dependências declaradas em requirements.txt.
+
+A listagem dos pacotes instalados apresentou:
+
+```text
+Package Version
+------- -------
+pip     25.3
+```
+
+A demonstração e os testes foram executados utilizando
+diretamente o interpretador do ambiente virtual
+recém-criado.
+
+Não foram instaladas bibliotecas externas utilizadas
+no pipeline analítico nacional.
+
+### Execução da demonstração
+
+Comando utilizado no ambiente de validação:
+
+```powershell
+& $validationPython -B -X utf8 scripts/run_demo.py
+```
+
+A variável validationPython correspondia ao caminho
+do interpretador Python da clonagem temporária.
+
+O parâmetro -B foi utilizado para evitar a geração
+de arquivos de bytecode Python.
+
+O parâmetro -X utf8 foi utilizado para habilitar
+explicitamente o modo UTF-8.
+
+### Resultados comerciais reproduzidos
+
+| Indicador | Ambiente original | Clonagem limpa |
+|---|---:|---:|
+| Municípios | 6 | 6 |
+| Registros comerciais | 7 | 7 |
+| Lojas | 3 | 3 |
+| Quiosques | 3 | 3 |
+| Formatos não identificados | 1 | 1 |
+| Municípios com presença | 4 | 4 |
+| Municípios sem presença | 2 | 2 |
+| População total | 805.000 | 805.000 |
+| População em municípios com presença | 660.000 | 660.000 |
+| Cobertura municipal | 66,67% | 66,67% |
+| Cobertura populacional | 81,99% | 81,99% |
+
+Os resultados comerciais sintéticos corresponderam
+aos resultados esperados e anteriormente obtidos
+no ambiente original.
+
+### Resultados estratégicos reproduzidos
+
+| Município fictício | Classificação inicial |
+|---|---|
+| Vila Aurora | Evolução de formatos |
+| Nova Horizonte | Expansão complementar |
+| Vale das Flores | Expansão complementar e evolução de formatos |
+| Serra Cristal | Novos mercados |
+| Porto Solar | Nenhuma frente |
+| Campo das Águas | Nenhuma frente |
+
+A classificação estratégica reproduziu:
+
+- 4 mercados candidatos distintos.
+- 1 candidato a novos mercados.
+- 2 candidatos à expansão complementar.
+- 2 candidatos à evolução de formatos.
+- 1 município com sobreposição de frentes.
+
+### Revisão externa simulada
+
+O cenário de revisão externa de Serra Cristal
+reproduziu o comportamento esperado.
+
+| Indicador | Antes | Depois |
+|---|---|---|
+| Frente estratégica | Novos mercados | Expansão complementar |
+| Registros comerciais originais | 0 | 0 |
+| Intensidade comercial | 0,00 | 0,00 |
+
+O redirecionamento estratégico preservou
+os registros comerciais originais.
+
+As verificações de governança também permaneceram
+aprovadas, sem confirmação operacional,
+recomendação de abertura ou liberação para publicação.
+
+### Validações internas
+
+| Grupo | Resultado |
+|---|---:|
+| Validações comerciais | 28/28 |
+| Validações estratégicas | 21/21 |
+| Total | 49/49 |
+
+Resultado apresentado no terminal:
+
+```text
+Validações aprovadas: 49/49
+
+DEMONSTRAÇÃO CONCLUÍDA COM SUCESSO
+Nenhuma base original foi modificada.
+Nenhuma API externa foi utilizada.
+Todos os resultados são fictícios.
+```
+
+### Execução dos testes automatizados
+
+Comando utilizado:
+
+```powershell
+& $validationPython -B -X utf8 -m unittest discover -s scripts -p "test_*.py" -v
+```
+
+Resultados:
+
+| Grupo | Testes aprovados |
+|---|---:|
+| Identificação | 8/8 |
+| Normalização | 6/6 |
+| Armazenamento | 3/3 |
+| Validação | 5/5 |
+| Indicadores comerciais | 16/16 |
+| Regras estratégicas | 16/16 |
+| Integração da demonstração | 12/12 |
+| Total | 66/66 |
+
+Resultado apresentado no terminal:
+
+```text
+Ran 66 tests in 0.467s
+
+OK
+```
+
+O tempo registrado corresponde à execução específica
+realizada no ambiente temporário de validação.
+
+### Comparação entre ambientes
+
+| Verificação | Ambiente original | Clonagem limpa |
+|---|---:|---:|
+| Testes automatizados | 66/66 | 66/66 |
+| Validações internas | 49/49 | 49/49 |
+| Mercados sintéticos candidatos | 4 | 4 |
+| Registros comerciais sintéticos | 7 | 7 |
+
+Os resultados foram reproduzidos sem instalação
+das dependências externas do pipeline nacional.
+
+### Integridade após a execução
+
+Após a conclusão da demonstração e dos testes,
+foram realizadas verificações adicionais.
+
+Resultados:
+
+- Nenhuma alteração nos arquivos versionados.
+- Nenhum arquivo novo não ignorado pelo Git.
+- Ausência das bases originais.
+- Ausência das bases processadas.
+- Nenhuma dependência externa do projeto instalada.
+- Preservação dos arquivos sintéticos verificada
+  pelos testes de integridade.
+- Árvore de trabalho limpa.
+
+A listagem final dos pacotes instalados permaneceu:
+
+```text
+Package Version
+------- -------
+pip     25.3
+```
+
+O Git apresentou:
+
+```text
+nothing to commit, working tree clean
+```
+
+### Encerramento do ambiente temporário
+
+Após a conclusão das verificações, foi realizado
+o retorno ao repositório original.
+
+A pasta temporária foi removida mediante
+verificação explícita do caminho de exclusão
+e do diretório de trabalho.
+
+Após a remoção, foi confirmada:
+
+- Ausência da pasta temporária.
+- Presença do ambiente virtual original.
+- Presença das bases originais.
+- Presença das bases processadas.
+- Presença do arquivo Power BI.
+- Disponibilidade do Python 3.14.2.
+- Preservação dos dez commits locais.
+- Árvore de trabalho original limpa.
+
+As verificações de presença dos recursos originais
+não constituem uma nova auditoria integral
+do conteúdo desses arquivos.
+
+### Governança
+
+A validação utilizou exclusivamente os arquivos
+versionados disponíveis na clonagem e os dados
+fictícios da demonstração.
+
+Não foi necessário disponibilizar registros
+comerciais individuais, bases analíticas nacionais
+ou credenciais do projeto na clonagem.
+
+A situação de autorização de reutilização
+das informações do localizador comercial
+permanece inalterada.
+
+### Limitações
+
+A validação foi realizada no mesmo computador
+utilizado durante o desenvolvimento.
+
+A independência verificada contempla os arquivos
+versionados e as dependências Python instaladas
+no novo ambiente virtual.
+
+Não representa:
+
+- Validação em diferentes sistemas operacionais.
+- Validação em diferentes versões do Python.
+- Isolamento completo do sistema operacional.
+- Isolamento integral das variáveis de ambiente.
+- Auditoria de credenciais disponíveis no computador.
+- Auditoria independente de acessos à rede.
+- Cobertura integral do código-fonte.
+- Reprodução completa do pipeline analítico nacional.
+- Validação das automações de inteligência artificial.
+- Comprovação de viabilidade comercial.
+
+A clonagem diretamente do GitHub permanece
+pendente até a publicação dos aprimoramentos.
+
+### Resultado
+
+A demonstração sintética e a suíte automatizada
+foram executadas com sucesso em uma clonagem
+local limpa, utilizando Python 3.14.2 e um novo
+ambiente virtual sem dependências externas
+do projeto instaladas.
+
+Foram reproduzidos os resultados comerciais
+e estratégicos sintéticos, com aprovação
+de 49 validações internas e 66 testes automatizados.
+
+A verificação estabelece evidência prática
+de reprodutibilidade dos componentes executáveis
+disponibilizados no repositório, dentro
+das condições e limitações documentadas.

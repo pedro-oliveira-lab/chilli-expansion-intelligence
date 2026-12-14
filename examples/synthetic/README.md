@@ -508,8 +508,40 @@ As duas contagens representam verificações distintas,
 com objetivos complementares e comportamentos parcialmente
 sobrepostos.
 
-A execução em uma clonagem limpa permanece pendente
-de verificação.
+### Validação em clonagem local limpa
+
+Em 14/12/2026, a demonstração foi executada
+em uma clonagem local limpa do commit `959ef1f`,
+utilizando um ambiente virtual recém-criado.
+
+| Componente | Resultado |
+|---|---|
+| Sistema operacional | Windows |
+| Python | 3.14.2 |
+| Pacotes instalados | Apenas pip 25.3 |
+| Bases originais e processadas | Ausentes |
+| Dependências externas do projeto | Não instaladas |
+| Validações internas | 49/49 aprovadas |
+| Testes automatizados | 66/66 aprovados |
+| Resultados comerciais e estratégicos | Reproduzidos |
+| Árvore de trabalho após execução | Limpa |
+
+A execução confirmou a reprodutibilidade
+da demonstração nas condições verificadas,
+sem necessidade de instalação das dependências
+externas do pipeline nacional.
+
+A validação ocorreu no mesmo computador
+utilizado durante o desenvolvimento.
+
+Não constitui uma validação multiplataforma,
+um isolamento integral do sistema operacional
+ou uma reprodução completa do estudo nacional.
+
+A clonagem diretamente do GitHub permanece pendente.
+
+O procedimento completo está registrado na DEC-059
+do [histórico de decisões](../../docs/DECISIONS.md).
 
 ## 12 | Governança e preservação dos dados
 

@@ -773,7 +773,34 @@ Os indicadores de testes apresentados no cabeçalho deste
 documento correspondem aos resultados obtidos localmente,
 não a uma execução automatizada de CI/CD.
 
-A execução em uma clonagem limpa ainda será verificada.
+### Validação em clonagem local limpa
+
+Em 14/12/2026, a demonstração e a suíte de testes
+foram executadas em uma clonagem local limpa
+do commit `959ef1f`.
+
+A validação utilizou Windows, Python 3.14.2
+e um ambiente virtual recém-criado, sem instalação
+das dependências externas do pipeline nacional.
+
+| Verificação | Resultado |
+|---|---|
+| Testes automatizados | 66/66 aprovados |
+| Validações internas | 49/49 aprovadas |
+| Resultados sintéticos | Reproduzidos |
+| Bases originais e processadas | Ausentes |
+| Dependências externas do projeto | Não instaladas |
+| Árvore de trabalho após execução | Limpa |
+
+A validação foi realizada no mesmo computador
+utilizado durante o desenvolvimento.
+
+A clonagem diretamente do GitHub permanece pendente,
+assim como a validação em outros sistemas operacionais
+e versões do Python.
+
+O procedimento e suas limitações estão registrados
+na DEC-059 do [histórico de decisões](docs/DECISIONS.md).
 
 ## 14 | Fontes de dados
 
@@ -858,8 +885,15 @@ referências comparativas e visões de investigação controladas,
 sem reproduzir todas as etapas de construção da base nacional.
 
 Essa demonstração não substitui a reprodução integral do estudo
-nem reproduz os resultados comerciais originais. A execução
-local foi validada; a clonagem limpa permanece pendente.
+nem reproduz os resultados comerciais originais.
+
+Sua execução foi validada tanto no ambiente de desenvolvimento
+quanto em uma clonagem local limpa, com um novo ambiente
+virtual Python e sem instalação das dependências externas
+do pipeline nacional.
+
+A validação diretamente a partir do repositório remoto
+permanece pendente.
 
 ### Limites comerciais
 
@@ -917,7 +951,8 @@ documentação, na reprodutibilidade e nos testes automatizados.
 - [x] Verificação de falha simulada.
 - [x] Ampliação dos testes automatizados: 66 testes aprovados.
 - [x] Validação interna da demonstração: 49 verificações aprovadas.
-- [ ] Validação da execução em uma clonagem limpa.
+- [x] Validação da execução em uma clonagem local limpa.
+- [ ] Validação da execução em uma clonagem diretamente do GitHub.
 - [ ] Consulta à marca sobre reutilização das informações do localizador.
 
 Esses aprimoramentos não alteram os resultados comerciais
