@@ -1,4 +1,6 @@
 import json
+from copy import deepcopy
+from strategic_rules import classify_market
 
 from pathlib import Path
 from collections import Counter, defaultdict
@@ -517,6 +519,93 @@ def validate_demo(
 # 9. EXECUÇÃO PRINCIPAL
 # ==========================================
 
+# ==========================================
+# CLASSIFICAÇÃO ESTRATÉGICA SINTÉTICA
+# ==========================================
+
+VIEW_FIELDS = (
+    "view_demographic_economic",
+    "view_regional_economic",
+    "view_economic_consistency",
+    "view_multidimensional",
+    "view_regional_alternative",
+)
+
+FRONT_FIELDS = {
+    "new_market": "front_new_market",
+    "complementary_expansion": "front_complementary_expansion",
+    "format_evolution": "front_format_evolution",
+}
+
+
+def validate_strategy(results):
+    with (DEMO_PATH / "strategic_scenarios.json").open(
+        encoding="utf-8-sig"
+    ) as file:
+        scenarios = json.load(file)
+
+    original = deepcopy(results)
+    codes = {row["ibge_code"] for row in results}
+    if scenarios["synthetic"] is not True:
+        raise ValueError("Cenários não identificados como sintéticos.")
+    if set(scenarios["municipal_profiles"]) != codes:
+        raise ValueError("Perfis sintéticos incompletos.")
+    if set(scenarios["expected_fronts"]) != codes:
+        raise ValueError("Resultados esperados incompletos.")
+
+    def classify(base, review=None):
+        code = base["ibge_code"]
+        profile = {
+            "income_priority_1_count": base["income_priority_1_count"],
+            **scenarios["municipal_profiles"][code],
+        }
+        return classify_market(
+            base, profile,
+            scenarios["comparative_views"].get(code, {}),
+            review or {}, scenarios["references"],
+            VIEW_FIELDS, tuple(profile), VIEW_FIELDS,
+        )
+
+    strategy = [classify(base) for base in results]
+    by_code = {row["ibge_code"]: row for row in strategy}
+    external = scenarios["external_review_scenario"]
+    code = external["ibge_code"]
+    reviewed = classify(next(row for row in results if row["ibge_code"] == code), external["review"])
+    expected = external["expected"]
+    checks = {}
+    print("\nCLASSIFICAÇÃO ESTRATÉGICA SINTÉTICA")
+    for row in strategy:
+        code_row = row["ibge_code"]
+        checks[f"Frentes esperadas: {code_row}"] = all(
+            row[field] == scenarios["expected_fronts"][code_row][name]
+            for name, field in FRONT_FIELDS.items()
+        )
+        print(f"{row['city']}: {row['strategic_fronts'] or 'nenhuma frente'}")
+
+    checks.update({
+        "Estratégia: quatro candidatos distintos": sum(r["strategic_candidate"] for r in strategy) == 4,
+        "Estratégia: um novo mercado": sum(r["front_new_market"] for r in strategy) == 1,
+        "Estratégia: duas expansões complementares": sum(r["front_complementary_expansion"] for r in strategy) == 2,
+        "Estratégia: duas evoluções de formatos": sum(r["front_format_evolution"] for r in strategy) == 2,
+        "Estratégia: uma sobreposição de frentes": sum(r["strategic_front_count"] == 2 for r in strategy) == 1,
+        "Estratégia: campos comerciais preservados": all(all(by_code[b["ibge_code"]][k] == v for k, v in b.items()) for b in original),
+        "Estratégia: base de entrada intacta": results == original,
+        "Estratégia: revisão externa simulada integrada": reviewed["external_human_review_available"] and reviewed["external_presence_status"] == "presenca_corroborada_documentalmente",
+        "Estratégia: redirecionamento das frentes": by_code[code]["front_new_market"] and all(reviewed[field] == expected[name] for name, field in FRONT_FIELDS.items()),
+        "Estratégia: status de redirecionamento": reviewed["front_new_market_status"] == expected["new_market_status"],
+        "Estratégia: registros originais após revisão": reviewed["commercial_records"] == expected["commercial_records"] == by_code[code]["commercial_records"],
+        "Estratégia: intensidade não recalculada": reviewed["commercial_records_per_100k"] == by_code[code]["commercial_records_per_100k"] and reviewed["low_commercial_intensity_reference_met"] == "",
+        "Estratégia: nenhuma confirmação operacional": reviewed["external_operational_confirmation"] == "nao",
+        "Estratégia: nenhuma abertura recomendada": all(not r["opening_recommended"] and not r["commercial_feasibility_confirmed"] for r in [*strategy, reviewed]),
+        "Estratégia: publicação bloqueada": all(not r["ready_for_publication"] for r in [*strategy, reviewed]),
+    })
+    print(f"\nRevisão simulada: {reviewed['city']}")
+    print(f"Antes: {by_code[code]['strategic_fronts']}")
+    print(f"Depois: {reviewed['strategic_fronts']}")
+    print(f"Registros originais: {reviewed['commercial_records']}")
+    return checks
+
+
 def main():
 
     print("=" * 65)
@@ -608,6 +697,8 @@ def main():
         results,
         summary
     )
+
+    checks.update(validate_strategy(results))
 
     print("\nVALIDAÇÕES")
 

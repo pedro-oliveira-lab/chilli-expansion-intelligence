@@ -1,0 +1,107 @@
+{
+    "synthetic": true,
+    "description": "Controlled synthetic scenarios for strategic classification tests.",
+    "reference_method": "fixed_synthetic_references",
+    "references": {
+        "population": 150000,
+        "income_priority_1_count": 60000,
+        "income_priority_1_pct": 40.0,
+        "income_priority_2_count": 5000,
+        "clothing_footwear_attraction_index": 100000,
+        "commercial_records_per_100k": 1.0
+    },
+    "municipal_profiles": {
+        "SYN001": {
+            "income_priority_1_pct": 50.0,
+            "income_priority_2_count": 12000
+        },
+        "SYN002": {
+            "income_priority_1_pct": 48.0,
+            "income_priority_2_count": 8000
+        },
+        "SYN003": {
+            "income_priority_1_pct": 46.0,
+            "income_priority_2_count": 6000
+        },
+        "SYN004": {
+            "income_priority_1_pct": 55.0,
+            "income_priority_2_count": 5500
+        },
+        "SYN005": {
+            "income_priority_1_pct": 38.0,
+            "income_priority_2_count": 2500
+        },
+        "SYN006": {
+            "income_priority_1_pct": 32.0,
+            "income_priority_2_count": 500
+        }
+    },
+    "comparative_views": {
+        "SYN004": {
+            "view_demographic_economic": false,
+            "view_regional_economic": true,
+            "view_economic_consistency": false,
+            "view_multidimensional": false,
+            "view_regional_alternative": false
+        },
+        "SYN006": {
+            "view_demographic_economic": false,
+            "view_regional_economic": false,
+            "view_economic_consistency": false,
+            "view_multidimensional": false,
+            "view_regional_alternative": false
+        }
+    },
+    "expected_fronts": {
+        "SYN001": {
+            "new_market": false,
+            "complementary_expansion": false,
+            "format_evolution": true
+        },
+        "SYN002": {
+            "new_market": false,
+            "complementary_expansion": true,
+            "format_evolution": false
+        },
+        "SYN003": {
+            "new_market": false,
+            "complementary_expansion": true,
+            "format_evolution": true
+        },
+        "SYN004": {
+            "new_market": true,
+            "complementary_expansion": false,
+            "format_evolution": false
+        },
+        "SYN005": {
+            "new_market": false,
+            "complementary_expansion": false,
+            "format_evolution": false
+        },
+        "SYN006": {
+            "new_market": false,
+            "complementary_expansion": false,
+            "format_evolution": false
+        }
+    },
+    "external_review_scenario": {
+        "ibge_code": "SYN004",
+        "review": {
+            "review_id": "DEMO-REVIEW-001",
+            "review_date": "",
+            "human_presence_status": "presenca_corroborada_documentalmente",
+            "human_documented_candidates": 1,
+            "human_evidence_count": 1,
+            "human_review_completed": true,
+            "operational_confirmation": "nao",
+            "ready_for_publication": false
+        },
+        "expected": {
+            "new_market": false,
+            "complementary_expansion": true,
+            "format_evolution": false,
+            "commercial_records": 0,
+            "new_market_status": "redirecionado_por_evidencia_externa"
+        }
+    }
+}
