@@ -9,6 +9,8 @@
 ![Power BI](https://img.shields.io/badge/Power%20BI-Business%20Intelligence-FF002B)
 ![n8n](https://img.shields.io/badge/n8n-Automation-171717)
 ![AI](https://img.shields.io/badge/Generative%20AI-Market%20Research-FF002B)
+![Testes](https://img.shields.io/badge/Testes-66%20aprovados-171717)
+![Demo](https://img.shields.io/badge/Demo-49%20validações-FF002B)
 
 ## 01 | Sobre o projeto
 
@@ -365,6 +367,57 @@ flowchart LR
 | DAX | Indicadores e medidas analíticas |
 | Power BI | Visualização e inteligência comercial |
 | Git e GitHub | Versionamento e documentação |
+| unittest | Testes automatizados unitários e de integração |
+
+### Compartilhamento das regras de negócio
+
+A demonstração sintética reutiliza funções dos mesmos módulos
+empregados no processamento analítico original.
+
+| Módulo | Responsabilidade |
+|---|---|
+| `normalization.py` | Normalização textual, territorial e classificação de formatos |
+| `identifiers.py` | Geração de chaves e assinaturas comerciais |
+| `validation.py` | Auditoria de registros e possíveis duplicidades |
+| `build_commercial_indicators.py` | Agregação comercial e construção dos indicadores |
+| `strategic_rules.py` | Classificação das frentes estratégicas |
+
+O processamento nacional e a demonstração utilizam as mesmas
+funções de agregação comercial e classificação estratégica,
+evitando a manutenção de implementações paralelas das regras
+de negócio.
+
+```mermaid
+flowchart TD
+    A["Bases originais"]
+    B["Bases sintéticas"]
+    C["Módulos compartilhados"]
+    D["Indicadores comerciais"]
+    E["Regras estratégicas"]
+    F["Pipeline nacional"]
+    G["Demonstração reproduzível"]
+    H["Testes automatizados"]
+
+    A --> C
+    B --> C
+    C --> D --> E
+    E --> F
+    E --> G
+    H -.-> C
+    H -.-> D
+    H -.-> E
+    H -.-> G
+
+    classDef destaque fill:#FF002B,color:#FFFFFF,stroke:#FF002B
+    classDef etapa fill:#242424,color:#FFFFFF,stroke:#666666
+
+    class C,H destaque
+    class A,B,D,E,F,G etapa
+```
+
+As refatorações foram submetidas a verificações de regressão
+para assegurar a preservação dos resultados nacionais
+anteriormente produzidos.
 
 ## 11 | Organização do repositório
 
@@ -384,18 +437,42 @@ chilli-expansion-intelligence/
 │   ├── DATA_SOURCES.md
 │   ├── DECISIONS.md
 │   └── VISUAL_IDENTITY.md
+├── examples/
+│   └── synthetic/
+│       ├── municipalities.csv
+│       ├── commercial_records.json
+│       ├── strategic_scenarios.json
+│       └── README.md
 ├── scripts/
+│   ├── normalization.py
+│   ├── identifiers.py
+│   ├── storage.py
+│   ├── validation.py
+│   ├── build_commercial_indicators.py
+│   ├── build_expansion_strategy.py
+│   ├── strategic_rules.py
+│   ├── run_demo.py
+│   ├── test_identifiers.py
+│   ├── test_normalization.py
+│   ├── test_storage.py
+│   ├── test_validation.py
+│   ├── test_commercial_indicators.py
+│   ├── test_strategic_rules.py
+│   ├── test_demo.py
+│   └── ...
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-A estrutura apresentada corresponde aos componentes
-versionados no repositório público.
+A estrutura apresentada destaca os principais componentes
+versionados do projeto, sem listar individualmente todos
+os scripts do pipeline analítico nacional.
 
 O repositório concentra os componentes versionáveis
 da metodologia, os scripts de processamento, os fluxos
-de automação e a documentação técnica.
+de automação, a demonstração sintética, os testes
+automatizados e a documentação técnica.
 
 Bases locais, credenciais, arquivos analíticos e
 determinados artefatos gerados não integram a
@@ -416,7 +493,289 @@ A ausência desses diretórios no repositório público
 é intencional ou decorre da inexistência de arquivos
 versionados em seu interior.
 
-## 12 | Fontes de dados
+## 12 | Como executar a demonstração
+
+A demonstração utiliza seis municípios fictícios, sete registros
+comerciais e cenários estratégicos controlados. Não contém dados
+comerciais individuais da Chilli Beans.
+
+Seu objetivo é permitir que outras pessoas experimentem
+etapas da metodologia, compreendam as regras de negócio
+e verifiquem o funcionamento dos componentes compartilhados.
+
+### Pré-requisitos
+
+- Git.
+- Python 3.14 (versão utilizada no desenvolvimento: 3.14.2).
+
+A demonstração e os testes utilizam a biblioteca padrão do Python.
+Não é necessário instalar `requirements.txt`, configurar credenciais,
+executar Docker ou n8n, ou possuir Power BI.
+
+O arquivo `requirements.txt` reúne as dependências utilizadas
+no desenvolvimento do pipeline analítico original, não sendo
+necessário para a execução da demonstração sintética.
+
+### Clonar o repositório
+
+```bash
+git clone https://github.com/pedro-oliveira-lab/chilli-expansion-intelligence.git
+cd chilli-expansion-intelligence
+```
+
+### Executar
+
+```bash
+python scripts/run_demo.py
+```
+
+Caso o comando `python` não esteja disponível, utilize o comando
+correspondente à instalação do Python 3.14 no seu sistema.
+
+### Etapas executadas
+
+```mermaid
+flowchart TD
+    A["Carregamento dos dados sintéticos"]
+    B["Normalização e identificação"]
+    C["Integração municipal"]
+    D["Indicadores comerciais"]
+    E["Classificação estratégica"]
+    F["Revisão externa simulada"]
+    G["Validação dos resultados"]
+
+    A --> B --> C --> D --> E --> F --> G
+
+    classDef destaque fill:#FF002B,color:#FFFFFF,stroke:#FF002B
+    classDef etapa fill:#242424,color:#FFFFFF,stroke:#666666
+
+    class E,G destaque
+    class A,B,C,D,F etapa
+```
+
+### Resultados esperados
+
+| Indicador sintético | Resultado |
+|---|---:|
+| Municípios | 6 |
+| Registros comerciais | 7 |
+| Lojas | 3 |
+| Quiosques | 3 |
+| Formatos não identificados | 1 |
+| Municípios com presença | 4 |
+| Municípios sem presença | 2 |
+| Cobertura municipal | 66,67% |
+| População total | 805.000 |
+| População em municípios com presença | 660.000 |
+| Cobertura populacional | 81,99% |
+| Mercados candidatos distintos | 4 |
+| Validações internas | 49/49 |
+
+### Classificação estratégica sintética
+
+| Município fictício | Registros comerciais | Frentes estratégicas iniciais |
+|---|---:|---|
+| Vila Aurora | 4 | Evolução de formatos |
+| Nova Horizonte | 1 | Expansão complementar |
+| Vale das Flores | 1 | Expansão complementar e evolução de formatos |
+| Serra Cristal | 0 | Novos mercados |
+| Porto Solar | 1 | Nenhuma frente |
+| Campo das Águas | 0 | Nenhuma frente |
+
+A classificação inicial identifica um novo mercado, duas expansões
+complementares e duas evoluções de formatos, com uma sobreposição.
+
+### Revisão externa simulada
+
+A demonstração inclui um cenário controlado de revisão
+externa para o município fictício de Serra Cristal.
+
+| Indicador | Antes da revisão | Após a revisão |
+|---|---|---|
+| Frente estratégica | Novos mercados | Expansão complementar |
+| Registros comerciais originais | 0 | 0 |
+| Intensidade comercial | 0 | 0 |
+| Confirmação operacional | Não estabelecida | Não estabelecida |
+| Recomendação de abertura | Não | Não |
+
+A evidência simulada altera o contexto estratégico da
+investigação, mas não modifica os registros comerciais
+originais nem recalcula a intensidade comercial.
+
+### Limites da demonstração
+
+As referências comparativas e as visões de investigação são fixadas
+nos cenários sintéticos. A demonstração não recalcula as medianas
+nacionais nem executa a pesquisa externa com IA.
+
+Os dados, municípios, operações e evidências apresentados
+são fictícios. As siglas das unidades federativas são utilizadas
+exclusivamente para exemplificar a normalização territorial.
+
+A execução não requer chamadas a APIs externas e não modifica as
+bases de entrada sintéticas.
+
+Ao final da execução, espera-se a seguinte confirmação:
+
+```text
+Validações aprovadas: 49/49
+
+DEMONSTRAÇÃO CONCLUÍDA COM SUCESSO
+Nenhuma base original foi modificada.
+Nenhuma API externa foi utilizada.
+Todos os resultados são fictícios.
+```
+
+A documentação complementar está disponível em:
+
+[Documentação da demonstração sintética](examples/synthetic/README.md).
+
+## 13 | Qualidade e testes automatizados
+
+A suíte utiliza `unittest`, com descoberta automática e cenários
+isolados das bases originais.
+
+Os testes foram estruturados para verificar comportamentos
+esperados, rejeitar entradas inválidas, preservar dados
+e avaliar a integração entre os componentes.
+
+### Executar a suíte completa
+
+A partir da raiz do repositório:
+
+```bash
+python -m unittest discover -s scripts -p "test_*.py" -v
+```
+
+Resultado esperado:
+
+```text
+Ran 66 tests in ...s
+
+OK
+```
+
+### Distribuição dos testes
+
+| Grupo de testes | Quantidade |
+|---|---:|
+| Identificação | 8 |
+| Normalização | 6 |
+| Armazenamento | 3 |
+| Validação | 5 |
+| Indicadores comerciais | 16 |
+| Regras estratégicas | 16 |
+| Integração da demonstração | 12 |
+| **Total** | **66** |
+
+A execução local de 14/12/2026 aprovou os 66 testes e as 49
+validações internas da demonstração.
+
+Essas contagens são distintas: os testes automatizados
+verificam comportamentos dos componentes e sua integração,
+enquanto as validações internas verificam a consistência
+dos resultados produzidos pela demonstração.
+
+### Testes unitários
+
+Os testes unitários verificam, entre outros comportamentos:
+
+- Normalização de textos e unidades federativas.
+- Classificação dos formatos comerciais.
+- Geração de identificadores e assinaturas.
+- Detecção de possíveis duplicidades.
+- Armazenamento em diretórios temporários.
+- Agregação de registros comerciais.
+- Tratamento de informações ausentes.
+- Cálculo dos indicadores comerciais.
+- Limites inclusivos e exclusivos das referências comparativas.
+- Classificação das três frentes estratégicas.
+- Sobreposição de frentes.
+- Redirecionamento por evidências externas.
+- Preservação dos registros comerciais originais.
+
+### Testes de integração
+
+Os testes de integração verificam:
+
+- Carregamento das bases sintéticas.
+- Normalização e identificação dos registros.
+- Associação dos registros aos municípios.
+- Rejeição de inconsistências territoriais.
+- Reconciliação dos indicadores comerciais.
+- Classificação estratégica integrada.
+- Revisão externa simulada.
+- Execução em processo separado, fora do diretório do projeto.
+- Preservação dos arquivos sintéticos.
+- Interrupção da demonstração diante de uma validação reprovada.
+
+### Mutação controlada
+
+Foi realizada uma alteração proposital em uma cópia temporária
+do módulo de normalização, substituindo a classificação de
+quiosques pela classificação de lojas.
+
+A alteração incorreta foi detectada em três subtestes.
+
+O módulo original permaneceu intacto, conforme verificação
+de integridade por SHA-256, e a suíte voltou a ser aprovada
+integralmente após o encerramento do experimento.
+
+Essa verificação confirma a capacidade dos testes de detectar
+a alteração específica introduzida, não constituindo uma
+avaliação abrangente de mutation testing.
+
+### Validação de falhas
+
+A suíte inclui um cenário de falha simulada utilizando
+`unittest.mock`.
+
+Nesse cenário, uma validação interna é propositalmente
+reprovada, verificando se a demonstração interrompe sua
+execução e deixa de apresentar a mensagem de sucesso.
+
+### Integridade dos dados
+
+Os três arquivos de entrada da demonstração são submetidos
+à comparação de hashes SHA-256 antes e depois da execução.
+
+A verificação confirmou a preservação integral do conteúdo
+dos arquivos sintéticos durante a execução testada.
+
+### Regressão dos resultados nacionais
+
+As refatorações realizadas para compartilhar as regras de
+negócio entre o pipeline nacional e a demonstração foram
+submetidas a verificações de regressão.
+
+| Base analítica | Resultado |
+|---|---|
+| Indicadores comerciais municipais | SHA-256 preservado |
+| Matriz estratégica nacional | SHA-256 preservado |
+
+Os arquivos CSV nacionais de indicadores comerciais e
+classificação estratégica permaneceram idênticos byte a byte
+nas comparações realizadas.
+
+Os resultados comerciais originais do MVP foram preservados.
+
+### Limites dos testes
+
+Os testes não representam cobertura integral do código,
+validação completa das automações de IA ou comprovação
+de viabilidade comercial.
+
+As verificações de mutação, integridade e regressão possuem
+escopos específicos e não constituem uma auditoria completa
+de segurança ou qualidade de todo o sistema.
+
+Os indicadores de testes apresentados no cabeçalho deste
+documento correspondem aos resultados obtidos localmente,
+não a uma execução automatizada de CI/CD.
+
+A execução em uma clonagem limpa ainda será verificada.
+
+## 14 | Fontes de dados
 
 | Fonte | Aplicação |
 |---|---|
@@ -444,7 +803,7 @@ metodológicas está disponível em:
 - [Registro de decisões](docs/DECISIONS.md)
 - [Identidade visual](docs/VISUAL_IDENTITY.md)
 
-## 13 | Governança e limitações
+## 15 | Governança e limitações
 
 O projeto foi desenvolvido considerando os seguintes
 princípios:
@@ -490,14 +849,17 @@ não integram a distribuição pública.
 A clonagem do repositório, por si só, não permite
 executar integralmente o pipeline analítico original.
 
-Uma demonstração executável com dados inteiramente
-fictícios está em desenvolvimento, com o objetivo de
-permitir a experimentação de etapas da metodologia
-sem depender das bases comerciais originais.
+Uma demonstração executável com dados inteiramente fictícios
+permite experimentar etapas da metodologia sem depender das
+bases comerciais originais. As instruções estão na seção 12.
 
-Essa demonstração não substituirá a reprodução integral
-do estudo nem será apresentada como uma reprodução
-dos resultados comerciais originais.
+A demonstração reutiliza módulos de produção, mas utiliza
+referências comparativas e visões de investigação controladas,
+sem reproduzir todas as etapas de construção da base nacional.
+
+Essa demonstração não substitui a reprodução integral do estudo
+nem reproduz os resultados comerciais originais. A execução
+local foi validada; a clonagem limpa permanece pendente.
 
 ### Limites comerciais
 
@@ -519,7 +881,7 @@ O arquivo Power BI completo permanece local,
 e sua disponibilização pública depende da revisão
 dos dados incorporados.
 
-## 14 | Status do projeto
+## 16 | Status do projeto
 
 **MVP concluído.**
 
@@ -544,9 +906,19 @@ documentação, na reprodutibilidade e nos testes automatizados.
 - [x] Explicitação dos limites do estudo piloto.
 - [x] Atualização da estrutura pública do repositório.
 - [x] Transparência sobre a autorização de reutilização dos dados.
-- [ ] Demonstração executável com dados fictícios.
-- [ ] Ampliação dos testes automatizados.
-- [ ] Validação da execução em um ambiente independente.
+- [x] Demonstração executável com dados fictícios.
+- [x] Compartilhamento das regras comerciais e estratégicas.
+- [x] Regressão dos resultados nacionais por SHA-256.
+- [x] Reestruturação dos testes dos módulos auxiliares.
+- [x] Testes dos indicadores comerciais.
+- [x] Testes das regras estratégicas.
+- [x] Testes de integração da demonstração.
+- [x] Verificação de mutação controlada.
+- [x] Verificação de falha simulada.
+- [x] Ampliação dos testes automatizados: 66 testes aprovados.
+- [x] Validação interna da demonstração: 49 verificações aprovadas.
+- [ ] Validação da execução em uma clonagem limpa.
+- [ ] Consulta à marca sobre reutilização das informações do localizador.
 
 Esses aprimoramentos não alteram os resultados comerciais
 originais do MVP.
@@ -555,7 +927,7 @@ A metodologia foi estruturada para permitir futuras
 investigações, novas fontes de dados e aplicações
 em outros contextos de expansão comercial.
 
-## 15 | Considerações finais
+## 17 | Considerações finais
 
 Este projeto representa a aplicação prática de uma
 trajetória profissional híbrida entre tecnologia

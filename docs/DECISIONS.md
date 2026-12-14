@@ -3422,3 +3422,1279 @@ Dashboard do MVP concluído e aprovado nos testes
 funcionais realizados, integrando inteligência
 territorial, estratégia comercial, automação,
 inteligência artificial e validação humana.
+---
+
+## DEC-053 — Revisão técnica pós-MVP
+
+**Data:** 14/12/2026
+
+**Status:** Aprovado, com aprimoramentos em implementação e validação.
+
+### Contexto
+
+Após a conclusão do MVP e a disponibilização pública
+do repositório, o projeto foi submetido a uma avaliação
+técnica externa.
+
+A avaliação reconheceu aspectos relacionados à
+rastreabilidade, governança, validação humana,
+documentação metodológica e transparência sobre
+as limitações do estudo.
+
+Também foram identificadas oportunidades de melhoria
+na documentação, reprodutibilidade e qualidade
+dos testes automatizados.
+
+### Pontos identificados
+
+1. Ausência de instruções suficientes para execução
+   do projeto após a clonagem do repositório.
+
+2. Ausência de uma amostra fictícia que permitisse
+   experimentar a metodologia sem as bases originais.
+
+3. Necessidade de apresentar no README um resumo
+   dos critérios de classificação estratégica.
+
+4. Necessidade de utilizar linguagem proporcional
+   à dimensão reduzida do estudo piloto de IA.
+
+5. Divergências entre a estrutura apresentada no README
+   e os diretórios efetivamente versionados.
+
+6. Codificação inadequada do arquivo requirements.txt
+   para sua distribuição como arquivo textual.
+
+7. Cobertura insuficiente dos comportamentos das regras
+   comerciais e estratégicas pelos testes existentes.
+
+8. Necessidade de explicitar no README a situação
+   da autorização de reutilização das informações
+   do localizador comercial.
+
+### Decisão
+
+Realizar uma etapa de aprimoramento técnico após
+a conclusão do MVP, sem ampliar o escopo analítico
+original do estudo.
+
+A revisão foi organizada nos seguintes eixos:
+
+- Documentação e transparência metodológica.
+- Reprodutibilidade de componentes selecionados.
+- Compartilhamento das regras de negócio.
+- Preservação dos resultados nacionais.
+- Qualidade dos testes automatizados.
+- Governança das fontes comerciais.
+
+### Preservação do escopo
+
+A revisão técnica não contempla:
+
+- Novas coletas comerciais.
+- Novas pesquisas automatizadas de mercado.
+- Alteração dos critérios estratégicos originais.
+- Inclusão de novos indicadores comerciais.
+- Alteração dos resultados apresentados no dashboard.
+- Reclassificação dos mercados candidatos nacionais.
+
+### Adequação da codificação
+
+O arquivo requirements.txt foi convertido de UTF-16
+para UTF-8 sem BOM.
+
+A adequação foi realizada sem alteração intencional
+das dependências declaradas.
+
+Foram executadas verificações de instalação simulada
+das dependências e de consistência do ambiente Python.
+
+O comando pip check não identificou dependências
+incompatíveis no ambiente utilizado.
+
+### Referências de versionamento
+
+| Commit | Descrição |
+|---|---|
+| `0450977` | fix: encode requirements file as UTF-8 |
+| `74b49fb` | docs: improve methodology transparency and repository documentation |
+
+### Governança
+
+A autorização expressa da Chilli Beans para reutilização
+das informações do localizador permanece não confirmada.
+
+A situação foi explicitada no README principal,
+preservando as decisões anteriores relacionadas
+à proteção e distribuição dos dados comerciais.
+
+Uma consulta à marca permanece prevista.
+
+### Resultado esperado
+
+Aprimorar a capacidade de avaliação técnica do projeto
+por terceiros, preservando sua identidade, metodologia,
+resultados originais e limitações comerciais.
+
+---
+
+## DEC-054 — Demonstração reproduzível com dados sintéticos
+
+**Data:** 14/12/2026
+
+**Status:** Implementado e validado localmente.
+
+### Contexto
+
+As bases originais e processadas utilizadas no estudo
+nacional não integram a distribuição pública
+do repositório.
+
+Consequentemente, a clonagem do projeto não permite,
+isoladamente, reproduzir integralmente o pipeline
+analítico nacional.
+
+A ausência dessas bases limita a possibilidade
+de terceiros experimentarem os componentes
+da metodologia.
+
+### Alternativas consideradas
+
+1. Disponibilizar apenas instruções conceituais
+   sobre a metodologia.
+
+2. Desenvolver uma demonstração independente,
+   reproduzindo separadamente as regras comerciais
+   e estratégicas.
+
+3. Desenvolver uma demonstração com dados fictícios,
+   reutilizando funções dos módulos empregados
+   no processamento analítico original.
+
+### Decisão
+
+Adotar a terceira alternativa.
+
+A demonstração deve permitir a execução de componentes
+selecionados da metodologia sem distribuir informações
+comerciais individuais ou exigir acesso às fontes
+originais utilizadas no estudo nacional.
+
+A implementação deve evitar a duplicação desnecessária
+das regras de negócio.
+
+### Estrutura da demonstração
+
+Arquivos de entrada:
+
+- examples/synthetic/municipalities.csv
+- examples/synthetic/commercial_records.json
+- examples/synthetic/strategic_scenarios.json
+
+Documentação:
+
+- examples/synthetic/README.md
+
+Script de execução:
+
+- scripts/run_demo.py
+
+### Natureza dos dados
+
+Todos os municípios, identificadores, registros
+comerciais, indicadores e evidências utilizados
+na demonstração são fictícios.
+
+Os identificadores iniciados por SYN não correspondem
+a códigos oficiais do IBGE.
+
+As siglas das unidades federativas brasileiras são
+utilizadas exclusivamente para exercitar as funções
+de normalização territorial.
+
+Nenhum registro original do localizador da Chilli Beans
+foi utilizado na construção da amostra.
+
+### Escopo funcional
+
+A demonstração contempla:
+
+- Carregamento das bases sintéticas.
+- Normalização textual e territorial.
+- Classificação dos formatos comerciais.
+- Geração de identificadores e assinaturas.
+- Auditoria de possíveis duplicidades.
+- Associação dos registros aos municípios.
+- Agregação comercial.
+- Construção dos indicadores municipais.
+- Classificação estratégica.
+- Revisão externa simulada.
+- Validação dos resultados.
+
+### Referências estratégicas
+
+Foram consideradas duas possibilidades para
+a classificação estratégica sintética:
+
+1. Calcular referências comparativas a partir
+   dos seis municípios fictícios.
+
+2. Utilizar referências comparativas fixas,
+   desenvolvidas para exercitar comportamentos
+   específicos das regras estratégicas.
+
+Foi adotada a segunda alternativa.
+
+A utilização de referências fixas permite construir
+cenários controlados e verificar os resultados
+esperados de cada regra.
+
+| Indicador | Referência sintética |
+|---|---:|
+| População municipal | 150.000 |
+| Volume econômico prioritário | 60.000 |
+| Concentração econômica prioritária | 40,00% |
+| Volume econômico secundário | 5.000 |
+| Índice de atração regional de vestuário e calçados | 100.000 |
+| Registros comerciais por 100 mil habitantes | 1,00 |
+
+As referências não correspondem às medianas nacionais
+e não possuem validade comercial ou estatística.
+
+As visões comparativas também são fornecidas
+como entradas controladas.
+
+Os percentuais econômicos sintéticos não são
+calculados a partir da população municipal simulada.
+
+### Resultados comerciais
+
+| Indicador | Resultado |
+|---|---:|
+| Municípios | 6 |
+| População total | 805.000 |
+| Registros comerciais | 7 |
+| Lojas | 3 |
+| Quiosques | 3 |
+| Formatos não identificados | 1 |
+| Municípios com registros | 4 |
+| Municípios sem registros | 2 |
+| Cobertura municipal | 66,67% |
+| População em municípios com registros | 660.000 |
+| Percentual populacional em municípios com registros | 81,99% |
+
+### Resultados estratégicos iniciais
+
+| Município fictício | Novos mercados | Expansão complementar | Evolução de formatos |
+|---|---|---|---|
+| Vila Aurora | Não | Não | Sim |
+| Nova Horizonte | Não | Sim | Não |
+| Vale das Flores | Não | Sim | Sim |
+| Serra Cristal | Sim | Não | Não |
+| Porto Solar | Não | Não | Não |
+| Campo das Águas | Não | Não | Não |
+
+Consolidação:
+
+- 4 mercados candidatos distintos.
+- 1 candidato a novos mercados.
+- 2 candidatos à expansão complementar.
+- 2 candidatos à evolução de formatos.
+- 1 município com sobreposição de frentes.
+- 2 municípios fora dos recortes exploratórios.
+
+### Revisão externa simulada
+
+Foi desenvolvido um cenário controlado de revisão
+externa para o município fictício de Serra Cristal.
+
+A incorporação de uma evidência documental fictícia
+redireciona o município da frente de novos mercados
+para a frente de expansão complementar.
+
+A revisão preserva:
+
+- A quantidade original de registros comerciais.
+- A intensidade comercial original.
+- A ausência de confirmação operacional.
+- A ausência de recomendação de abertura.
+- O bloqueio de publicação pela classificação.
+
+| Indicador | Antes | Depois |
+|---|---:|---:|
+| Mercados candidatos distintos | 4 | 4 |
+| Novos mercados | 1 | 0 |
+| Expansões complementares | 2 | 3 |
+| Evoluções de formatos | 2 | 2 |
+| Registros originais de Serra Cristal | 0 | 0 |
+
+O cenário não representa uma pesquisa real
+ou uma execução das automações de IA.
+
+### Validação
+
+A versão inicial da demonstração apresentou
+28 de 28 validações internas aprovadas.
+
+Após a integração da classificação estratégica
+e da revisão externa simulada, a demonstração
+passou a apresentar:
+
+- 28 validações comerciais.
+- 21 validações estratégicas.
+- 49 de 49 validações internas aprovadas.
+
+### Requisitos de execução
+
+A demonstração utiliza exclusivamente recursos
+da biblioteca padrão do Python.
+
+Não requer:
+
+- Instalação das dependências do pipeline nacional.
+- Credenciais de serviços externos.
+- Docker.
+- n8n.
+- Power BI.
+- Bases originais ou processadas do estudo nacional.
+
+Comando de execução:
+
+```bash
+python scripts/run_demo.py
+```
+
+### Referências de versionamento
+
+| Commit | Descrição |
+|---|---|
+| `7b8e733` | feat: add reproducible synthetic commercial intelligence demo |
+| `d4ec6c0` | feat: integrate shared strategic rules into synthetic demo |
+
+### Limitações
+
+A demonstração não reproduz integralmente
+o pipeline analítico nacional.
+
+As referências estratégicas e as visões comparativas
+são fornecidas como cenários controlados.
+
+Não são executadas pesquisas externas, automações
+de inteligência artificial, integrações geoespaciais
+ou construção do dashboard.
+
+A execução local foi validada.
+
+A execução em uma clonagem limpa do repositório
+permanece pendente de verificação.
+
+---
+
+## DEC-055 — Compartilhamento das regras estratégicas e comerciais
+
+**Data:** 14/12/2026
+
+**Status:** Implementado e validado tecnicamente.
+
+### Contexto
+
+A construção da demonstração sintética identificou
+a necessidade de reutilizar as regras comerciais
+e estratégicas do processamento nacional.
+
+A manutenção de implementações paralelas poderia
+introduzir divergências entre os resultados
+da demonstração e o comportamento dos módulos
+utilizados no estudo original.
+
+### Decisão
+
+Compartilhar funções de produção entre o pipeline
+nacional e a demonstração sintética.
+
+As refatorações devem preservar os critérios
+metodológicos e os resultados nacionais existentes.
+
+### Compartilhamento das regras estratégicas
+
+As funções de classificação estratégica foram
+extraídas do script:
+
+scripts/build_expansion_strategy.py
+
+Para o módulo:
+
+scripts/strategic_rules.py
+
+O módulo compartilhado contempla:
+
+- Conversão e tratamento de valores numéricos.
+- Conversão de valores booleanos.
+- Tratamento de informações ausentes.
+- Comparações com referências estratégicas.
+- Classificação de novos mercados.
+- Classificação de expansão complementar.
+- Classificação de evolução de formatos.
+- Identificação de sobreposição de frentes.
+- Integração do contexto de evidências externas.
+- Preservação dos campos comerciais originais.
+- Indicadores de governança da classificação.
+
+A função classify_market passou a ser utilizada
+pelo processamento nacional e pela demonstração.
+
+O script nacional permaneceu responsável
+pela orquestração do processamento integral,
+carregamento das bases e geração dos resultados.
+
+Foi preservada a separação entre a classificação
+estratégica e a avaliação de viabilidade comercial.
+
+### Compartilhamento das regras comerciais
+
+O módulo:
+
+scripts/build_commercial_indicators.py
+
+Foi ajustado para permitir o compartilhamento
+das funções de agregação comercial e construção
+dos indicadores municipais.
+
+A função aggregate_commercial_records passou
+a aceitar explicitamente a referência temporal
+esperada para os registros comerciais.
+
+A função build_indicators passou a aceitar
+explicitamente a referência temporal utilizada
+na construção dos indicadores.
+
+O processamento nacional mantém como referência
+padrão a data de captura original:
+
+2026-12-09
+
+A demonstração sintética utiliza None como
+referência temporal, evitando atribuir uma
+data real de coleta aos registros fictícios.
+
+A implementação preserva as verificações de:
+
+- Compatibilidade da referência temporal.
+- Associação municipal dos registros.
+- Validade dos códigos municipais.
+- Formatos comerciais reconhecidos.
+- Agregação por município e formato.
+- Consistência dos indicadores populacionais.
+- Consistência dos percentuais comerciais.
+
+A demonstração deixou de manter uma implementação
+paralela da agregação comercial.
+
+### Arquitetura resultante
+
+| Módulo compartilhado | Responsabilidade |
+|---|---|
+| normalization.py | Normalização textual e territorial e classificação de formatos. |
+| identifiers.py | Geração de chaves e assinaturas comerciais. |
+| validation.py | Auditoria de registros e possíveis duplicidades. |
+| build_commercial_indicators.py | Agregação comercial, indicadores e validações. |
+| strategic_rules.py | Classificação estratégica. |
+
+A orquestração permanece separada conforme
+a finalidade de cada processamento.
+
+```mermaid
+flowchart TD
+    A["Bases originais"]
+    B["Bases sintéticas"]
+    C["Normalização e identificação"]
+    D["Indicadores comerciais compartilhados"]
+    E["Regras estratégicas compartilhadas"]
+    F["Resultados nacionais"]
+    G["Resultados sintéticos"]
+
+    A --> C
+    B --> C
+    C --> D --> E
+    E --> F
+    E --> G
+
+    classDef destaque fill:#FF002B,color:#FFFFFF,stroke:#FF002B
+    classDef etapa fill:#242424,color:#FFFFFF,stroke:#666666
+
+    class D,E destaque
+    class A,B,C,F,G etapa
+```
+
+### Referências de versionamento
+
+| Commit | Descrição |
+|---|---|
+| `446b56a` | refactor: extract shared strategic rules and preserve national results |
+| `d7a2489` | refactor: share commercial aggregation between national pipeline and demo |
+
+### Validação
+
+Após as refatorações, foram executados:
+
+- Processamento nacional dos indicadores comerciais.
+- Processamento nacional da matriz estratégica.
+- Demonstração com dados sintéticos.
+- Verificações de regressão por SHA-256.
+
+Resultados:
+
+- 25 de 25 validações dos indicadores comerciais.
+- 42 de 42 validações da matriz estratégica.
+- 49 de 49 validações da demonstração sintética.
+
+### Limitações
+
+O compartilhamento das funções não implica
+que a demonstração execute todas as etapas
+do processamento nacional.
+
+As referências comparativas e as visões
+estratégicas permanecem controladas na
+demonstração sintética.
+
+### Resultado
+
+Redução da duplicação das regras de negócio,
+preservando a separação entre os dados originais
+e os dados fictícios.
+
+A arquitetura permite avaliar componentes
+da metodologia sem distribuir as bases
+comerciais individuais.
+
+---
+
+## DEC-056 — Regressão e preservação dos resultados nacionais
+
+**Data:** 14/12/2026
+
+**Status:** Implementado e validado tecnicamente.
+
+### Contexto
+
+As refatorações realizadas para compartilhar
+as regras comerciais e estratégicas poderiam
+introduzir alterações não intencionais nos
+resultados analíticos nacionais.
+
+A preservação das contagens agregadas, isoladamente,
+não seria suficiente para assegurar a igualdade
+dos arquivos analíticos produzidos.
+
+### Decisão
+
+Realizar verificações de regressão utilizando
+comparações de conteúdo por SHA-256.
+
+O objetivo é verificar se os arquivos nacionais
+produzidos pelas implementações anteriores e
+refatoradas permanecem idênticos byte a byte.
+
+### Arquivos avaliados
+
+- data/processed/municipal_commercial_intelligence.csv
+- data/processed/municipal_expansion_strategy.csv
+
+### Regressão das regras estratégicas
+
+Após a extração das regras estratégicas,
+foi executada uma comparação entre a implementação
+original e a implementação refatorada.
+
+A versão original do script foi recuperada
+temporariamente a partir do histórico Git.
+
+Foram realizadas as seguintes etapas:
+
+1. Preservação temporária do arquivo analítico
+   produzido pela implementação refatorada.
+
+2. Recuperação da implementação original
+   a partir do histórico versionado.
+
+3. Execução da implementação original.
+
+4. Comparação dos arquivos produzidos.
+
+5. Restauração do arquivo analítico refatorado.
+
+6. Remoção do script temporário de regressão.
+
+A implementação original e a implementação
+refatorada produziram arquivos com o mesmo
+hash SHA-256.
+
+### Regressão das regras comerciais
+
+Antes da refatoração da agregação comercial,
+foram registrados os hashes SHA-256 das bases
+de indicadores comerciais e da matriz estratégica.
+
+Após a refatoração, foram executados novamente
+os dois processamentos nacionais.
+
+Os hashes obtidos permaneceram idênticos
+aos valores registrados anteriormente.
+
+### Registro de integridade
+
+Arquivo:
+
+data/processed/municipal_commercial_intelligence.csv
+
+SHA-256:
+
+```text
+9CC08F33EAF870A6CFC2EE5B7EBF7EFBC60002108AA937284B23D9D1558864FE
+```
+
+Arquivo:
+
+data/processed/municipal_expansion_strategy.csv
+
+SHA-256:
+
+```text
+7A3546A0E0038E3F920D1AB0551B3C0C5489B6AE991120FAC9967E458A1FD202
+```
+
+### Resultados estruturais
+
+| Base | Registros | Variáveis | Validações |
+|---|---:|---:|---:|
+| Indicadores comerciais municipais | 5.571 | 56 | 25/25 |
+| Matriz estratégica nacional | 5.571 | 116 | 42/42 |
+
+### Preservação dos resultados comerciais
+
+Permaneceram preservados:
+
+- 769 registros comerciais originais.
+- 481 registros classificados como lojas.
+- 245 registros classificados como quiosques.
+- 43 registros com formato não identificado.
+- 358 municípios com registros comerciais.
+- 5.213 municípios sem registros comerciais.
+- 206 mercados candidatos distintos.
+- 42 candidatos a novos mercados.
+- 142 candidatos à expansão complementar.
+- 101 candidatos à evolução de formatos.
+- 79 municípios com sobreposição de frentes.
+
+### Referências de versionamento
+
+| Commit | Descrição |
+|---|---|
+| `446b56a` | refactor: extract shared strategic rules and preserve national results |
+| `d7a2489` | refactor: share commercial aggregation between national pipeline and demo |
+
+### Governança
+
+Os arquivos analíticos nacionais permanecem
+armazenados no ambiente local.
+
+O registro dos hashes documenta as verificações
+de integridade realizadas sem disponibilizar
+as bases comerciais individuais.
+
+### Limitações
+
+A igualdade dos hashes comprova a igualdade
+dos arquivos nas comparações realizadas.
+
+Essa verificação não comprova:
+
+- Correção absoluta da metodologia original.
+- Validade comercial dos mercados candidatos.
+- Ausência de defeitos em todos os cenários possíveis.
+- Reprodutibilidade integral em outros ambientes.
+- Segurança de todos os componentes do projeto.
+
+Os hashes correspondem aos arquivos específicos
+produzidos durante as verificações locais.
+
+### Resultado
+
+As duas bases analíticas nacionais permaneceram
+idênticas byte a byte nas comparações realizadas.
+
+As refatorações não alteraram os resultados
+comerciais originais do MVP.
+
+---
+
+## DEC-057 — Reestruturação e ampliação dos testes automatizados
+
+**Data:** 14/12/2026
+
+**Status:** Implementado e validado localmente.
+
+### Contexto
+
+Os testes existentes contemplavam principalmente
+funções auxiliares de normalização, identificação,
+armazenamento e auditoria.
+
+A avaliação técnica identificou a necessidade
+de ampliar os testes para os componentes centrais
+da metodologia.
+
+Também foi identificada a existência de um script
+de teste de identificadores que apresentava
+resultados no terminal sem verificações capazes
+de reprovar automaticamente a execução.
+
+Esse script também realizava operações de escrita
+em arquivos do ambiente analítico local.
+
+### Decisão
+
+Reestruturar os testes utilizando unittest,
+com descoberta automática e verificações
+explícitas dos comportamentos esperados.
+
+A suíte deve contemplar:
+
+- Testes unitários.
+- Testes de entradas inválidas.
+- Testes de limites das regras.
+- Testes de preservação dos dados.
+- Testes de integração.
+- Testes de falha simulada.
+
+Os testes não devem depender das bases comerciais
+originais ou modificar os registros analíticos
+utilizados no estudo nacional.
+
+### Bloco A — Módulos auxiliares
+
+Foram consolidados os testes dos módulos:
+
+- normalization.py
+- identifiers.py
+- storage.py
+- validation.py
+
+Arquivos resultantes:
+
+- scripts/test_normalization.py
+- scripts/test_identifiers.py
+- scripts/test_storage.py
+- scripts/test_validation.py
+
+Os testes anteriormente distribuídos nos arquivos:
+
+- scripts/test_commercial_identifiers.py
+- scripts/test_identifier_rules.py
+
+Foram consolidados na nova estrutura.
+
+Os arquivos redundantes foram removidos
+do repositório.
+
+Os testes de armazenamento passaram a utilizar
+diretórios temporários isolados.
+
+As verificações contemplam:
+
+- Classificação dos formatos comerciais.
+- Normalização de textos.
+- Normalização das 27 unidades federativas.
+- Rejeição de unidades federativas inválidas.
+- Geração de chaves e assinaturas comerciais.
+- Diferenciação de formatos em uma mesma localização.
+- Geração de identificadores UUID4.
+- Carregamento e armazenamento de registros.
+- Preservação do histórico de registros.
+- Auditoria de possíveis duplicidades.
+- Preservação das entradas utilizadas nos testes.
+
+Resultado:
+
+- 22 de 22 testes aprovados.
+
+### Verificação de mutação controlada
+
+Foi realizada uma alteração proposital em uma
+cópia temporária do módulo de normalização.
+
+A alteração substituiu o retorno:
+
+```python
+return "Quiosque"
+```
+
+Por:
+
+```python
+return "Loja"
+```
+
+O objetivo foi verificar se a suíte identificaria
+uma classificação comercial incorreta.
+
+Resultados:
+
+- 6 métodos de teste executados.
+- 3 falhas em subtestes.
+- Reprovação da execução alterada.
+- Módulo original preservado por SHA-256.
+- Diretório temporário removido.
+
+As falhas corresponderam aos cenários de
+classificação dos sufixos QQ, QSQ e qq.
+
+Após o encerramento do experimento, a suíte
+original foi executada novamente.
+
+Resultado:
+
+- 22 de 22 testes aprovados.
+
+A verificação confirma a capacidade da suíte
+de detectar a mutação específica introduzida.
+
+Não representa uma avaliação abrangente
+de mutation testing.
+
+### Bloco B — Indicadores comerciais e regras estratégicas
+
+Foram implementados os arquivos:
+
+- scripts/test_commercial_indicators.py
+- scripts/test_strategic_rules.py
+
+Os testes dos indicadores comerciais contemplam:
+
+- Tratamento de valores populacionais.
+- Cálculo de percentuais.
+- Agregação por município e formato.
+- Rejeição de referências temporais incompatíveis.
+- Rejeição de registros sem associação municipal.
+- Rejeição de códigos municipais inválidos.
+- Rejeição de formatos inesperados.
+- Tratamento de referências temporais sintéticas.
+- Construção dos indicadores comerciais.
+- Preservação de municípios sem registros.
+- Tratamento de população ausente ou inválida.
+- Preservação dos dados de entrada.
+- Consistência dos indicadores populacionais.
+- Consistência dos percentuais comerciais.
+
+Os testes das regras estratégicas contemplam:
+
+- Conversão de valores numéricos e booleanos.
+- Tratamento de informações ausentes.
+- Limites inclusivos e exclusivos das referências.
+- Classificação de novos mercados.
+- Classificação de expansão complementar.
+- Classificação de evolução de formatos.
+- Sobreposição de frentes estratégicas.
+- Intensidade comercial igual à mediana.
+- Referência regional sem informação populacional.
+- Insuficiência de informações econômicas.
+- Redirecionamento por evidências externas.
+- Revisões sem presença comercial localizada.
+- Preservação dos dados originais.
+- Indicadores de governança.
+
+Resultados:
+
+- 16 de 16 testes dos indicadores comerciais.
+- 16 de 16 testes das regras estratégicas.
+- 54 de 54 testes acumulados na suíte.
+
+### Bloco C — Integração da demonstração
+
+Foi implementado o arquivo:
+
+scripts/test_demo.py
+
+Os testes verificam o funcionamento conjunto
+dos componentes utilizados na demonstração.
+
+| Cenário | Finalidade |
+|---|---|
+| Carregamento das bases | Verificar a disponibilidade e estrutura básica das entradas. |
+| Normalização e identificação | Verificar a integração das regras auxiliares. |
+| UF inválida | Rejeitar registros territorialmente inválidos. |
+| Integração municipal | Verificar a associação dos registros. |
+| Código municipal duplicado | Rejeitar inconsistências de identificação. |
+| Município ambíguo | Rejeitar associações não determinísticas. |
+| Município não localizado | Rejeitar registros sem correspondência. |
+| Indicadores integrados | Verificar a reconciliação dos resultados comerciais. |
+| Classificação estratégica | Verificar as frentes e a revisão externa simulada. |
+| Execução independente do diretório | Verificar a resolução dos caminhos dos arquivos. |
+| Integridade dos arquivos | Verificar a preservação das entradas sintéticas. |
+| Falha simulada | Verificar a interrupção diante de uma validação reprovada. |
+
+Resultado:
+
+- 12 de 12 testes de integração aprovados.
+
+### Execução em processo separado
+
+A demonstração foi executada por meio de subprocess,
+utilizando o mesmo interpretador Python da suíte.
+
+O diretório de trabalho foi substituído por um
+diretório temporário externo ao projeto.
+
+Foram verificadas:
+
+- Conclusão da execução com código de saída zero.
+- Ausência de mensagens no fluxo de erro.
+- Presença dos resultados esperados.
+- Aprovação das 49 validações internas.
+- Ausência de mensagens de falha.
+- Ausência de arquivos gerados no diretório temporário.
+
+A execução confirma que a demonstração localiza
+suas entradas independentemente do diretório
+de trabalho utilizado.
+
+Essa verificação não substitui a execução
+em uma clonagem limpa do repositório.
+
+### Verificação de integridade das entradas
+
+Os três arquivos de entrada da demonstração
+foram submetidos à comparação de hashes SHA-256
+antes e depois da execução.
+
+Arquivos avaliados:
+
+- municipalities.csv
+- commercial_records.json
+- strategic_scenarios.json
+
+Os hashes permaneceram idênticos nas
+comparações realizadas.
+
+### Falha simulada de validação
+
+Foi utilizado unittest.mock para substituir
+temporariamente o retorno de uma função
+de validação interna da demonstração.
+
+A substituição simulou uma validação reprovada,
+sem modificar o código-fonte original.
+
+Foram verificadas:
+
+- Emissão da mensagem de falha esperada.
+- Interrupção da execução por RuntimeError.
+- Ausência da mensagem de conclusão com sucesso.
+
+A função original foi restaurada ao final
+do contexto de teste.
+
+### Consolidação da suíte
+
+| Grupo de testes | Quantidade |
+|---|---:|
+| Identificação | 8 |
+| Normalização | 6 |
+| Armazenamento | 3 |
+| Validação | 5 |
+| Indicadores comerciais | 16 |
+| Regras estratégicas | 16 |
+| Integração da demonstração | 12 |
+| Total | 66 |
+
+### Evolução dos testes
+
+| Etapa | Testes acumulados aprovados |
+|---|---:|
+| Bloco A | 22 |
+| Bloco B | 54 |
+| Bloco C | 66 |
+
+### Execução
+
+Comando para descoberta e execução da suíte:
+
+```bash
+python -m unittest discover -s scripts -p "test_*.py" -v
+```
+
+Resultado da execução local final de 14/12/2026:
+
+```text
+Ran 66 tests in 0.457s
+
+OK
+```
+
+O tempo registrado corresponde à execução
+específica realizada no ambiente de desenvolvimento.
+
+A demonstração também foi executada separadamente,
+apresentando 49 de 49 validações internas aprovadas.
+
+### Referências de versionamento
+
+| Commit | Descrição |
+|---|---|
+| `24dda97` | test: consolidate auxiliary tests into isolated unittest suite |
+| `4a89b86` | test: cover commercial indicators and strategic classification rules |
+| `d2fc61e` | test: validate synthetic demo integration and standalone execution |
+
+### Governança
+
+Os testes utilizam dados fictícios, entradas
+controladas e diretórios temporários.
+
+Não exigem credenciais, bases comerciais originais
+ou execução das automações de pesquisa externa.
+
+A suíte utiliza recursos da biblioteca padrão
+do Python.
+
+### Limitações
+
+A quantidade de testes aprovados não representa
+uma medida de cobertura percentual do código.
+
+Não foi realizada uma análise abrangente
+de cobertura de linhas ou ramificações.
+
+A verificação de mutação contempla uma alteração
+específica e não constitui uma avaliação completa
+da capacidade de detecção de defeitos.
+
+Os testes não validam integralmente:
+
+- As automações de inteligência artificial.
+- A qualidade das fontes externas.
+- A precisão estatística da classificação comercial.
+- A viabilidade financeira dos mercados candidatos.
+- A segurança de todos os componentes do projeto.
+
+As verificações de integridade possuem escopos
+específicos e não representam uma auditoria completa
+dos acessos ao sistema de arquivos ou à rede.
+
+### Resultado
+
+Suíte automatizada consolidada com 66 testes
+aprovados, contemplando módulos auxiliares,
+indicadores comerciais, regras estratégicas
+e integração da demonstração.
+
+As 49 validações internas da demonstração
+permaneceram aprovadas.
+
+---
+
+## DEC-058 — Documentação e limites de reprodutibilidade
+
+**Data:** 14/12/2026
+
+**Status:** Documentação atualizada localmente, com validação independente pendente.
+
+### Contexto
+
+A conclusão da demonstração sintética e da suíte
+automatizada tornou necessário atualizar a
+documentação pública do projeto.
+
+A documentação deve permitir que terceiros
+compreendam a metodologia, identifiquem
+seus componentes executáveis e reconheçam
+os limites de reprodução do estudo nacional.
+
+### Decisão
+
+Atualizar o README principal e a documentação
+específica da demonstração sintética.
+
+Preservar os resultados comerciais, a identidade
+visual e o posicionamento do estudo independente.
+
+Registrar os aprimoramentos técnicos sem
+apresentá-los como uma ampliação do escopo
+analítico original.
+
+### README principal
+
+Arquivo:
+
+README.md
+
+Atualizações realizadas:
+
+- Resumo dos critérios das três frentes estratégicas.
+- Explicitação das referências comparativas.
+- Documentação das cinco visões de investigação.
+- Distinção entre evidências e confirmação operacional.
+- Adequação da linguagem utilizada para o piloto de IA.
+- Correção da estrutura pública do repositório.
+- Documentação da arquitetura compartilhada.
+- Instruções de clonagem e execução da demonstração.
+- Resultados sintéticos esperados.
+- Documentação da revisão externa simulada.
+- Instruções de execução dos testes automatizados.
+- Distribuição dos 66 testes.
+- Documentação das 49 validações internas.
+- Registro da verificação de mutação controlada.
+- Registro da verificação de falha simulada.
+- Documentação das verificações de integridade.
+- Documentação das verificações de regressão.
+- Explicitação dos limites de reprodutibilidade.
+- Transparência sobre a situação de autorização
+  de reutilização dos dados comerciais.
+- Atualização do status dos aprimoramentos técnicos.
+
+### Comunicação dos resultados dos testes
+
+Foram adicionados indicadores visuais ao cabeçalho
+do README, representando:
+
+- 66 testes automatizados aprovados.
+- 49 validações internas da demonstração aprovadas.
+
+Esses indicadores correspondem aos resultados
+das execuções locais realizadas.
+
+Não representam indicadores dinâmicos vinculados
+a uma infraestrutura automatizada de CI/CD.
+
+### Documentação da demonstração
+
+Arquivo:
+
+examples/synthetic/README.md
+
+Atualizações realizadas:
+
+- Natureza fictícia dos dados.
+- Descrição dos arquivos de entrada.
+- Documentação dos campos sintéticos.
+- Arquitetura compartilhada.
+- Requisitos de execução.
+- Instruções de clonagem.
+- Resultados comerciais esperados.
+- Distribuição municipal e por formato.
+- Referências estratégicas fixas.
+- Classificações estratégicas esperadas.
+- Revisão externa simulada.
+- Validações internas.
+- Testes automatizados.
+- Preservação dos arquivos de entrada.
+- Governança e limitações.
+
+### Reprodutibilidade de componentes
+
+A documentação distingue dois níveis
+de reprodutibilidade.
+
+#### Demonstração sintética
+
+Permite executar componentes selecionados
+da metodologia utilizando dados fictícios
+disponibilizados no repositório.
+
+Reutiliza funções dos módulos empregados
+no processamento analítico nacional.
+
+Não exige acesso às bases comerciais originais
+ou aos serviços externos utilizados no estudo.
+
+#### Pipeline analítico nacional
+
+A reprodução integral depende das bases
+originais e processadas, das configurações
+locais e dos recursos utilizados durante
+o desenvolvimento.
+
+Esses elementos não integram integralmente
+a distribuição pública do projeto.
+
+A disponibilização do código-fonte e da
+documentação não implica reprodução integral
+dos resultados nacionais após a clonagem.
+
+### Adequação da comunicação do piloto de IA
+
+O estudo piloto contempla quatro municípios.
+
+A identificação de um candidato comercial
+adicional pela revisão humana constitui
+um indício da contribuição dessa etapa
+para a investigação.
+
+O resultado não permite:
+
+- Estimar a taxa de erro da inteligência artificial.
+- Generalizar seu desempenho em escala nacional.
+- Comprovar a eficácia integral da metodologia.
+- Confirmar a situação operacional das unidades.
+
+### Transparência sobre autorização
+
+A autorização expressa da marca para reutilização
+das informações do localizador permanece
+não confirmada.
+
+Essa condição foi incorporada ao README principal.
+
+O acesso público à fonte não é interpretado
+como autorização automática de reutilização
+ou redistribuição de suas informações.
+
+Os registros comerciais individuais permanecem
+fora da distribuição pública.
+
+A consulta à marca permanece pendente.
+
+### Validação documental
+
+Os documentos são mantidos em UTF-8 sem BOM.
+
+Foram realizadas verificações de decodificação
+UTF-8 e ausência de BOM nos seguintes arquivos:
+
+- README.md
+- examples/synthetic/README.md
+- docs/DECISIONS.md
+
+As verificações anteriores à inclusão desta
+decisão foram aprovadas.
+
+A leitura do registro de decisões pelo PowerShell
+com codificação UTF-8 explícita confirmou
+a apresentação correta dos caracteres
+no trecho final inspecionado.
+
+A documentação atualizada deverá ser submetida
+à conferência final antes do versionamento.
+
+### Pendências
+
+- Verificação da execução em uma clonagem limpa.
+- Confirmação dos resultados da demonstração
+  na clonagem independente.
+- Confirmação da execução da suíte de testes
+  na clonagem independente.
+- Verificação da apresentação pública
+  da documentação no GitHub.
+- Consulta à Chilli Beans sobre reutilização
+  das informações do localizador.
+
+### Resultado
+
+Documentação ampliada para apresentar
+a metodologia, os componentes executáveis,
+as verificações técnicas realizadas
+e os limites do projeto.
+
+Os aprimoramentos preservam os resultados
+comerciais originais do MVP e não representam
+novas recomendações de expansão.
