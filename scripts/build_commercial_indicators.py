@@ -93,7 +93,9 @@ def calculate_percentage(value, total):
 
 # AGREGAÇÃO COMERCIAL POR MUNICÍPIO
 
-def aggregate_commercial_records(records, valid_codes):
+def aggregate_commercial_records(
+    records, valid_codes, *, expected_snapshot_date=SNAPSHOT_DATE
+):
 
     municipal_counts = defaultdict(Counter)
 
@@ -101,7 +103,7 @@ def aggregate_commercial_records(records, valid_codes):
 
         record_id = record["snapshot_record_id"]
 
-        if record["snapshot_date"] != SNAPSHOT_DATE:
+        if record["snapshot_date"] != expected_snapshot_date:
 
             raise ValueError(
                 f"Data incompatível: {record_id}"
@@ -136,7 +138,9 @@ def aggregate_commercial_records(records, valid_codes):
 
 # CONSTRUÇÃO DOS INDICADORES
 
-def build_indicators(municipality, counts):
+def build_indicators(
+    municipality, counts, *, snapshot_date=SNAPSHOT_DATE
+):
 
     stores = counts["Loja"]
 
@@ -170,7 +174,7 @@ def build_indicators(municipality, counts):
 
     indicators = {
 
-        "commercial_snapshot_date": SNAPSHOT_DATE,
+        "commercial_snapshot_date": snapshot_date,
 
         "commercial_records": total,
 

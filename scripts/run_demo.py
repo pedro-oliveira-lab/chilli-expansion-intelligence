@@ -3,7 +3,7 @@ from copy import deepcopy
 from strategic_rules import classify_market
 
 from pathlib import Path
-from collections import Counter, defaultdict
+from collections import Counter
 from math import isclose
 
 from normalization import (
@@ -25,6 +25,7 @@ from validation import (
 from build_commercial_indicators import (
     load_csv,
     build_indicators,
+    aggregate_commercial_records,
     validate_format_percentages,
     validate_population_indicators
 )
@@ -122,6 +123,7 @@ def process_commercial_records(records):
         processed.append({
             **record,
             "snapshot_record_id": f"DEMO-{index:03d}",
+            "snapshot_date": None,
             "state": state,
             "format": unit_format,
             "location_key": location_key,
@@ -204,25 +206,6 @@ def integrate_municipalities(
 
 
 # ==========================================
-# 5. AGREGAÇÃO COMERCIAL SINTÉTICA
-# ==========================================
-
-def aggregate_demo_records(records):
-
-    counts = defaultdict(Counter)
-
-    for record in records:
-
-        code = record["ibge_code"]
-
-        unit_format = record["format"]
-
-        counts[code][unit_format] += 1
-
-    return counts
-
-
-# ==========================================
 # 6. CONSTRUÇÃO DOS INDICADORES
 # ==========================================
 
@@ -231,8 +214,10 @@ def build_demo_indicators(
     commercial_records
 ):
 
-    counts = aggregate_demo_records(
-        commercial_records
+    counts = aggregate_commercial_records(
+        commercial_records,
+        {row["ibge_code"] for row in municipalities},
+        expected_snapshot_date=None
     )
 
     results = []
@@ -248,13 +233,9 @@ def build_demo_indicators(
 
         indicators = build_indicators(
             municipality,
-            municipal_counts
+            municipal_counts,
+            snapshot_date=None
         )
-
-        # A demonstração não possui uma data
-        # real de coleta comercial.
-
-        indicators["commercial_snapshot_date"] = None
 
         results.append(indicators)
 
