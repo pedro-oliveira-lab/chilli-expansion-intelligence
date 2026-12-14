@@ -1,7 +1,6 @@
+import unittest
 
-import os
-
-from normalization import classify_format
+from uuid import UUID
 
 from identifiers import (
     generate_location_key,
@@ -9,241 +8,126 @@ from identifiers import (
     generate_id
 )
 
-from storage import (
-    load_registry,
-    save_registry
-)
 
-from validation import (
-    group_locations,
-    audit_duplicates
-)
+class TestIdentifiers(unittest.TestCase):
+
+    def test_location_key_expected_value(self):
+        self.assertEqual(
+            generate_location_key(
+                "Shopping Exemplo QQ", "Campinas", "SP"
+            ),
+            "shopping_exemplo_campinas_sp"
+        )
+
+    def test_same_location_different_formats(self):
+        self.assertEqual(
+            generate_location_key(
+                "Shopping Exemplo QQ", "Campinas", "SP"
+            ),
+            generate_location_key(
+                "Shopping Exemplo LJ", "Campinas", "SP"
+            )
+        )
+
+    def test_location_distinguishes_city_and_state(self):
+        original = generate_location_key(
+            "Shopping Exemplo QQ", "Campinas", "SP"
+        )
+
+        for city, state in [
+            ("Santos", "SP"),
+            ("Campinas", "MG")
+        ]:
+            with self.subTest(city=city, state=state):
+                self.assertNotEqual(
+                    original,
+                    generate_location_key(
+                        "Shopping Exemplo QQ", city, state
+                    )
+                )
+
+    def test_location_normalization(self):
+        self.assertEqual(
+            generate_location_key(
+                "Shopping Pátio QQ", "São Paulo", "SP"
+            ),
+            generate_location_key(
+                "SHOPPING PATIO QQ", "SAO PAULO", "sp"
+            )
+        )
+
+    def test_signature_distinguishes_formats(self):
+        kiosk = generate_record_signature(
+            "Shopping Exemplo", "Campinas", "SP", "Quiosque"
+        )
+
+        store = generate_record_signature(
+            "Shopping Exemplo", "Campinas", "SP", "Loja"
+        )
+
+        self.assertNotEqual(kiosk, store)
+
+    def test_signature_consistency(self):
+        original = generate_record_signature(
+            "Shopping Exemplo QQ", "Campinas", "SP"
+        )
+
+        self.assertEqual(
+            original,
+            generate_record_signature(
+                "Shopping Exemplo QQ", "Campinas", "SP"
+            )
+        )
+
+        self.assertNotEqual(
+            original,
+            generate_record_signature(
+                "Shopping Exemplo QQ", "Santos", "SP"
+            )
+        )
+
+    def test_signature_format_compatibility(self):
+        legacy = generate_record_signature(
+            "Shopping Exemplo QQ", "Campinas", "SP"
+        )
+
+        explicit = generate_record_signature(
+            "Shopping Exemplo", "Campinas", "SP", "Quiosque"
+        )
+
+        self.assertEqual(legacy, explicit)
+
+        for value in [None, "", "   "]:
+            with self.subTest(value=value):
+                self.assertEqual(
+                    legacy,
+                    generate_record_signature(
+                        "Shopping Exemplo QQ",
+                        "Campinas",
+                        "SP",
+                        value
+                    )
+                )
+
+        unknown = generate_record_signature(
+            "Shopping Exemplo", "Campinas", "SP",
+            "Não identificado"
+        )
 
+        self.assertTrue(
+            unknown.endswith("|nao_identificado")
+        )
 
-# ==========================================
-# 1. CONFIGURAÇÕES
-# ==========================================
+    def test_generate_uuid4(self):
+        first = generate_id()
+        second = generate_id()
 
-registry_path = "data/processed/location_registry.json"
-unit_registry_path = "data/processed/unit_registry.json"
+        self.assertIsInstance(first, str)
+        self.assertIsInstance(second, str)
+        self.assertEqual(UUID(first).version, 4)
+        self.assertEqual(UUID(second).version, 4)
+        self.assertNotEqual(first, second)
 
-os.makedirs("data/processed", exist_ok=True)
 
-
-# ==========================================
-# 2. BASE DE DADOS FICTÍCIA
-# ==========================================
-
-stores = [
-    {
-        "name": "Shopping Exemplo QQ",
-        "city": "Campinas",
-        "state": "SP"
-    },
-    {
-        "name": "Shopping Exemplo LJ",
-        "city": "Campinas",
-        "state": "SP"
-    },
-    {
-        "name": "Shopping Central QSQ",
-        "city": "Belo Horizonte",
-        "state": "MG"
-    },
-    {
-        "name": "Shopping das Flores",
-        "city": "Curitiba",
-        "state": "PR"
-    },
-    {
-        "name": "Shopping Pimenta LJR",
-        "city": "Barueri",
-        "state": "SP"
-    }
-]
-
-
-# ==========================================
-# 3. RECUPERAÇÃO DO HISTÓRICO
-# ==========================================
-
-location_registry = load_registry(registry_path)
-unit_registry = load_registry(unit_registry_path)
-
-print("Registros históricos carregados!")
-
-print(f"Localizações recuperadas: {len(location_registry)}")
-print(f"Operações recuperadas: {len(unit_registry)}")
-
-
-# ==========================================
-# 4. IDENTIFICADORES DE LOCALIZAÇÃO
-# ==========================================
-
-def get_or_create_location_id(key):
-
-    if key in location_registry:
-        return location_registry[key]
-
-    else:
-        new_id = generate_id()
-        location_registry[key] = new_id
-        return new_id
-
-
-# ==========================================
-# 5. IDENTIFICADORES DE OPERAÇÃO
-# ==========================================
-
-def get_or_create_unit_id(signature):
-
-    if signature in unit_registry:
-        return unit_registry[signature]
-
-    else:
-        new_id = generate_id()
-        unit_registry[signature] = new_id
-        return new_id
-
-
-# ==========================================
-# 6. AGRUPAMENTO DE LOCALIZAÇÕES
-# ==========================================
-
-grouped_locations = group_locations(stores)
-
-print("\n--- LOCALIZAÇÕES PARA INVESTIGAÇÃO ---")
-
-for key, units in grouped_locations.items():
-
-    if len(units) > 1:
-
-        print(f"\nLocalização: {key}")
-        print(f"Quantidade de registros: {len(units)}")
-
-        for unit in units:
-            print(unit["name"])
-
-
-# ==========================================
-# 7. AUDITORIA DE DUPLICIDADES
-# ==========================================
-
-test_stores = stores.copy()
-
-test_stores.append({
-    "name": "Shopping Exemplo QQ",
-    "city": "Campinas",
-    "state": "SP"
-})
-
-audit_result = audit_duplicates(test_stores)
-
-print("\n--- AUDITORIA DE DUPLICIDADES ---")
-
-print(f'Total de registros: {audit_result["total_records"]}')
-
-print(f'Assinaturas distintas: {audit_result["unique_signatures"]}')
-
-print(
-    f'Possíveis duplicados: '
-    f'{len(audit_result["possible_duplicates"])}'
-)
-
-
-# ==========================================
-# 8. PROCESSAMENTO DOS REGISTROS
-# ==========================================
-
-identified_stores = []
-
-for store in stores:
-
-    key = generate_location_key(
-        store["name"],
-        store["city"],
-        store["state"]
-    )
-
-    signature = generate_record_signature(
-        store["name"],
-        store["city"],
-        store["state"]
-    )
-
-    identified_store = {
-        "name": store["name"],
-        "city": store["city"],
-        "state": store["state"],
-        "format": classify_format(store["name"]),
-        "location_key": key,
-        "record_signature": signature,
-        "location_id": get_or_create_location_id(key),
-        "unit_id": get_or_create_unit_id(signature)
-    }
-
-    identified_stores.append(identified_store)
-
-
-print("\n--- IDENTIFICAÇÃO DE OPERAÇÕES ---")
-
-for store in identified_stores:
-
-    print(f'\nNome: {store["name"]}')
-    print(f'Formato: {store["format"]}')
-    print(f'Location ID: {store["location_id"]}')
-    print(f'Unit ID: {store["unit_id"]}')
-
-
-# ==========================================
-# 9. SIMULAÇÃO DE NOVA COLETA
-# ==========================================
-
-print("\n--- SIMULAÇÃO DE NOVA COLETA ---")
-
-new_store = {
-    "name": "Shopping Brasil QQ",
-    "city": "Santos",
-    "state": "SP"
-}
-
-new_key = generate_location_key(
-    new_store["name"],
-    new_store["city"],
-    new_store["state"]
-)
-
-new_signature = generate_record_signature(
-    new_store["name"],
-    new_store["city"],
-    new_store["state"]
-)
-
-new_location_id = get_or_create_location_id(new_key)
-new_unit_id = get_or_create_unit_id(new_signature)
-
-print(f"Nova localização: {new_key}")
-print(f"Location ID: {new_location_id}")
-print(f"Unit ID: {new_unit_id}")
-
-
-# ==========================================
-# 10. SALVAMENTO DO HISTÓRICO
-# ==========================================
-
-save_registry(registry_path, location_registry)
-
-save_registry(unit_registry_path, unit_registry)
-
-
-# ==========================================
-# 11. INDICADORES FINAIS
-# ==========================================
-
-print("\n--- RESUMO FINAL ---")
-
-print(f"Registros da base original: {len(stores)}")
-print(f"Localizações registradas: {len(location_registry)}")
-print(f"Operações registradas: {len(unit_registry)}")
-
-print("\nRegistros históricos salvos com sucesso!")
+if __name__ == "__main__":
+    unittest.main()

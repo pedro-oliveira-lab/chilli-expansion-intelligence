@@ -1,6 +1,6 @@
+import unittest
 
-import os
-
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from storage import (
@@ -11,90 +11,78 @@ from storage import (
 from identifiers import generate_id
 
 
-with TemporaryDirectory() as temp_dir:
+class TestStorage(unittest.TestCase):
 
-    test_path = os.path.join(
-        temp_dir,
-        "test_registry.json"
-    )
+    def test_missing_registry(self):
+        with TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "registry.json"
 
-    # ==========================================
-    # 1. TESTE DE ARQUIVO INEXISTENTE
-    # ==========================================
+            self.assertFalse(path.exists())
+            self.assertEqual(load_registry(path), {})
+            self.assertFalse(path.exists())
 
-    assert not os.path.exists(test_path)
+        self.assertFalse(Path(temp_dir).exists())
 
-    assert load_registry(test_path) == {}
+    def test_save_and_load_registry(self):
+        with TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "registry.json"
 
-    print("Teste de arquivo inexistente aprovado!")
+            original = {
+                "Shopping Pátio": generate_id(),
+                "São Paulo": generate_id()
+            }
 
+            save_registry(path, original)
 
-    # ==========================================
-    # 2. TESTE DE SALVAMENTO
-    # ==========================================
+            self.assertTrue(path.is_file())
+            self.assertEqual(
+                load_registry(path),
+                original
+            )
 
-    original_id = generate_id()
+            content = path.read_text(encoding="utf-8")
 
-    registry = {
-        "shopping_exemplo_campinas_sp": original_id
-    }
+            self.assertIn("Shopping Pátio", content)
+            self.assertIn("São Paulo", content)
 
-    save_registry(test_path, registry)
+        self.assertFalse(Path(temp_dir).exists())
 
-    assert os.path.exists(test_path)
+    def test_update_registry_preserves_history(self):
+        with TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "registry.json"
 
-    print("Teste de salvamento aprovado!")
+            original_id = generate_id()
 
+            original = {
+                "shopping_exemplo_campinas_sp": original_id
+            }
 
-    # ==========================================
-    # 3. TESTE DE RECUPERAÇÃO
-    # ==========================================
+            save_registry(path, original)
 
-    recovered_registry = load_registry(test_path)
+            recovered = load_registry(path)
 
-    assert recovered_registry == registry
+            new_id = generate_id()
 
-    assert (
-        recovered_registry["shopping_exemplo_campinas_sp"]
-        == original_id
-    )
+            recovered["shopping_brasil_santos_sp"] = new_id
 
-    print("Teste de recuperação aprovado!")
+            save_registry(path, recovered)
 
+            updated = load_registry(path)
 
-    # ==========================================
-    # 4. TESTE DE ATUALIZAÇÃO DO HISTÓRICO
-    # ==========================================
+            self.assertEqual(len(updated), 2)
 
-    new_id = generate_id()
+            self.assertEqual(
+                updated["shopping_exemplo_campinas_sp"],
+                original_id
+            )
 
-    recovered_registry["shopping_brasil_santos_sp"] = new_id
+            self.assertEqual(
+                updated["shopping_brasil_santos_sp"],
+                new_id
+            )
 
-    save_registry(test_path, recovered_registry)
-
-    updated_registry = load_registry(test_path)
-
-    assert len(updated_registry) == 2
-
-    assert (
-        updated_registry["shopping_exemplo_campinas_sp"]
-        == original_id
-    )
-
-    assert (
-        updated_registry["shopping_brasil_santos_sp"]
-        == new_id
-    )
-
-    print("Teste de atualização aprovado!")
+        self.assertFalse(Path(temp_dir).exists())
 
 
-# ==========================================
-# 5. TESTE DE LIMPEZA AUTOMÁTICA
-# ==========================================
-
-assert not os.path.exists(temp_dir)
-
-print("Teste de limpeza automática aprovado!")
-
-print("\nTodos os testes de armazenamento foram aprovados!")
+if __name__ == "__main__":
+    unittest.main()
