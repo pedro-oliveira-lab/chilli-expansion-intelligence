@@ -131,9 +131,9 @@ econômicas e regionais.
 
 ### Expansão complementar
 
-Investigação de municípios com presença registrada que
-apresentam características relevantes para aprofundamento
-da análise comercial.
+Investigação de mercados com presença comercial registrada
+ou corroborada documentalmente por evidências externas,
+que justificam o aprofundamento da análise comercial.
 
 ### Evolução de formatos
 
@@ -141,15 +141,61 @@ Investigação de mercados com registros de quiosques e
 características territoriais que justificam avaliar possíveis
 alternativas de expansão ou evolução comercial.
 
+### Critérios de seleção dos mercados candidatos
+
+A matriz estratégica utiliza referências comparativas
+derivadas dos municípios com registros comerciais.
+
+| Frente estratégica | Critério de investigação |
+|---|---|
+| Novos mercados | Municípios sem registros na captura original, selecionados em pelo menos uma das cinco visões comparativas e sem presença corroborada externamente. |
+| Expansão complementar | Municípios com registros comerciais, volume econômico prioritário igual ou superior à mediana, população ou atração regional igual ou superior à respectiva mediana e intensidade comercial inferior à mediana. Inclui mercados do recorte exploratório redirecionados por evidências externas. |
+| Evolução de formatos | Municípios com quiosques registrados, volume econômico prioritário igual ou superior à mediana e população ou atração regional igual ou superior à respectiva mediana. |
+
+O volume econômico prioritário corresponde à quantidade
+de moradores com rendimento domiciliar per capita
+superior a 1 e até 5 salários mínimos, representados
+pelos grupos econômicos B e C definidos no projeto.
+
+A referência territorial é atendida quando pelo menos
+um dos seguintes indicadores alcança sua respectiva mediana:
+
+- População municipal.
+- Índice de atração regional de vestuário e calçados
+  da REGIC 2018.
+
+A intensidade comercial corresponde à quantidade de
+registros comerciais por 100 mil habitantes.
+
+As cinco visões comparativas utilizadas na investigação
+de novos mercados são:
+
+- Demográfica e econômica.
+- Regional e econômica.
+- Consistência econômica.
+- Multidimensional.
+- Alternativa regional.
+
+As medianas são referências exploratórias, não limites
+comprovados de viabilidade comercial ou financeira.
+
+Mercados redirecionados por evidências externas permanecem
+em investigação preliminar, sem alteração dos registros
+da captura original ou recálculo da intensidade comercial
+com base em candidatos documentais.
+
 As frentes não são mutuamente exclusivas.
 
 Um mesmo município pode integrar mais de uma frente,
 razão pela qual a soma das categorias supera o total
-de mercados distintos.
+de 206 mercados distintos.
 
 Os resultados constituem uma matriz exploratória de
 investigação, não recomendações definitivas de abertura,
 conversão ou investimento.
+
+A metodologia detalhada está disponível no
+[registro de decisões](docs/DECISIONS.md).
 
 ## 07 | Inteligência artificial como instrumento de investigação
 
@@ -221,8 +267,14 @@ A revisão humana identificou um candidato comercial
 adicional em Macapá, além de complementar e qualificar
 classificações produzidas pela inteligência artificial.
 
-Esse resultado demonstra a importância de combinar
-automação, análise de evidências e pensamento crítico.
+Nesse piloto de quatro municípios, o resultado constitui
+um indício do valor de combinar automação, análise de
+evidências e pensamento crítico.
+
+A dimensão reduzida da amostra não permite generalizar
+o desempenho da inteligência artificial, estimar sua
+taxa de erro ou mensurar a eficácia da metodologia
+em escala nacional.
 
 A ausência de evidências localizadas não comprova a
 ausência de operações comerciais.
@@ -319,19 +371,27 @@ flowchart LR
 ```text
 chilli-expansion-intelligence/
 ├── automation/
+│   ├── compose.yaml
 │   └── workflows/
-├── config/
+│       └── market_research.json
 ├── dashboard/
-├── data/
-│   ├── raw/
-│   └── processed/
+│   └── chilli_theme.json
 ├── docs/
-├── notebooks/
+│   ├── images/
+│   │   ├── 01_visao_executiva.png
+│   │   ├── 02_inteligencia_expansao.png
+│   │   └── 03_inteligencia_artificial.png
+│   ├── DATA_SOURCES.md
+│   ├── DECISIONS.md
+│   └── VISUAL_IDENTITY.md
 ├── scripts/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
+
+A estrutura apresentada corresponde aos componentes
+versionados no repositório público.
 
 O repositório concentra os componentes versionáveis
 da metodologia, os scripts de processamento, os fluxos
@@ -340,6 +400,21 @@ de automação e a documentação técnica.
 Bases locais, credenciais, arquivos analíticos e
 determinados artefatos gerados não integram a
 distribuição pública do projeto.
+
+### Diretórios utilizados no ambiente local
+
+Durante o desenvolvimento, também são utilizados
+diretórios auxiliares que não integram atualmente
+a estrutura versionada:
+
+- `data/raw/`: bases originais e registros de pesquisa.
+- `data/processed/`: bases tratadas e resultados analíticos.
+- `config/`: configurações locais e exceções de integração.
+- `notebooks/`: espaço reservado para análises exploratórias.
+
+A ausência desses diretórios no repositório público
+é intencional ou decorre da inexistência de arquivos
+versionados em seu interior.
 
 ## 12 | Fontes de dados
 
@@ -376,15 +451,62 @@ princípios:
 
 - Rastreabilidade das informações.
 - Preservação das bases originais.
-- Reprodutibilidade dos processos analíticos.
+- Documentação dos processos analíticos visando à reprodutibilidade.
 - Separação entre evidências e hipóteses.
 - Validação técnica e humana.
 - Transparência sobre limitações.
 - Proteção de credenciais e informações individuais.
 
+### Reutilização dos dados comerciais
+
+Os registros comerciais utilizados no estudo foram
+obtidos a partir de informações publicamente acessíveis
+no localizador da Chilli Beans.
+
+A autorização expressa da marca para reutilização
+dessas informações ainda não foi confirmada.
+
+O acesso público a uma fonte não equivale automaticamente
+à autorização de reutilização ou redistribuição de seus dados.
+
+As bases comerciais individuais não são disponibilizadas
+no repositório público. A apresentação do estudo utiliza
+resultados agregados, sem distribuição de endereços
+ou informações de contato das operações.
+
+A situação de autorização e as decisões relacionadas
+à governança da fonte estão documentadas no
+[registro de decisões](docs/DECISIONS.md).
+
+### Limites de reprodutibilidade
+
+O repositório disponibiliza o código-fonte, os fluxos
+de automação e a documentação metodológica do projeto.
+
+Entretanto, as bases originais e processadas necessárias
+para reproduzir integralmente os resultados do estudo
+não integram a distribuição pública.
+
+A clonagem do repositório, por si só, não permite
+executar integralmente o pipeline analítico original.
+
+Uma demonstração executável com dados inteiramente
+fictícios está em desenvolvimento, com o objetivo de
+permitir a experimentação de etapas da metodologia
+sem depender das bases comerciais originais.
+
+Essa demonstração não substituirá a reprodução integral
+do estudo nem será apresentada como uma reprodução
+dos resultados comerciais originais.
+
+### Limites comerciais
+
 O estudo não utiliza dados internos de faturamento,
 rentabilidade, custos operacionais, fluxo efetivo de
 consumidores ou desempenho das franquias.
+
+Também não incorpora um histórico completo de aberturas
+e encerramentos de operações comerciais.
 
 Essas informações seriam necessárias para aprofundar
 a avaliação da viabilidade comercial e financeira
@@ -410,6 +532,24 @@ dos dados incorporados.
 - [x] Validação humana das evidências do piloto.
 - [x] Construção do dashboard Power BI.
 - [x] Testes funcionais do dashboard.
+
+### Evolução técnica
+
+Após a conclusão do MVP, o projeto entrou em uma etapa
+de aprimoramento técnico, com foco na qualidade da
+documentação, na reprodutibilidade e nos testes automatizados.
+
+- [x] Adequação da codificação do arquivo de dependências para UTF-8.
+- [x] Documentação resumida dos critérios estratégicos.
+- [x] Explicitação dos limites do estudo piloto.
+- [x] Atualização da estrutura pública do repositório.
+- [x] Transparência sobre a autorização de reutilização dos dados.
+- [ ] Demonstração executável com dados fictícios.
+- [ ] Ampliação dos testes automatizados.
+- [ ] Validação da execução em um ambiente independente.
+
+Esses aprimoramentos não alteram os resultados comerciais
+originais do MVP.
 
 A metodologia foi estruturada para permitir futuras
 investigações, novas fontes de dados e aplicações
