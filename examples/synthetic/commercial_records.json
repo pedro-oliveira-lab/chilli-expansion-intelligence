@@ -1,0 +1,37 @@
+[
+    {
+        "name": "Shopping Aurora LJ",
+        "city": "Vila Aurora",
+        "state": "São Paulo"
+    },
+    {
+        "name": "Centro Aurora LJR",
+        "city": "Vila Aurora",
+        "state": "SP"
+    },
+    {
+        "name": "Shopping Aurora QQ",
+        "city": "Vila Aurora",
+        "state": "SP"
+    },
+    {
+        "name": "Estação Aurora QSQ",
+        "city": "Vila Aurora",
+        "state": "SP"
+    },
+    {
+        "name": "Shopping Horizonte LJ",
+        "city": "Nova Horizonte",
+        "state": "Minas Gerais"
+    },
+    {
+        "name": "Shopping das Flores QQ",
+        "city": "Vale das Flores",
+        "state": "PR"
+    },
+    {
+        "name": "Centro Solar",
+        "city": "Porto Solar",
+        "state": "Bahia"
+    }
+]

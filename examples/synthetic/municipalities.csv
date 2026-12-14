@@ -1,0 +1,7 @@
+ibge_code,city,state,population,income_priority_1_count,clothing_footwear_attraction_index
+SYN001,Vila Aurora,SP,250000,120000,180000
+SYN002,Nova Horizonte,MG,180000,80000,110000
+SYN003,Vale das Flores,PR,150000,70000,95000
+SYN004,Serra Cristal,RJ,120000,65000,150000
+SYN005,Porto Solar,BA,80000,30000,45000
+SYN006,Campo das Águas,GO,25000,8000,5000
